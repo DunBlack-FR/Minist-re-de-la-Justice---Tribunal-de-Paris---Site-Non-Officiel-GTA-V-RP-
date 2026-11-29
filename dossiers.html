@@ -11,6 +11,9 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=2"></script>
   <style>
+    [hidden] {
+      display: none !important;
+    }
     .message-item {
       border-left: 3px solid var(--border-action-high-blue-france);
       padding-left: 1rem;
@@ -132,6 +135,35 @@
             <button class="fr-btn fr-btn--secondary" type="button" id="cancel-form-btn">Annuler</button>
           </div>
         </form>
+      </section>
+
+      <!-- Filtres de recherche -->
+      <section class="fr-mb-3w">
+        <div class="fr-grid-row fr-grid-row--gutters fr-grid-row--bottom">
+          <div class="fr-col-12 fr-col-md-6">
+            <div class="fr-input-group">
+              <label class="fr-label" for="filter-ref">Rechercher par numéro de dossier</label>
+              <input class="fr-input" type="search" id="filter-ref" placeholder="Ex : DOS-774742 ou PROC-193012">
+            </div>
+          </div>
+          <div class="fr-col-12 fr-col-md-4">
+            <div class="fr-select-group">
+              <label class="fr-label" for="filter-service">Filtrer par service</label>
+              <select class="fr-select" id="filter-service">
+                <option value="">Tous les services</option>
+                <option value="Tribunal judiciaire">Tribunal judiciaire</option>
+                <option value="Gendarmerie">Gendarmerie</option>
+                <option value="Police nationale">Police nationale</option>
+                <option value="Police municipale">Police municipale</option>
+                <option value="Préfecture">Préfecture</option>
+                <option value="Civil">Civil / Particulier</option>
+              </select>
+            </div>
+          </div>
+          <div class="fr-col-12 fr-col-md-2">
+            <button class="fr-btn fr-btn--secondary fr-btn--icon-left fr-icon-refresh-line" type="button" id="reset-filters-btn" style="width: 100%;">Réinitialiser</button>
+          </div>
+        </div>
       </section>
 
       <!-- Liste des dossiers -->
@@ -274,7 +306,6 @@
     let lastSeenMap = getLastSeenMap();
     let latestIncomingMessageAt = {};
 
-    // La dernière consultation est conservée localement et isolée par utilisateur.
     function getLastSeenMap() {
       try {
         const stored = JSON.parse(localStorage.getItem(lastSeenStorageKey) || '{}');
@@ -293,7 +324,11 @@
     function updateMessageBadge(ref) {
       const badge = [...document.querySelectorAll('[data-new-message-for]')]
         .find(element => element.dataset.newMessageFor === String(ref));
-      if (badge) badge.hidden = !hasNewMessage(ref);
+      if (badge) {
+        const show = hasNewMessage(ref);
+        badge.hidden = !show;
+        badge.style.display = show ? 'inline-flex' : 'none';
+      }
     }
 
     function markDossierAsSeen(ref) {
@@ -302,9 +337,7 @@
       lastSeenMap[ref] = new Date(Math.max(now, Number.isFinite(latest) ? latest : 0)).toISOString();
       try {
         localStorage.setItem(lastSeenStorageKey, JSON.stringify(lastSeenMap));
-      } catch (e) {
-        // Le suivi reste fonctionnel en mémoire si le stockage local est indisponible.
-      }
+      } catch (e) {}
       updateMessageBadge(ref);
     }
 
@@ -321,7 +354,6 @@
       if (error || !data) return;
 
       for (const message of data) {
-        // Les messages envoyés par l'utilisateur connecté ne sont pas des notifications entrantes.
         if ((message.author_name || '').trim().toLocaleLowerCase() === fullName.trim().toLocaleLowerCase()) continue;
         const previous = Date.parse(latestIncomingMessageAt[message.dossier_reference] || '');
         const created = Date.parse(message.created_at || '');
@@ -374,18 +406,17 @@
     }
 
     function renderDossiers(list) {
-      allDossiers = list || [];
       const tbody = $('dossiers-tbody');
-      if (!allDossiers.length) {
-        tbody.innerHTML = '<tr><td colspan="7">Aucun dossier enregistré pour le moment.</td></tr>';
+      if (!list || !list.length) {
+        tbody.innerHTML = '<tr><td colspan="7">Aucun dossier trouvé.</td></tr>';
         return;
       }
-      tbody.innerHTML = allDossiers.map(d => `
+      tbody.innerHTML = list.map(d => `
         <tr>
           <td><strong>${d.reference || d.id || '—'}</strong></td>
           <td>${d.title || d.objet || 'Sans titre'}</td>
           <td>${d.category || d.categorie || '—'}</td>
-          <td>${d.author_name || d.deposant || fullName}</td>
+          <td>${d.author_name || d.deposant || fullName}${d.author_service ? `<br><span class="fr-text--xs fr-text--mention-grey">${d.author_service}</span>` : ''}</td>
           <td><span class="fr-badge fr-badge--sm fr-badge--info">${d.status || d.statut || 'En cours'}</span></td>
           <td>${d.created_at ? new Date(d.created_at).toLocaleDateString('fr-FR') : 'Aujourd’hui'}</td>
           <td>
@@ -396,8 +427,30 @@
           </td>
         </tr>
       `).join('');
-      refreshNewMessageIndicators(allDossiers);
+      refreshNewMessageIndicators(list);
     }
+
+    function applyFilters() {
+      const refQuery = ($('filter-ref').value || '').trim().toLowerCase();
+      const serviceQuery = ($('filter-service').value || '').trim().toLowerCase();
+
+      const filtered = allDossiers.filter(d => {
+        const refMatch = !refQuery || (d.reference || '').toLowerCase().includes(refQuery);
+        const dossierService = (d.author_service || d.service || '').toLowerCase();
+        const serviceMatch = !serviceQuery || dossierService.includes(serviceQuery);
+        return refMatch && serviceMatch;
+      });
+
+      renderDossiers(filtered);
+    }
+
+    $('filter-ref').addEventListener('input', applyFilters);
+    $('filter-service').addEventListener('change', applyFilters);
+    $('reset-filters-btn').addEventListener('click', () => {
+      $('filter-ref').value = '';
+      $('filter-service').value = '';
+      renderDossiers(allDossiers);
+    });
 
     async function loadDossiers() {
       if (!supabaseClient) {
@@ -412,7 +465,8 @@
       if (error) {
         showAlert("Erreur lors du chargement des dossiers : " + error.message, "error");
       } else {
-        renderDossiers(data || []);
+        allDossiers = data || [];
+        applyFilters();
       }
     }
 
@@ -442,6 +496,7 @@
           description: $('dossier-desc').value.trim(),
           author_name: fullName,
           author_email: currentUser?.email || '',
+          author_service: userService,
           status: 'En cours',
           file_url: fileUrl,
           file_name: fileName,
@@ -476,7 +531,7 @@
       markDossierAsSeen(ref);
 
       $('modal-dossier-title').textContent = `${d.reference} — ${d.title || 'Sans titre'}`;
-      $('modal-dossier-meta').textContent = `Déposé par ${d.author_name || 'Inconnu'} • Catégorie : ${d.category || '—'} • Statut : ${d.status || 'En cours'}`;
+      $('modal-dossier-meta').textContent = `Déposé par ${d.author_name || 'Inconnu'}${d.author_service ? ' (' + d.author_service + ')' : ''} • Catégorie : ${d.category || '—'} • Statut : ${d.status || 'En cours'}`;
       $('modal-dossier-desc').textContent = d.description || 'Aucune description.';
 
       if (d.file_url) {
@@ -590,6 +645,5 @@
     loadDossiers();
   </script>
   <script type="module" src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.module.min.js"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
