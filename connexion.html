@@ -7,10 +7,16 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.11.2/dist/dsfr.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.11.2/dist/utility/utility.min.css">
 <style>
-  body { background-color: #f6f6f6; }
-  .conditional-field { display: none; }
-  .conditional-field.active { display: block; }
-  .fr-tabs__panel[hidden] { display: none !important; }
+  body { background-color: #f6f6f6; min-height: 100vh; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .conditional-field { display: none; margin-top: 1rem; }
+  .conditional-field.show { display: block; }
+  .fr-tabs__tab { cursor: pointer; }
+  .fr-tabs__tab[aria-selected="true"] {
+    box-shadow: inset 0 -2px 0 0 var(--background-action-high-blue-france);
+    color: var(--text-action-high-blue-france);
+  }
 </style>
 </head>
 <body>
@@ -37,21 +43,23 @@
   <div class="fr-grid-row fr-grid-row--center">
     <div class="fr-col-12 fr-col-md-8 fr-col-lg-6">
 
+      <!-- ONGLETS -->
       <div class="fr-tabs">
-        <ul class="fr-tabs__list" role="tablist">
+        <ul class="fr-tabs__list" role="tablist" style="display: flex; gap: 1rem; list-style: none; padding: 0; border-bottom: 1px solid #ddd;">
           <li role="presentation">
-            <button id="tab-0" class="fr-tabs__tab fr-tabs__tab--selected" aria-selected="true" aria-controls="panel-0" role="tab">Connexion</button>
+            <button type="button" class="fr-tabs__tab" data-tab="0" aria-selected="true" style="background: none; border: none; padding: 1rem; font-weight: bold;">Connexion</button>
           </li>
           <li role="presentation">
-            <button id="tab-1" class="fr-tabs__tab" aria-selected="false" aria-controls="panel-1" role="tab" tabindex="-1">Créer un compte</button>
+            <button type="button" class="fr-tabs__tab" data-tab="1" aria-selected="false" style="background: none; border: none; padding: 1rem;">Créer un compte</button>
           </li>
           <li role="presentation">
-            <button id="tab-2" class="fr-tabs__tab" aria-selected="false" aria-controls="panel-2" role="tab" tabindex="-1">Mot de passe oublié</button>
+            <button type="button" class="fr-tabs__tab" data-tab="2" aria-selected="false" style="background: none; border: none; padding: 1rem;">Mot de passe oublié</button>
           </li>
         </ul>
 
-        <!-- PANNEAU 1 : CONNEXION -->
-        <div id="panel-0" class="fr-tabs__panel fr-tabs__panel--selected" role="tabpanel" aria-labelledby="tab-0">
+        <!-- PANEL 0 : CONNEXION -->
+        <div class="tab-panel active" id="panel-0" role="tabpanel">
+          <h2>Connexion</h2>
           <form id="form-login">
             <div class="fr-input-group">
               <label class="fr-label" for="login-email">Adresse courriel</label>
@@ -61,55 +69,62 @@
               <label class="fr-label" for="login-pass">Mot de passe</label>
               <input class="fr-input" type="password" id="login-pass" required>
             </div>
+            <div id="msg-login"></div>
             <button type="submit" class="fr-btn fr-mt-2w">Se connecter</button>
           </form>
         </div>
 
-        <!-- PANNEAU 2 : CREER UN COMPTE -->
-        <div id="panel-1" class="fr-tabs__panel" role="tabpanel" aria-labelledby="tab-1" hidden>
+        <!-- PANEL 1 : CREER UN COMPTE (TON FORMULAIRE) -->
+        <div class="tab-panel" id="panel-1" role="tabpanel">
+          <h2>Créer un compte</h2>
           <form id="form-register">
 
-            <!-- CHOIX DU TYPE -->
+            <!-- TYPE DE COMPTE -->
             <fieldset class="fr-fieldset fr-mb-3w">
-              <legend class="fr-fieldset__legend">Je suis :</legend>
+              <legend class="fr-fieldset__legend">Type de compte</legend>
               <div class="fr-fieldset__content">
                 <div class="fr-radio-group">
-                  <input type="radio" id="type-civil" name="type" value="civil" checked>
-                  <label class="fr-label" for="type-civil">Civil <span class="fr-hint-text">(fonctionnalité en développement)</span></label>
+                  <input type="radio" id="type-civil" name="type_compte" value="civil" checked>
+                  <label class="fr-label" for="type-civil">Civil <span class="fr-hint-text">(en développement)</span></label>
                 </div>
                 <div class="fr-radio-group">
-                  <input type="radio" id="type-etat" name="type" value="etat">
+                  <input type="radio" id="type-etat" name="type_compte" value="etat">
                   <label class="fr-label" for="type-etat">Service de l'État</label>
                 </div>
                 <div class="fr-radio-group">
-                  <input type="radio" id="type-justice" name="type" value="justice">
+                  <input type="radio" id="type-justice" name="type_compte" value="justice">
                   <label class="fr-label" for="type-justice">Ministère de la Justice</label>
                 </div>
               </div>
             </fieldset>
 
-            <!-- CHAMPS COMMUNS -->
-            <div class="fr-input-group">
-              <label class="fr-label" for="reg-nom">Nom</label>
-              <input class="fr-input" type="text" id="reg-nom" name="nom" required>
+            <!-- IDENTITE -->
+            <div class="fr-grid-row fr-grid-row--gutters">
+              <div class="fr-col-12 fr-col-md-6">
+                <div class="fr-input-group">
+                  <label class="fr-label" for="reg-nom">Nom *</label>
+                  <input class="fr-input" type="text" id="reg-nom" required>
+                </div>
+              </div>
+              <div class="fr-col-12 fr-col-md-6">
+                <div class="fr-input-group">
+                  <label class="fr-label" for="reg-prenom">Prénom *</label>
+                  <input class="fr-input" type="text" id="reg-prenom" required>
+                </div>
+              </div>
             </div>
 
             <div class="fr-input-group">
-              <label class="fr-label" for="reg-prenom">Prénom</label>
-              <input class="fr-input" type="text" id="reg-prenom" name="prenom" required>
+              <label class="fr-label" for="reg-dob">Date de naissance *</label>
+              <input class="fr-input" type="date" id="reg-dob" required>
             </div>
 
-            <div class="fr-input-group">
-              <label class="fr-label" for="reg-dob">Date de naissance</label>
-              <input class="fr-input" type="date" id="reg-dob" name="dob" required>
-            </div>
-
-            <!-- BLOC SERVICE DE L'ETAT (caché par défaut) -->
-            <div id="bloc-etat" class="conditional-field fr-mb-2w">
+            <!-- BLOC SERVICE ETAT -->
+            <div id="bloc-etat" class="conditional-field">
               <div class="fr-select-group">
-                <label class="fr-label" for="service">Votre service</label>
-                <select class="fr-select" id="service" name="service">
-                  <option value="">-- Choisir --</option>
+                <label class="fr-label" for="service">Service *</label>
+                <select class="fr-select" id="service">
+                  <option value="">-- Sélectionner --</option>
                   <option value="gendarmerie">Gendarmerie</option>
                   <option value="police_nationale">Police Nationale</option>
                   <option value="prefecture">Préfecture</option>
@@ -119,59 +134,66 @@
                 </select>
               </div>
               <div class="fr-input-group fr-mt-2w">
-                <label class="fr-label" for="matricule" id="label-matricule">Matricule / NIGEND / Numéro d'agent</label>
-                <input class="fr-input" type="text" id="matricule" name="matricule">
+                <label class="fr-label" for="matricule" id="label-matricule">Matricule / NIGEND / Numéro d'agent *</label>
+                <input class="fr-input" type="text" id="matricule">
               </div>
             </div>
 
-            <!-- BLOC JUSTICE (caché par défaut) -->
-            <div id="bloc-justice" class="conditional-field fr-mb-2w">
+            <!-- BLOC JUSTICE -->
+            <div id="bloc-justice" class="conditional-field">
               <div class="fr-input-group">
-                <label class="fr-label" for="num-justice">Numéro de magistrat / greffier</label>
-                <input class="fr-input" type="text" id="num-justice" name="num_justice">
+                <label class="fr-label" for="num-justice">Numéro de magistrat / greffier *</label>
+                <input class="fr-input" type="text" id="num-justice">
               </div>
             </div>
 
+            <!-- CONTACT -->
             <div class="fr-input-group">
-              <label class="fr-label" for="reg-discord">Discord</label>
-              <input class="fr-input" type="text" id="reg-discord" name="discord" placeholder="@pseudo ou pseudo#1234" required>
+              <label class="fr-label" for="reg-discord">Discord *</label>
+              <input class="fr-input" type="text" id="reg-discord" placeholder="pseudo#1234 ou @pseudo" required>
             </div>
 
             <div class="fr-input-group">
-              <label class="fr-label" for="reg-email">Adresse mail RP</label>
-              <input class="fr-input" type="email" id="reg-email" name="email" required>
+              <label class="fr-label" for="reg-email">Adresse mail RP *</label>
+              <input class="fr-input" type="email" id="reg-email" required>
             </div>
 
-            <div class="fr-input-group">
-              <label class="fr-label" for="reg-pass">Mot de passe</label>
-              <input class="fr-input" type="password" id="reg-pass" name="password" minlength="8" required>
-              <p class="fr-hint-text">Minimum 8 caractères</p>
-            </div>
-
-            <div class="fr-input-group">
-              <label class="fr-label" for="reg-pass2">Confirmer le mot de passe</label>
-              <input class="fr-input" type="password" id="reg-pass2" name="password2" minlength="8" required>
+            <div class="fr-grid-row fr-grid-row--gutters">
+              <div class="fr-col-12 fr-col-md-6">
+                <div class="fr-input-group">
+                  <label class="fr-label" for="reg-pass">Mot de passe *</label>
+                  <input class="fr-input" type="password" id="reg-pass" minlength="8" required>
+                  <p class="fr-hint-text">Minimum 8 caractères</p>
+                </div>
+              </div>
+              <div class="fr-col-12 fr-col-md-6">
+                <div class="fr-input-group">
+                  <label class="fr-label" for="reg-pass2">Confirmer le mot de passe *</label>
+                  <input class="fr-input" type="password" id="reg-pass2" minlength="8" required>
+                </div>
+              </div>
             </div>
 
             <div id="msg-register" class="fr-mt-2w"></div>
 
-            <button type="submit" class="fr-btn fr-mt-2w">Créer mon compte</button>
+            <button type="submit" class="fr-btn fr-mt-3w">Créer mon compte</button>
           </form>
         </div>
 
-        <!-- PANNEAU 3 : MDP OUBLIE -->
-        <div id="panel-2" class="fr-tabs__panel" role="tabpanel" aria-labelledby="tab-2" hidden>
+        <!-- PANEL 2 : MDP OUBLIE -->
+        <div class="tab-panel" id="panel-2" role="tabpanel">
+          <h2>Mot de passe oublié</h2>
           <form id="form-reset">
             <div class="fr-input-group">
               <label class="fr-label" for="reset-email">Adresse courriel</label>
               <input class="fr-input" type="email" id="reset-email" required>
             </div>
-            <button type="submit" class="fr-btn fr-mt-2w">Envoyer le lien</button>
+            <div id="msg-reset"></div>
+            <button type="submit" class="fr-btn fr-mt-2w">Envoyer le lien de réinitialisation</button>
           </form>
         </div>
 
       </div>
-
     </div>
   </div>
 </main>
@@ -186,89 +208,88 @@
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.11.2/dist/dsfr.module.min.js" type="module"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- SUPABASE (version UMD pour éviter les problèmes de module) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
 
 <script>
 // ==========================================
-// SUPABASE - REMPLACEZ CES 2 LIGNES
+// CONFIGURATION SUPABASE
 // ==========================================
-const SUPABASE_URL = 'https://xxxxx.supabase.co';
-const SUPABASE_KEY = 'eyJhbGciOi...';
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_URL = 'https://TON-PROJET.supabase.co'; // ← REMPLACE
+const SUPABASE_KEY = 'ta-cle-anon-publique'; // ← REMPLACE
+let supabase = null;
+
+if (typeof window.supabase !== 'undefined') {
+  supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  console.log('✅ Supabase initialisé');
+} else {
+  console.error('❌ Supabase non chargé - vérifie ta connexion internet');
+}
 
 // ==========================================
-// GESTION DES ONGLETS (100% fonctionnel)
+// GESTION DES ONGLETS (manuel, fiable à 100%)
 // ==========================================
-const tabs = document.querySelectorAll('.fr-tabs__tab');
-const panels = document.querySelectorAll('.fr-tabs__panel');
+document.addEventListener('DOMContentLoaded', function() {
+  console.log('✅ DOM chargé, initialisation des onglets...');
 
-tabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => {
-    // Retirer la sélection de tous
-    tabs.forEach(t => {
-      t.classList.remove('fr-tabs__tab--selected');
-      t.setAttribute('aria-selected', 'false');
-      t.setAttribute('tabindex', '-1');
+  const tabs = document.querySelectorAll('.fr-tabs__tab');
+  const panels = document.querySelectorAll('.tab-panel');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', function() {
+      const index = this.getAttribute('data-tab');
+      console.log('Clic sur onglet', index);
+
+      // Désactiver tous
+      tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+      panels.forEach(p => p.classList.remove('active'));
+
+      // Activer le cliqué
+      this.setAttribute('aria-selected', 'true');
+      document.getElementById('panel-' + index).classList.add('active');
     });
-    panels.forEach(p => {
-      p.classList.remove('fr-tabs__panel--selected');
-      p.hidden = true;
-    });
-
-    // Activer le cliqué
-    tab.classList.add('fr-tabs__tab--selected');
-    tab.setAttribute('aria-selected', 'true');
-    tab.setAttribute('tabindex', '0');
-    panels[index].classList.add('fr-tabs__panel--selected');
-    panels[index].hidden = false;
   });
 });
 
 // ==========================================
-// AFFICHAGE CONDITIONNEL DES CHAMPS
+// AFFICHAGE CONDITIONNEL (Service / Justice)
 // ==========================================
-const radios = document.querySelectorAll('input[name="type"]');
-const blocEtat = document.getElementById('bloc-etat');
-const blocJustice = document.getElementById('bloc-justice');
-const serviceSelect = document.getElementById('service');
-const labelMatricule = document.getElementById('label-matricule');
-const inputMatricule = document.getElementById('matricule');
+document.querySelectorAll('input[name="type_compte"]').forEach(radio => {
+  radio.addEventListener('change', function() {
+    const val = this.value;
+    document.getElementById('bloc-etat').classList.remove('show');
+    document.getElementById('bloc-justice').classList.remove('show');
 
-function majChamps() {
-  const val = document.querySelector('input[name="type"]:checked').value;
-  blocEtat.classList.remove('active');
-  blocJustice.classList.remove('active');
-
-  if (val === 'etat') {
-    blocEtat.classList.add('active');
-    inputMatricule.required = true;
-  } else if (val === 'justice') {
-    blocJustice.classList.add('active');
-    document.getElementById('num-justice').required = true;
-  } else {
-    inputMatricule.required = false;
-  }
-}
-
-radios.forEach(r => r.addEventListener('change', majChamps));
-majChamps(); // Init
+    if (val === 'etat') {
+      document.getElementById('bloc-etat').classList.add('show');
+      document.getElementById('matricule').required = true;
+    } else if (val === 'justice') {
+      document.getElementById('bloc-justice').classList.add('show');
+      document.getElementById('num-justice').required = true;
+    } else {
+      document.getElementById('matricule').required = false;
+      document.getElementById('num-justice').required = false;
+    }
+  });
+});
 
 // Label dynamique selon le service
-serviceSelect.addEventListener('change', () => {
-  const s = serviceSelect.value;
-  if (s === 'gendarmerie') labelMatricule.textContent = 'NIGEND';
-  else if (s === 'police_nationale' || s === 'police_municipale') labelMatricule.textContent = 'Matricule';
-  else if (s === 'sapeurs_pompiers' || s === 'samu') labelMatricule.textContent = "Numéro d'agent";
-  else labelMatricule.textContent = 'Identifiant';
+document.getElementById('service').addEventListener('change', function() {
+  const label = document.getElementById('label-matricule');
+  const val = this.value;
+  if (val === 'gendarmerie') label.textContent = 'NIGEND *';
+  else if (val === 'police_nationale' || val === 'police_municipale') label.textContent = 'Matricule *';
+  else if (val === 'sapeurs_pompiers' || val === 'samu') label.textContent = "Numéro d'agent *";
+  else label.textContent = 'Identifiant *';
 });
 
 // ==========================================
-// INSCRIPTION SUPABASE
+// INSCRIPTION
 // ==========================================
-document.getElementById('form-register').addEventListener('submit', async (e) => {
+document.getElementById('form-register').addEventListener('submit', async function(e) {
   e.preventDefault();
   const msg = document.getElementById('msg-register');
+
   const pass = document.getElementById('reg-pass').value;
   const pass2 = document.getElementById('reg-pass2').value;
 
@@ -277,65 +298,106 @@ document.getElementById('form-register').addEventListener('submit', async (e) =>
     return;
   }
 
-  const data = {
-    email: document.getElementById('reg-email').value,
-    password: pass,
-    options: {
-      data: {
+  if (!supabase) {
+    msg.innerHTML = '<div class="fr-alert fr-alert--error">Erreur : Supabase non chargé. Vérifie la console (F12).</div>';
+    return;
+  }
+
+  const typeCompte = document.querySelector('input[name="type_compte"]:checked').value;
+  const service = document.getElementById('service').value;
+  const matricule = document.getElementById('matricule').value;
+  const numJustice = document.getElementById('num-justice').value;
+
+  msg.innerHTML = '<div class="fr-alert fr-alert--info">Création du compte en cours...</div>';
+
+  try {
+    const { data, error } = await supabase.auth.signUp({
+      email: document.getElementById('reg-email').value,
+      password: pass,
+      options: {
+        data: {
+          nom: document.getElementById('reg-nom').value,
+          prenom: document.getElementById('reg-prenom').value,
+          date_naissance: document.getElementById('reg-dob').value,
+          discord: document.getElementById('reg-discord').value,
+          type_compte: typeCompte,
+          service: service || null,
+          matricule: matricule || null,
+          num_justice: numJustice || null
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    // Insertion dans la table profiles (si elle existe)
+    if (data.user) {
+      await supabase.from('profiles').upsert({
+        id: data.user.id,
+        email: document.getElementById('reg-email').value,
         nom: document.getElementById('reg-nom').value,
         prenom: document.getElementById('reg-prenom').value,
         date_naissance: document.getElementById('reg-dob').value,
         discord: document.getElementById('reg-discord').value,
-        type_compte: document.querySelector('input[name="type"]:checked').value,
-        service: serviceSelect.value || null,
-        matricule: inputMatricule.value || null,
-        num_justice: document.getElementById('num-justice').value || null
-      }
+        type_compte: typeCompte,
+        service: service || null,
+        matricule: matricule || null,
+        num_justice: numJustice || null,
+        created_at: new Date().toISOString()
+      });
     }
-  };
 
-  msg.innerHTML = '<div class="fr-alert fr-alert--info">Création en cours...</div>';
+    msg.innerHTML = '<div class="fr-alert fr-alert--success">✅ Compte créé ! Vérifie ta boîte mail pour confirmer ton adresse.</div>';
+    this.reset();
 
-  const { data: authData, error } = await supabase.auth.signUp(data);
-
-  if (error) {
-    msg.innerHTML = `<div class="fr-alert fr-alert--error">${error.message}</div>`;
-  } else {
-    // Insertion dans la table profiles
-    await supabase.from('profiles').insert({
-      id: authData.user.id,
-      email: data.email,
-      nom: data.options.data.nom,
-      prenom: data.options.data.prenom,
-      date_naissance: data.options.data.date_naissance,
-      discord: data.options.data.discord,
-      type_compte: data.options.data.type_compte,
-      service: data.options.data.service,
-      matricule: data.options.data.matricule,
-      num_justice: data.options.data.num_justice
-    });
-
-    msg.innerHTML = '<div class="fr-alert fr-alert--success">Compte créé ! Vérifiez votre email.</div>';
+  } catch (err) {
+    msg.innerHTML = `<div class="fr-alert fr-alert--error">Erreur : ${err.message}</div>`;
   }
 });
 
-// Connexion
-document.getElementById('form-login').addEventListener('submit', async (e) => {
+// ==========================================
+// CONNEXION
+// ==========================================
+document.getElementById('form-login').addEventListener('submit', async function(e) {
   e.preventDefault();
+  const msg = document.getElementById('msg-login');
+
+  if (!supabase) {
+    msg.innerHTML = '<div class="fr-alert fr-alert--error">Supabase non chargé</div>';
+    return;
+  }
+
   const { error } = await supabase.auth.signInWithPassword({
     email: document.getElementById('login-email').value,
     password: document.getElementById('login-pass').value
   });
-  if (error) alert(error.message);
-  else window.location.href = 'index.html';
+
+  if (error) {
+    msg.innerHTML = `<div class="fr-alert fr-alert--error">${error.message}</div>`;
+  } else {
+    window.location.href = 'index.html';
+  }
 });
 
-// MDP oublié
-document.getElementById('form-reset').addEventListener('submit', async (e) => {
+// ==========================================
+// MDP OUBLIE
+// ==========================================
+document.getElementById('form-reset').addEventListener('submit', async function(e) {
   e.preventDefault();
-  const { error } = await supabase.auth.resetPasswordForEmail(document.getElementById('reset-email').value);
-  if (error) alert(error.message);
-  else alert('Email envoyé !');
+  const msg = document.getElementById('msg-reset');
+
+  if (!supabase) return;
+
+  const { error } = await supabase.auth.resetPasswordForEmail(
+    document.getElementById('reset-email').value,
+    { redirectTo: window.location.origin + '/connexion.html' }
+  );
+
+  if (error) {
+    msg.innerHTML = `<div class="fr-alert fr-alert--error">${error.message}</div>`;
+  } else {
+    msg.innerHTML = '<div class="fr-alert fr-alert--success">Email envoyé ! Vérifie ta boîte de réception.</div>';
+  }
 });
 </script>
 
