@@ -252,6 +252,7 @@
     const userService = currentUser?.service || 'Civil';
     const userGrade = currentUser?.grade || currentUser?.qualite || '';
     const isTribunal = userService.toLowerCase().includes('tribunal');
+    const lastSeenStorageKey = `dossierLastSeen:${currentUser?.id || currentUser?.email || fullName}`;
 
     $('header-name').textContent = `Connecté en tant que : ${fullName}`;
     $('header-role').textContent = (currentUser?.type === 'state' || currentUser?.type === 'etat')
@@ -270,6 +271,66 @@
 
     let allDossiers = [];
     let currentDossierRef = null;
+    let lastSeenMap = getLastSeenMap();
+    let latestIncomingMessageAt = {};
+
+    // La dernière consultation est conservée localement et isolée par utilisateur.
+    function getLastSeenMap() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(lastSeenStorageKey) || '{}');
+        return stored && typeof stored === 'object' && !Array.isArray(stored) ? stored : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function hasNewMessage(ref) {
+      const latest = Date.parse(latestIncomingMessageAt[ref] || '');
+      const seen = Date.parse(lastSeenMap[ref] || '');
+      return Number.isFinite(latest) && latest > (Number.isFinite(seen) ? seen : 0);
+    }
+
+    function updateMessageBadge(ref) {
+      const badge = [...document.querySelectorAll('[data-new-message-for]')]
+        .find(element => element.dataset.newMessageFor === String(ref));
+      if (badge) badge.hidden = !hasNewMessage(ref);
+    }
+
+    function markDossierAsSeen(ref) {
+      const now = Date.now();
+      const latest = Date.parse(latestIncomingMessageAt[ref] || '');
+      lastSeenMap[ref] = new Date(Math.max(now, Number.isFinite(latest) ? latest : 0)).toISOString();
+      try {
+        localStorage.setItem(lastSeenStorageKey, JSON.stringify(lastSeenMap));
+      } catch (e) {
+        // Le suivi reste fonctionnel en mémoire si le stockage local est indisponible.
+      }
+      updateMessageBadge(ref);
+    }
+
+    async function refreshNewMessageIndicators(dossiers) {
+      latestIncomingMessageAt = {};
+      if (!supabaseClient || !dossiers.length) return;
+      const refs = dossiers.map(d => d.reference).filter(Boolean);
+      if (!refs.length) return;
+
+      const { data, error } = await supabaseClient
+        .from('dossier_messages')
+        .select('dossier_reference,created_at,author_name')
+        .in('dossier_reference', refs);
+      if (error || !data) return;
+
+      for (const message of data) {
+        // Les messages envoyés par l'utilisateur connecté ne sont pas des notifications entrantes.
+        if ((message.author_name || '').trim().toLocaleLowerCase() === fullName.trim().toLocaleLowerCase()) continue;
+        const previous = Date.parse(latestIncomingMessageAt[message.dossier_reference] || '');
+        const created = Date.parse(message.created_at || '');
+        if (Number.isFinite(created) && (!Number.isFinite(previous) || created > previous)) {
+          latestIncomingMessageAt[message.dossier_reference] = message.created_at;
+        }
+      }
+      refs.forEach(updateMessageBadge);
+    }
 
     function showAlert(msg, type = 'error') {
       const box = $('alert-box');
@@ -328,12 +389,14 @@
           <td><span class="fr-badge fr-badge--sm fr-badge--info">${d.status || d.statut || 'En cours'}</span></td>
           <td>${d.created_at ? new Date(d.created_at).toLocaleDateString('fr-FR') : 'Aujourd’hui'}</td>
           <td>
+            <span class="fr-badge fr-badge--sm fr-badge--warning fr-mr-1v" data-new-message-for="${d.reference || d.id || ''}"${hasNewMessage(d.reference) ? '' : ' hidden'}>Nouveau message</span>
             <button type="button" class="fr-btn fr-btn--sm fr-btn--secondary" data-fr-opened="false" aria-controls="dossier-modal" onclick="openDossier('${d.reference}')">
               Consulter
             </button>
           </td>
         </tr>
       `).join('');
+      refreshNewMessageIndicators(allDossiers);
     }
 
     async function loadDossiers() {
@@ -410,6 +473,7 @@
       const d = allDossiers.find(item => item.reference === ref);
       if (!d) return;
       currentDossierRef = ref;
+      markDossierAsSeen(ref);
 
       $('modal-dossier-title').textContent = `${d.reference} — ${d.title || 'Sans titre'}`;
       $('modal-dossier-meta').textContent = `Déposé par ${d.author_name || 'Inconnu'} • Catégorie : ${d.category || '—'} • Statut : ${d.status || 'En cours'}`;
