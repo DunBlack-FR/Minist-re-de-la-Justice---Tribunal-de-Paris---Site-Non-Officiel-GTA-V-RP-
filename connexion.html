@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>Connexion & Inscription - Portail État</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.min.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js"></script>
+  <script src="supabase-config.js?v=2"></script>
   <style>
     .hidden { display: none !important; }
     .auth-container { max-width: 550px; margin: 3rem auto; }
@@ -139,7 +142,6 @@
   </main>
 
   <script>
-
     const GRADES_BY_SERVICE = {
       "Gendarmerie Nationale": ["Gendarme adjoint volontaire", "Élève-gendarme", "Gendarme", "Maréchal des logis-chef", "Adjudant", "Adjudant-chef", "Major", "Lieutenant", "Capitaine", "Commandant", "Lieutenant-colonel", "Colonel"],
       "Police Nationale": ["Gardien de la paix stagiaire", "Gardien de la paix", "Brigadier", "Brigadier-chef", "Major", "Lieutenant de police", "Capitaine de police", "Commandant de police", "Commissaire de police"],
@@ -243,6 +245,5 @@
     });
   </script>
   <script type="module" src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.module.min.js"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
