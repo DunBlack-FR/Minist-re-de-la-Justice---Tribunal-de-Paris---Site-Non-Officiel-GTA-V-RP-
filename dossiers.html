@@ -157,9 +157,7 @@
 
   <script>
     const $ = id => document.getElementById(id);
-    const supabaseClient = (window.supabase && window.SUPABASE_URL && window.SUPABASE_ANON_KEY)
-      ? window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY)
-      : null;
+ 
 
     let currentUser = null;
     try {
