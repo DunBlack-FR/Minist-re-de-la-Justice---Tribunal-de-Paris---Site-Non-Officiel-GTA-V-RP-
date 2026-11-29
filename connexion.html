@@ -1,413 +1,385 @@
-<!doctype html>
-<html lang="fr">
+<!DOCTYPE html>
+<html lang="fr" data-fr-scheme="system">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Compte — demandes de l’Essonne</title>
-
-  <style>
-    :root {
-      font-family: Arial, sans-serif;
-      color: #161616;
-      background: #f6f6f6;
-    }
-
-    body {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 24px 16px;
-    }
-
-    main {
-      padding: 24px;
-      background: white;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-    }
-
-    h1, h2 { margin-top: 0; }
-
-    label, legend {
-      display: block;
-      margin: 16px 0 6px;
-      font-weight: bold;
-    }
-
-    input, select, button {
-      box-sizing: border-box;
-      width: 100%;
-      min-height: 44px;
-      padding: 10px;
-      font: inherit;
-    }
-
-    fieldset {
-      margin: 16px 0;
-      padding: 12px;
-      border: 1px solid #aaa;
-      border-radius: 6px;
-    }
-
-    fieldset label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin: 8px 18px 8px 0;
-      font-weight: normal;
-    }
-
-    fieldset input {
-      width: auto;
-      min-height: auto;
-    }
-
-    button {
-      margin-top: 18px;
-      color: white;
-      background: #000091;
-      border: 0;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-
-    button:disabled { opacity: .6; cursor: wait; }
-
-    .secondary {
-      color: #000091;
-      background: white;
-      border: 1px solid #000091;
-    }
-
-    .message {
-      margin: 14px 0;
-      padding: 12px;
-      border-radius: 4px;
-      background: #eee;
-    }
-
-    .message.error {
-      color: #b00020;
-      background: #fff0f0;
-    }
-
-    .message.success {
-      color: #176b32;
-      background: #effaf1;
-    }
-
-    [hidden] { display: none !important; }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion - Tribunal de Paris | Ministère de la Justice</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
 </head>
-
 <body>
-  <main>
-    <h1>Votre compte</h1>
-    <p>Connectez-vous ou créez un compte pour déposer et suivre vos demandes.</p>
-
-    <div id="alert-box" class="message" role="status" aria-live="polite" hidden></div>
-
-    <section>
-      <h2>Se connecter</h2>
-      <form id="login-form">
-        <label for="login-email">Adresse e-mail</label>
-        <input id="login-email" type="email" autocomplete="email" required>
-
-        <label for="login-password">Mot de passe</label>
-        <input id="login-password" type="password"
-               autocomplete="current-password" required>
-
-        <button type="submit">Se connecter</button>
-      </form>
-
-      <button id="forgot-password" class="secondary" type="button">
-        Mot de passe oublié ?
-      </button>
-    </section>
-
-    <hr>
-
-    <section>
-      <h2>Créer un compte</h2>
-      <form id="register-form">
-        <label for="reg-name">Nom et prénom</label>
-        <input id="reg-name" type="text" autocomplete="name" required>
-
-        <label for="reg-email">Adresse e-mail</label>
-        <input id="reg-email" type="email" autocomplete="email" required>
-
-        <label for="reg-password">Mot de passe</label>
-        <input id="reg-password" type="password"
-               autocomplete="new-password" minlength="8" required>
-
-        <fieldset>
-          <legend>Type de compte</legend>
-
-          <label>
-            <input id="type-civil" type="radio" name="account-type"
-                   value="civil" checked>
-            Civil / Particulier
-          </label>
-
-          <label>
-            <input id="type-agent" type="radio" name="account-type"
-                   value="agent">
-            Agent de l’État / Tribunal
-          </label>
-
-          <p>Les comptes agents concernent la Gendarmerie, la Police,
-            les Pompiers, le SAMU et le Tribunal Judiciaire.</p>
-        </fieldset>
-
-        <div id="agent-fields" hidden>
-          <label for="reg-service">Service</label>
-          <select id="reg-service">
-            <option value="">Sélectionnez un service</option>
-            <option value="Gendarmerie">Gendarmerie</option>
-            <option value="Police Nationale">Police Nationale</option>
-            <option value="Police Municipale">Police Municipale</option>
-            <option value="Sapeurs-Pompiers">Pompiers</option>
-            <option value="SAMU">SAMU</option>
-            <option value="Tribunal Judiciaire">Tribunal Judiciaire</option>
-          </select>
-
-          <div id="grade-group" hidden>
-            <label for="reg-grade">Grade</label>
-            <select id="reg-grade">
-              <option value="">Sélectionnez d’abord un service</option>
-            </select>
+  <header role="banner" class="fr-header">
+    <div class="fr-header__body">
+      <div class="fr-container">
+        <div class="fr-header__body-row">
+          <div class="fr-header__brand fr-enlarge-link">
+            <div class="fr-header__brand-top">
+              <div class="fr-header__logo">
+                <p class="fr-logo">République<br>Française</p>
+              </div>
+              <div class="fr-header__navbar">
+                <button class="fr-btn--menu fr-btn" data-fr-opened="false" aria-controls="modal-menu" aria-haspopup="menu" title="Menu">Menu</button>
+              </div>
+            </div>
+            <div class="fr-header__service">
+              <a href="index.html" title="Accueil - Tribunal de Paris">
+                <p class="fr-header__service-title">Tribunal judiciaire de Paris</p>
+              </a>
+              <p class="fr-header__service-tagline">Ministère de la Justice — Portail Interservices</p>
+            </div>
+          </div>
+          <div class="fr-header__tools">
+            <div class="fr-header__tools-links">
+              <ul class="fr-btns-group">
+                <li>
+                  <a class="fr-btn fr-icon-home-4-line" href="index.html">Accueil</a>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
+      </div>
+    </div>
 
-        <button id="register-button" type="submit">Créer mon compte</button>
-      </form>
-    </section>
+    <div class="fr-header__menu fr-modal" id="modal-menu" aria-labelledby="button-menu">
+      <div class="fr-container">
+        <button class="fr-btn--close fr-btn" aria-controls="modal-menu" title="Fermer">Fermer</button>
+        <div class="fr-header__menu-links"></div>
+        <nav class="fr-nav" role="navigation" aria-label="Menu principal">
+          <ul class="fr-nav__list">
+            <li class="fr-nav__item"><a class="fr-nav__link" href="index.html">Accueil</a></li>
+            <li class="fr-nav__item"><a class="fr-nav__link" href="connexion.html" aria-current="page">Connexion</a></li>
+            <li class="fr-nav__item"><a class="fr-nav__link" href="dossiers.html">Dossiers</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main role="main" id="content" class="fr-container fr-my-6w">
+    <div class="fr-grid-row fr-grid-row--gutters fr-grid-row--center">
+      <div class="fr-col-12 fr-col-md-8 fr-col-lg-6">
+        <span class="fr-badge fr-badge--blue-ecume fr-mb-2w">Espace sécurisé</span>
+        <h1 class="fr-h2">Accéder à votre espace</h1>
+        <p class="fr-text--sm fr-mb-4w">Connectez-vous ou créez votre compte pour accéder au suivi des dossiers.</p>
+
+        <div id="alert-box" class="fr-alert fr-alert--error fr-mb-3w" hidden>
+          <p id="alert-text"></p>
+        </div>
+
+        <div class="fr-tabs">
+          <ul class="fr-tabs__list" role="tablist" aria-label="Authentification">
+            <li role="presentation">
+              <button id="tab-login" class="fr-tabs__tab" tabindex="0" role="tab" aria-selected="true" aria-controls="panel-login">Connexion</button>
+            </li>
+            <li role="presentation">
+              <button id="tab-register" class="fr-tabs__tab" tabindex="-1" role="tab" aria-selected="false" aria-controls="panel-register">Créer un compte</button>
+            </li>
+            <li role="presentation">
+              <button id="tab-reset" class="fr-tabs__tab" tabindex="-1" role="tab" aria-selected="false" aria-controls="panel-reset">Mot de passe oublié</button>
+            </li>
+          </ul>
+
+          <!-- CONNEXION -->
+          <div id="panel-login" class="fr-tabs__panel fr-tabs__panel--selected" role="tabpanel" aria-labelledby="tab-login" tabindex="0">
+            <form id="login-form">
+              <div class="fr-input-group">
+                <label class="fr-label" for="login-email">Adresse mail (RP)</label>
+                <input class="fr-input" type="email" id="login-email" required>
+              </div>
+              <div class="fr-input-group">
+                <label class="fr-label" for="login-password">Mot de passe</label>
+                <input class="fr-input" type="password" id="login-password" required>
+              </div>
+              <button class="fr-btn fr-mt-2w" type="submit">Se connecter</button>
+            </form>
+          </div>
+
+          <!-- INSCRIPTION -->
+          <div id="panel-register" class="fr-tabs__panel" role="tabpanel" aria-labelledby="tab-register" tabindex="0">
+            <form id="register-form">
+              <fieldset class="fr-fieldset">
+                <legend class="fr-fieldset__legend fr-text--regular" id="radio-type-legend">Type de compte</legend>
+                <div class="fr-fieldset__element">
+                  <div class="fr-radio-group">
+                    <input type="radio" id="type-civil" name="accountType" value="citoyen" checked>
+                    <label class="fr-label" for="type-civil">
+                      Civil / Particulier
+                      <span class="fr-hint-text">Pour déposer et suivre vos demandes.</span>
+                    </label>
+                  </div>
+                </div>
+                <div class="fr-fieldset__element">
+                  <div class="fr-radio-group">
+                    <input type="radio" id="type-agent" name="accountType" value="state">
+                    <label class="fr-label" for="type-agent">
+                      Agent de l’État / Tribunal
+                      <span class="fr-hint-text">Gendarmerie, Police, Pompiers, SAMU, Tribunal Judiciaire.</span>
+                    </label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="fr-grid-row fr-grid-row--gutters">
+                <div class="fr-col-12 fr-col-sm-6">
+                  <div class="fr-input-group">
+                    <label class="fr-label" for="reg-lastname">Nom</label>
+                    <input class="fr-input" type="text" id="reg-lastname" required>
+                  </div>
+                </div>
+                <div class="fr-col-12 fr-col-sm-6">
+                  <div class="fr-input-group">
+                    <label class="fr-label" for="reg-firstname">Prénom</label>
+                    <input class="fr-input" type="text" id="reg-firstname" required>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fr-input-group">
+                <label class="fr-label" for="reg-email">Adresse mail (RP)</label>
+                <input class="fr-input" type="email" id="reg-email" required>
+              </div>
+
+              <div class="fr-input-group">
+                <label class="fr-label" for="reg-discord">#Discord</label>
+                <input class="fr-input" type="text" id="reg-discord" placeholder="@pseudo" required>
+              </div>
+
+              <!-- CHAMPS AGENT DE L'ÉTAT -->
+              <div id="agent-fields" hidden>
+                <div class="fr-input-group">
+                  <label class="fr-label" for="reg-service">Service</label>
+                  <select class="fr-select" id="reg-service">
+                    <option value="">Sélectionnez un service</option>
+                    <option value="Gendarmerie">Gendarmerie</option>
+                    <option value="Police Nationale">Police Nationale</option>
+                    <option value="Sapeurs-Pompiers">Sapeurs-Pompiers</option>
+                    <option value="SAMU">SAMU</option>
+                    <option value="Tribunal Judiciaire">Tribunal Judiciaire</option>
+                  </select>
+                </div>
+
+                <div class="fr-input-group" id="grade-group" hidden>
+                  <label class="fr-label" for="reg-grade">Grade</label>
+                  <select class="fr-select" id="reg-grade">
+                    <option value="">Sélectionnez un grade</option>
+                  </select>
+                </div>
+
+                <div class="fr-input-group" id="matricule-group" hidden>
+                  <label class="fr-label" for="reg-matricule" id="matricule-label">Matricule / N° Agent</label>
+                  <input class="fr-input" type="text" id="reg-matricule">
+                </div>
+              </div>
+
+              <div class="fr-input-group">
+                <label class="fr-label" for="reg-password">
+                  Mot de passe
+                  <span class="fr-hint-text">8 caractères minimum.</span>
+                </label>
+                <input class="fr-input" type="password" id="reg-password" minlength="8" required>
+              </div>
+
+              <div class="fr-input-group">
+                <label class="fr-label" for="reg-password-confirm">Confirmer le mot de passe</label>
+                <input class="fr-input" type="password" id="reg-password-confirm" minlength="8" required>
+              </div>
+
+              <button class="fr-btn fr-mt-2w" type="submit">Créer mon compte</button>
+            </form>
+          </div>
+
+          <!-- MOT DE PASSE OUBLIÉ -->
+          <div id="panel-reset" class="fr-tabs__panel" role="tabpanel" aria-labelledby="tab-reset" tabindex="0">
+            <form id="reset-form">
+              <p class="fr-text--sm">Saisissez votre adresse mail pour réinitialiser votre mot de passe local.</p>
+              <div class="fr-input-group">
+                <label class="fr-label" for="reset-email">Adresse mail (RP)</label>
+                <input class="fr-input" type="email" id="reset-email" required>
+              </div>
+              <div class="fr-input-group">
+                <label class="fr-label" for="reset-password">Nouveau mot de passe</label>
+                <input class="fr-input" type="password" id="reset-password" minlength="8" required>
+              </div>
+              <div class="fr-input-group">
+                <label class="fr-label" for="reset-password-confirm">Confirmer le nouveau mot de passe</label>
+                <input class="fr-input" type="password" id="reset-password-confirm" minlength="8" required>
+              </div>
+              <button class="fr-btn fr-mt-2w" type="submit">Réinitialiser le mot de passe</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
 
-  <!-- Charge Supabase avant la configuration et le script de la page. -->
-  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js"></script>
+  <footer class="fr-footer" role="contentinfo" id="footer">
+    <div class="fr-container">
+      <div class="fr-footer__body">
+        <div class="fr-footer__brand fr-enlarge-link">
+          <p class="fr-logo">République<br>Française</p>
+        </div>
+        <div class="fr-footer__content">
+          <p class="fr-footer__content-desc">Tribunal judiciaire de Paris — Ministère de la Justice.</p>
+        </div>
+      </div>
+      <div class="fr-footer__bottom">
+        <ul class="fr-footer__bottom-list">
+          <li class="fr-footer__bottom-item"><a class="fr-footer__bottom-link" href="index.html">Accueil</a></li>
+          <li class="fr-footer__bottom-item"><a class="fr-footer__bottom-link" href="connexion.html">Connexion</a></li>
+          <li class="fr-footer__bottom-item"><a class="fr-footer__bottom-link" href="dossiers.html">Dossiers</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    (() => {
-      const supabaseClient = window.appSupabase;
-      const $ = id => document.getElementById(id);
+    const supabaseClient = window.appSupabase || null;
+    const ACCOUNTS_KEY = 'essonneDemoAccounts';
 
-      const gradeCatalog = {
-        'Gendarmerie': [
-          'Gendarme adjoint volontaire',
-          'Gendarme',
-          'Maréchal des logis-chef',
-          'Adjudant',
-          'Major',
-          'Lieutenant',
-          'Capitaine',
-          'Commandant'
-        ],
-        'Police Nationale': [
-          'Gardien de la paix stagiaire',
-          'Gardien de la paix',
-          'Brigadier',
-          'Brigadier-chef',
-          'Major',
-          'Lieutenant',
-          'Capitaine',
-          'Commissaire'
-        ],
-        'Police Municipale': [
-          'Gardien-brigadier',
-          'Brigadier-chef principal',
-          'Chef de service',
-          'Directeur de police municipale'
-        ],
-        'Sapeurs-Pompiers': [
-          'Sapeur',
-          'Caporal',
-          'Caporal-chef',
-          'Sergent',
-          'Adjudant',
-          'Lieutenant',
-          'Capitaine',
-          'Commandant'
-        ],
-        'SAMU': [
-          'Assistant de régulation médicale',
-          'Ambulancier',
-          'Infirmier',
-          'Médecin régulateur',
-          'Chef de service'
-        ],
-        'Tribunal Judiciaire': [
-          'Agent d’accueil',
-          'Greffier',
-          'Directeur des services de greffe',
-          'Magistrat',
-          'Procureur',
-          'Président'
-        ]
+    const gradeCatalog = {
+      'Gendarmerie': ['Gendarme Adjoint Volontaire', 'Gendarme', 'Maréchal des logis-chef', 'Adjudant'],
+      'Police Nationale': ['Gardien de la paix', 'Brigadier', 'Brigadier-chef', 'Major'],
+      'Sapeurs-Pompiers': ['Sapeur', 'Caporal', 'Sergent', 'Adjudant'],
+      'SAMU': ['Assistant de régulation médicale', 'Ambulancier', 'Infirmier', 'Médecin régulateur'],
+      'Tribunal Judiciaire': ['Agent d’accueil', 'Greffier', 'Directeur des services de greffe', 'Magistrat']
+    };
+
+    const $ = id => document.getElementById(id);
+    const getAccounts = () => { try { return JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || '[]'); } catch { return []; } };
+    const saveAccounts = a => localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(a));
+
+    function showAlert(msg, type = 'error') {
+      const box = $('alert-box');
+      box.className = `fr-alert fr-alert--${type} fr-mb-3w`;
+      $('alert-text').textContent = msg;
+      box.hidden = false;
+    }
+
+    // Gestion dynamique des champs Agent de l'État
+    function syncAgentFields() {
+      const isAgent = $('type-agent').checked;
+      $('agent-fields').hidden = !isAgent;
+      $('reg-service').required = isAgent;
+
+      const svc = $('reg-service').value;
+      const showDetails = isAgent && !!svc;
+      $('grade-group').hidden = !showDetails;
+      $('matricule-group').hidden = !showDetails;
+      $('reg-grade').required = showDetails;
+      $('reg-matricule').required = showDetails;
+
+      if (showDetails) {
+        $('matricule-label').textContent = svc === 'Gendarmerie' ? 'NIGEND' : 'Matricule / N° Agent';
+        const grades = gradeCatalog[svc] || [];
+        $('reg-grade').innerHTML = '<option value="">Sélectionnez un grade</option>' + grades.map(g => `<option value="${g}">${g}</option>`).join('');
+      }
+    }
+
+    $('type-civil').addEventListener('change', syncAgentFields);
+    $('type-agent').addEventListener('change', syncAgentFields);
+    $('reg-service').addEventListener('change', syncAgentFields);
+
+    // Pré-sélection via l'URL (?profil=agent ou ?profil=tribunal)
+    const profil = new URLSearchParams(location.search).get('profil');
+    if (profil === 'agent' || profil === 'tribunal') {
+      $('type-agent').checked = true;
+      syncAgentFields();
+      if (profil === 'tribunal') {
+        $('reg-service').value = 'Tribunal Judiciaire';
+        syncAgentFields();
+      }
+    }
+
+    // Connexion
+    $('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('alert-box').hidden = true;
+      const email = $('login-email').value.trim().toLowerCase();
+      const password = $('login-password').value;
+
+      if (supabaseClient) {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (!error && data.user) {
+          const m = data.user.user_metadata || {};
+          localStorage.setItem('currentUser', JSON.stringify({ ...m, email: data.user.email }));
+          location.href = 'dossiers.html';
+          return;
+        }
+      }
+
+      const acc = getAccounts().find(a => a.email === email && a.password === password);
+      if (!acc) return showAlert('Identifiant ou mot de passe incorrect.');
+      localStorage.setItem('currentUser', JSON.stringify(acc));
+      location.href = 'dossiers.html';
+    });
+
+    // Inscription
+    $('register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('alert-box').hidden = true;
+
+      const password = $('reg-password').value;
+      const passwordConfirm = $('reg-password-confirm').value;
+      if (password !== passwordConfirm) {
+        return showAlert('Les mots de passe ne correspondent pas.');
+      }
+
+      const isAgent = $('type-agent').checked;
+      const email = $('reg-email').value.trim().toLowerCase();
+      const firstName = $('reg-firstname').value.trim();
+      const lastName = $('reg-lastname').value.trim();
+
+      const profile = {
+        email,
+        firstName,
+        lastName,
+        name: `${firstName} ${lastName}`,
+        discord: $('reg-discord').value.trim(),
+        type: isAgent ? 'state' : 'citoyen',
+        service: isAgent ? $('reg-service').value : null,
+        grade: isAgent ? $('reg-grade').value : null,
+        stateIdentifier: isAgent ? $('reg-matricule').value.trim() : null,
+        password
       };
 
-      function showMessage(text, type = '') {
-        const box = $('alert-box');
-        box.textContent = text;
-        box.className = `message ${type}`.trim();
-        box.hidden = false;
-      }
-
-      function clearMessage() {
-        $('alert-box').hidden = true;
-        $('alert-box').textContent = '';
-      }
-
-      function syncAccountType() {
-        const isAgent = $('type-agent').checked;
-        $('agent-fields').hidden = !isAgent;
-        $('reg-service').required = isAgent;
-
-        if (!isAgent) {
-          $('reg-service').value = '';
-          updateGrades();
-        }
-      }
-
-      function updateGrades() {
-        const service = $('reg-service').value;
-        const gradeSelect = $('reg-grade');
-        const grades = gradeCatalog[service] || [];
-
-        gradeSelect.replaceChildren(new Option('Sélectionnez un grade', ''));
-
-        for (const grade of grades) {
-          gradeSelect.add(new Option(grade, grade));
-        }
-
-        const hasService = Boolean(service);
-        $('grade-group').hidden = !hasService;
-        gradeSelect.required = $('type-agent').checked && hasService;
-      }
-
-      $('type-civil').addEventListener('change', syncAccountType);
-      $('type-agent').addEventListener('change', syncAccountType);
-      $('reg-service').addEventListener('change', updateGrades);
-
-      $('register-form').addEventListener('submit', async event => {
-        event.preventDefault();
-        clearMessage();
-
-        if (!supabaseClient) {
-          showMessage(
-            'Supabase n’est pas configuré. Vérifiez supabase-config.js.',
-            'error'
-          );
-          return;
-        }
-
-        const isAgent = $('type-agent').checked;
-        const service = isAgent ? $('reg-service').value : null;
-        const grade = isAgent ? $('reg-grade').value : null;
-
-        if (isAgent && (!service || !grade)) {
-          showMessage('Sélectionnez un service et un grade.', 'error');
-          return;
-        }
-
-        const button = $('register-button');
-        button.disabled = true;
-
-        const email = $('reg-email').value.trim().toLowerCase();
-        const password = $('reg-password').value;
-
-        const profile = {
-          full_name: $('reg-name').value.trim(),
-          account_type: isAgent ? 'agent' : 'civil',
-          service,
-          grade
-        };
-
+      if (supabaseClient) {
         try {
-          const { data, error } = await supabaseClient.auth.signUp({
-            email,
-            password,
-            options: { data: profile }
-          });
+          await supabaseClient.auth.signUp({ email, password, options: { data: profile } });
+        } catch (err) {}
+      }
 
-          if (error) throw error;
+      const list = getAccounts();
+      if (list.some(a => a.email === email)) {
+        return showAlert('Un compte existe déjà avec cette adresse mail.');
+      }
+      list.push(profile);
+      saveAccounts(list);
+      localStorage.setItem('currentUser', JSON.stringify(profile));
+      location.href = 'dossiers.html';
+    });
 
-          if (data.session) {
-            showMessage('Compte créé. Vous êtes connecté.', 'success');
-            window.location.href = 'dossiers.html';
-          } else {
-            showMessage(
-              'Compte créé. Consultez votre e-mail pour confirmer votre adresse avant de vous connecter.',
-              'success'
-            );
-          }
-        } catch (error) {
-          console.error(error);
-          showMessage(`Inscription impossible : ${error.message}`, 'error');
-        } finally {
-          button.disabled = false;
-        }
-      });
+    // Réinitialisation mot de passe
+    $('reset-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      $('alert-box').hidden = true;
+      const email = $('reset-email').value.trim().toLowerCase();
+      const pw = $('reset-password').value;
+      const pwc = $('reset-password-confirm').value;
 
-      $('login-form').addEventListener('submit', async event => {
-        event.preventDefault();
-        clearMessage();
+      if (pw !== pwc) return showAlert('Les mots de passe ne correspondent pas.');
 
-        if (!supabaseClient) {
-          showMessage('Supabase n’est pas configuré.', 'error');
-          return;
-        }
+      const list = getAccounts();
+      const idx = list.findIndex(a => a.email === email);
+      if (idx < 0) return showAlert('Aucun compte trouvé avec cette adresse mail.');
 
-        try {
-          const { error } = await supabaseClient.auth.signInWithPassword({
-            email: $('login-email').value.trim().toLowerCase(),
-            password: $('login-password').value
-          });
-
-          if (error) throw error;
-          window.location.href = 'dossiers.html';
-        } catch (error) {
-          console.error(error);
-          showMessage(`Connexion impossible : ${error.message}`, 'error');
-        }
-      });
-
-      $('forgot-password').addEventListener('click', async () => {
-        clearMessage();
-
-        if (!supabaseClient) {
-          showMessage('Supabase n’est pas configuré.', 'error');
-          return;
-        }
-
-        const email = $('login-email').value.trim().toLowerCase();
-
-        if (!email) {
-          showMessage(
-            'Saisissez votre adresse e-mail dans le champ de connexion, puis réessayez.',
-            'error'
-          );
-          return;
-        }
-
-        try {
-          const { error } =
-            await supabaseClient.auth.resetPasswordForEmail(email);
-
-          if (error) throw error;
-
-          showMessage(
-            'Si cette adresse peut recevoir une réinitialisation, un e-mail va être envoyé.',
-            'success'
-          );
-        } catch (error) {
-          console.error(error);
-          showMessage(`Demande impossible : ${error.message}`, 'error');
-        }
-      });
-
-      syncAccountType();
-    })();
+      list[idx].password = pw;
+      saveAccounts(list);
+      showAlert('Mot de passe modifié avec succès. Vous pouvez vous connecter.', 'success');
+      e.target.reset();
+    });
   </script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.module.min.js"></script>
 </body>
 </html>
