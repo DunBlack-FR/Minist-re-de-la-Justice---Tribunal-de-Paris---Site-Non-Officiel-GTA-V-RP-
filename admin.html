@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr" data-fr-scheme="system">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration & RH - Tribunal de Paris</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header role="banner" class="fr-header">
+    <div class="fr-header__body">
+      <div class="fr-container">
+        <div class="fr-header__body-row">
+          <div class="fr-header__brand fr-enlarge-link">
+            <div class="fr-header__brand-top">
+              <div class="fr-header__logo">
+                <p class="fr-logo">République<br>Française</p>
+              </div>
+            </div>
+            <div class="fr-header__service">
+              <a href="index.html" title="Accueil - Tribunal de Paris">
+                <p class="fr-header__service-title">Tribunal judiciaire de Paris</p>
+              </a>
+              <p class="fr-header__service-tagline">Gestion des effectifs & Habilitations RH</p>
+            </div>
+          </div>
+          <div class="fr-header__tools">
+            <div class="fr-header__tools-links">
+              <ul class="fr-btns-group">
+                <li><a class="fr-btn fr-btn--secondary" href="dossiers.html">Mes dossiers</a></li>
+                <li><a class="fr-btn" href="index.html">Accueil</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main role="main" class="fr-container fr-my-5w">
+    <div class="fr-grid-row fr-grid-row--middle fr-mb-3w">
+      <div class="fr-col">
+        <h1 class="fr-h2 fr-mb-1v" id="admin-title">Gestion des comptes</h1>
+        <p class="fr-text--sm fr-text--mention-grey" id="admin-subtitle">Chargement...</p>
+      </div>
+    </div>
+
+    <!-- Barre de recherche et filtres -->
+    <div class="fr-grid-row fr-grid-row--gutters fr-mb-4w">
+      <div class="fr-col-12 fr-col-md-6">
+        <div class="fr-search-bar" role="search">
+          <label class="fr-label" for="search-input">Rechercher un agent</label>
+          <input class="fr-input" placeholder="Nom, prénom, matricule..." type="search" id="search-input" oninput="renderTable()">
+          <button class="fr-btn" title="Rechercher" type="button">Rechercher</button>
+        </div>
+      </div>
+      <div class="fr-col-12 fr-col-md-4" id="service-filter-container" style="display: none;">
+        <select class="fr-select" id="service-filter" onchange="renderTable()">
+          <option value="ALL">Tous les services</option>
+          <option value="Tribunal">Tribunal</option>
+          <option value="Gendarmerie">Gendarmerie</option>
+          <option value="Police Nationale">Police Nationale</option>
+          <option value="Police Municipale">Police Municipale</option>
+          <option value="Préfecture">Préfecture</option>
+          <option value="Sapeurs-Pompiers">Sapeurs-Pompiers</option>
+          <option value="SAMU">SAMU</option>
+          <option value="Civil">Civil</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Tableau des comptes -->
+    <div class="fr-table fr-table--bordered">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Agent / Citoyen</th>
+            <th scope="col">Service</th>
+            <th scope="col">Matricule</th>
+            <th scope="col">Grade / Fonction</th>
+            <th scope="col" id="col-rh" style="display: none;">Délégation RH</th>
+            <th scope="col" id="col-actions" style="display: none;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="users-table-body">
+          <tr><td colspan="6">Chargement des comptes...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    const SUPABASE_URL = "VOTRE_URL_SUPABASE";
+    const SUPABASE_KEY = "VOTRE_CLE_ANON";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const GRADES_PAR_SERVICE = {
+      "Gendarmerie": ["Gendarme", "Maréchal des logis-chef", "Adjudant", "Adjudant-chef", "Major", "Lieutenant", "Capitaine", "Commandant"],
+      "Police Nationale": ["Gardien de la Paix", "Brigadier-Chef", "Major", "Lieutenant", "Capitaine", "Commandant", "Commissaire"],
+      "Police Municipale": ["Gardien-Brigadier", "Brigadier-Chef Principal", "Chef de Service", "Directeur de Police Municipale"],
+      "Sapeurs-Pompiers": ["Sapeur", "Caporal", "Caporal-Chef", "Sergent", "Adjudant", "Lieutenant", "Capitaine", "Commandant"],
+      "SAMU": ["Ambulancier", "Infirmier", "Médecin Urgentiste", "Chef de Service"],
+      "Préfecture": ["Agent Administratif", "Secrétaire Administratif", "Attaché Préfectoral", "Sous-Préfet", "Préfet", "RH"],
+      "Tribunal": ["Greffier", "Substitut du Procureur", "Procureur", "Procureur de la République", "Juge d'Instruction", "Magistrat"],
+      "Civil": ["Citoyen", "Avocat", "Entreprise"]
+    };
+
+    let currentUser = null;
+    let isProcureur = false;
+    let allUsers = [];
+
+    async function init() {
+      currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+      if (!currentUser) {
+        window.location.href = 'connexion.html';
+        return;
+      }
+
+      isProcureur = (currentUser.grade === 'Procureur' || currentUser.grade === 'Procureur de la République');
+
+      if (!isProcureur && !currentUser.is_rh) {
+        alert("Accès refusé : réservé au Procureur de la République et aux RH désignés.");
+        window.location.href = 'index.html';
+        return;
+      }
+
+      if (isProcureur) {
+        document.getElementById('admin-title').textContent = "Administration Générale (Procureur de la République)";
+        document.getElementById('admin-subtitle').textContent = "Vous avez accès à tous les services, à la désignation des RH et à la suppression de comptes.";
+        document.getElementById('service-filter-container').style.display = 'block';
+        document.getElementById('col-rh').style.display = 'table-cell';
+        document.getElementById('col-actions').style.display = 'table-cell';
+      } else {
+        document.getElementById('admin-title').textContent = `Gestion RH — ${currentUser.service}`;
+        document.getElementById('admin-subtitle').textContent = "Vous pouvez modifier les grades et fonctions des agents de votre service.";
+      }
+
+      await loadUsers();
+    }
+
+    async function loadUsers() {
+      let query = supabaseClient.from('profiles').select('*').order('last_name', { ascending: true });
+      
+      // Si simple RH, on ne charge que son service
+      if (!isProcureur) {
+        query = query.eq('service', currentUser.service);
+      }
+
+      const { data, error } = await query;
+      if (error) {
+        alert("Erreur de chargement : " + error.message);
+        return;
+      }
+      allUsers = data || [];
+      renderTable();
+    }
+
+    function renderTable() {
+      const search = document.getElementById('search-input').value.toLowerCase();
+      const serviceFilter = document.getElementById('service-filter').value;
+
+      const filtered = allUsers.filter(u => {
+        const fullName = `${u.first_name || ''} ${u.last_name || ''} ${u.name || ''} ${u.matricule || ''}`.toLowerCase();
+        const matchSearch = fullName.includes(search);
+        const matchService = !isProcureur || serviceFilter === 'ALL' || u.service === serviceFilter;
+        return matchSearch && matchService;
+      });
+
+      const tbody = document.getElementById('users-table-body');
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6">Aucun compte trouvé.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(u => {
+        const service = u.service || 'Civil';
+        const grades = GRADES_PAR_SERVICE[service] || ["Agent", "Responsable", "Direction"];
+        const gradeOptions = grades.map(g => `<option value="${g}" ${u.grade === g ? 'selected' : ''}>${g}</option>`).join('');
+        const fullName = [u.first_name, u.last_name].filter(Boolean).join(' ') || u.name || 'Sans nom';
+
+        return `
+          <tr>
+            <td><strong>${fullName}</strong></td>
+            <td><span class="fr-badge fr-badge--sm">${service}</span></td>
+            <td>${u.matricule || '-'}</td>
+            <td>
+              <select class="fr-select fr-select--sm" onchange="updateGrade('${u.id}', this.value)">
+                ${gradeOptions}
+              </select>
+            </td>
+            ${isProcureur ? `
+              <td>
+                <div class="fr-checkbox-group fr-checkbox-group--sm">
+                  <input type="checkbox" id="rh-${u.id}" ${u.is_rh ? 'checked' : ''} onchange="toggleRH('${u.id}', this.checked)">
+                  <label class="fr-label" for="rh-${u.id}">RH Service</label>
+                </div>
+              </td>
+              <td>
+                <button class="fr-btn fr-btn--secondary fr-btn--sm" onclick="deleteUser('${u.id}', '${fullName.replace(/'/g, "\\'")}')">
+                  Supprimer
+                </button>
+              </td>
+            ` : ''}
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function updateGrade(userId, newGrade) {
+      const { error } = await supabaseClient.from('profiles').update({ grade: newGrade }).eq('id', userId);
+      if (error) return alert("Erreur : " + error.message);
+      const target = allUsers.find(u => u.id === userId);
+      if (target) target.grade = newGrade;
+    }
+
+    async function toggleRH(userId, isRh) {
+      if (!isProcureur) return;
+      const { error } = await supabaseClient.from('profiles').update({ is_rh: isRh }).eq('id', userId);
+      if (error) return alert("Erreur : " + error.message);
+      const target = allUsers.find(u => u.id === userId);
+      if (target) target.is_rh = isRh;
+    }
+
+    async function deleteUser(userId, name) {
+      if (!isProcureur) return;
+      if (userId === currentUser.id) return alert("Vous ne pouvez pas supprimer votre propre compte.");
+      if (!confirm(`Voulez-vous vraiment supprimer le compte de ${name} ?`)) return;
+
+      const { error } = await supabaseClient.from('profiles').delete().eq('id', userId);
+      if (error) return alert("Erreur lors de la suppression : " + error.message);
+      
+      allUsers = allUsers.filter(u => u.id !== userId);
+      renderTable();
+    }
+
+    init();
+  </script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.module.min.js"></script>
+</body>
+</html>
