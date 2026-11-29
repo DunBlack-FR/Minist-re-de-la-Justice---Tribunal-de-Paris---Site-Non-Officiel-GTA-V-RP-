@@ -4,191 +4,96 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="theme-color" content="#000091">
-  <meta name="description" content="Connexion et création de compte — Tribunal judiciaire de Paris — Ministère de la Justice">
   <title>Connexion — Tribunal judiciaire de Paris — Ministère de la Justice</title>
-
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/utility/icons/icons.min.css">
-
   <style>
-    .auth-section {
-      background-color: var(--background-alt-grey);
-      min-height: 65vh;
-      padding: 3rem 0;
-    }
-    .auth-card {
-      background-color: var(--background-default-grey);
-      border: 1px solid var(--border-default-grey);
-      padding: 2rem;
-    }
-    .hidden {
-      display: none !important;
-    }
+    .auth-section { background-color: var(--background-alt-grey); min-height: 65vh; padding: 3rem 0; }
+    .auth-card { background-color: var(--background-default-grey); border: 1px solid var(--border-default-grey); padding: 2rem; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="fr-skiplinks">
-    <nav class="fr-container" aria-label="Accès rapide">
-      <ul class="fr-skiplinks__list">
-        <li><a class="fr-link" href="#contenu">Contenu</a></li>
-        <li><a class="fr-link" href="#header-navigation">Menu</a></li>
-        <li><a class="fr-link" href="#footer">Pied de page</a></li>
-      </ul>
-    </nav>
-  </div>
-
   <header role="banner" class="fr-header">
     <div class="fr-header__body">
       <div class="fr-container">
         <div class="fr-header__body-row">
           <div class="fr-header__brand fr-enlarge-link">
             <div class="fr-header__brand-top">
-              <div class="fr-header__logo">
-                <p class="fr-logo">
-                  Ministère<br>
-                  de la Justice
-                </p>
-              </div>
-              <div class="fr-header__navbar">
-                <button class="fr-btn--menu fr-btn" data-fr-opened="false" aria-controls="modal-menu" aria-haspopup="menu" id="button-menu" title="Menu">
-                  Menu
-                </button>
-              </div>
+              <div class="fr-header__logo"><p class="fr-logo">Ministère<br>de la Justice</p></div>
             </div>
             <div class="fr-header__service">
-              <a href="index.html" title="Accueil - Tribunal judiciaire de Paris - Ministère de la Justice">
+              <a href="dossiers.html" title="Portail Dossiers">
                 <p class="fr-header__service-title">Tribunal judiciaire de Paris</p>
               </a>
-              <p class="fr-header__service-tagline">Cour d'appel de Paris</p>
+              <p class="fr-header__service-tagline">Portail des procédures & Services de l'État</p>
             </div>
           </div>
-
           <div class="fr-header__tools">
             <div class="fr-header__tools-links">
               <ul class="fr-btns-group">
-                <li>
-                  <a class="fr-btn fr-icon-account-circle-line" id="header-auth-btn" href="connexion.html">
-                    Connexion
-                  </a>
-                </li>
+                <li><a class="fr-btn fr-icon-folder-2-line" href="dossiers.html">Portail Dossiers</a></li>
               </ul>
             </div>
           </div>
         </div>
       </div>
     </div>
-
-    <div class="fr-header__menu fr-modal" id="modal-menu" aria-labelledby="button-menu">
-      <div class="fr-container">
-        <button class="fr-btn--close fr-btn" aria-controls="modal-menu" title="Fermer">Fermer</button>
-        <div class="fr-header__menu-links"></div>
-        <nav class="fr-nav" id="header-navigation" role="navigation" aria-label="Menu principal">
-          <ul class="fr-nav__list">
-            <li class="fr-nav__item">
-              <a class="fr-nav__link" href="index.html">Accueil</a>
-            </li>
-            <li class="fr-nav__item">
-              <a class="fr-nav__link" href="dossiers.html">Dossiers & Procédures</a>
-            </li>
-            <li class="fr-nav__item">
-              <a class="fr-nav__link" id="nav-auth-link" href="connexion.html" aria-current="page">Connexion</a>
-            </li>
-          </ul>
-        </nav>
-      </div>
-    </div>
   </header>
 
-  <main id="contenu" role="main" class="auth-section">
+  <main id="contenu" class="auth-section">
     <div class="fr-container">
       <div class="fr-grid-row fr-grid-row--center">
         <div class="fr-col-12 fr-col-md-8 fr-col-lg-6">
 
-          <div id="auth-alert" class="fr-alert fr-mb-3w hidden" role="alert">
-            <p class="fr-alert__title" id="auth-alert-title"></p>
-            <p id="auth-alert-desc"></p>
+          <div id="alert-box" class="fr-alert hidden fr-mb-3w" role="alert">
+            <h3 class="fr-alert__title" id="alert-title"></h3>
+            <p id="alert-message"></p>
           </div>
 
-          <!-- VUE NON CONNECTÉ -->
+          <!-- Vue non connectée -->
           <div id="guest-view" class="auth-card">
-            <h1 class="fr-h2 fr-mb-1w">Espace personnel et professionnel</h1>
-            <p class="fr-text--sm fr-mb-3w">Accédez à votre compte ou créez-en un nouveau.</p>
-
             <div class="fr-tabs">
-              <ul class="fr-tabs__list" role="tablist" aria-label="Connexion ou création de compte">
+              <ul class="fr-tabs__list" role="tablist">
                 <li role="presentation">
-                  <button id="tab-login" class="fr-tabs__tab" tabindex="0" role="tab" aria-selected="true" aria-controls="panel-login">
-                    Se connecter
-                  </button>
+                  <button id="tab-login" class="fr-tabs__tab" tabindex="0" role="tab" aria-selected="true" aria-controls="panel-login">Se connecter</button>
                 </li>
                 <li role="presentation">
-                  <button id="tab-register" class="fr-tabs__tab" tabindex="-1" role="tab" aria-selected="false" aria-controls="panel-register">
-                    Créer un compte
-                  </button>
+                  <button id="tab-register" class="fr-tabs__tab" tabindex="-1" role="tab" aria-selected="false" aria-controls="panel-register">Créer un compte</button>
                 </li>
               </ul>
 
-              <!-- Connexion -->
-              <div id="panel-login" class="fr-tabs__panel fr-tabs__panel--selected" role="tabpanel" aria-labelledby="tab-login" tabindex="0">
+              <!-- Onglet Connexion -->
+              <div id="panel-login" class="fr-tabs__panel fr-tabs__panel--selected" role="tabpanel" aria-labelledby="tab-login">
+                <h1 class="fr-h4 fr-mb-3w">Connexion au portail</h1>
                 <form id="login-form">
                   <div class="fr-input-group">
                     <label class="fr-label" for="login-email">Adresse électronique</label>
-                    <input class="fr-input" type="email" id="login-email" required autocomplete="email">
+                    <input class="fr-input" type="email" id="login-email" required>
                   </div>
                   <div class="fr-input-group">
                     <label class="fr-label" for="login-password">Mot de passe</label>
-                    <input class="fr-input" type="password" id="login-password" required autocomplete="current-password">
+                    <input class="fr-input" type="password" id="login-password" required>
                   </div>
-                  <button type="submit" class="fr-btn fr-btn--lg fr-mt-2w">Se connecter</button>
+                  <button type="submit" class="fr-btn fr-btn--icon-left fr-icon-lock-line">Se connecter</button>
                 </form>
               </div>
 
-              <!-- Création de compte -->
-              <div id="panel-register" class="fr-tabs__panel" role="tabpanel" aria-labelledby="tab-register" tabindex="0">
+              <!-- Onglet Inscription -->
+              <div id="panel-register" class="fr-tabs__panel" role="tabpanel" aria-labelledby="tab-register">
+                <h1 class="fr-h4 fr-mb-3w">Créer un compte</h1>
                 <form id="register-form">
                   <div class="fr-select-group">
-                    <label class="fr-label" for="reg-type">Type de compte</label>
-                    <select class="fr-select" id="reg-type" required>
-                      <option value="particulier">Particulier / Citoyen</option>
-                      <option value="etat">Services de l'État / Tribunal</option>
-                      <option value="entreprise">Entreprise / Professionnel</option>
+                    <label class="fr-label" for="reg-service">Service de l'État / Juridiction</label>
+                    <select class="fr-select" id="reg-service" required>
+                      <option value="">Sélectionner un service...</option>
+                      <option value="Gendarmerie Nationale">Gendarmerie Nationale</option>
+                      <option value="Police Nationale">Police Nationale</option>
+                      <option value="Police Municipale">Police Municipale</option>
+                      <option value="Préfecture">Préfecture</option>
+                      <option value="Tribunal judiciaire">Tribunal judiciaire</option>
                     </select>
                   </div>
-
-                  <!-- Champs Services de l'État / Tribunal -->
-                  <div id="fields-etat" class="hidden fr-my-2w fr-p-2w fr-background-alt--blue-france">
-                    <div class="fr-select-group">
-                      <label class="fr-label" for="reg-service">Service / Institution</label>
-                      <select class="fr-select" id="reg-service">
-                        <option value="Gendarmerie Nationale">Gendarmerie Nationale</option>
-                        <option value="Police Nationale">Police Nationale</option>
-                        <option value="Police Municipale">Police Municipale</option>
-                        <option value="Préfecture">Préfecture</option>
-                        <option value="Tribunal judiciaire">Tribunal judiciaire (Magistrat / Greffe)</option>
-                      </select>
-                    </div>
-                    <div class="fr-select-group">
-                      <label class="fr-label" for="reg-grade">Grade / Fonction</label>
-                      <select class="fr-select" id="reg-grade"></select>
-                    </div>
-                    <div class="fr-input-group">
-                      <label class="fr-label" for="reg-matricule">NIGEND / Matricule</label>
-                      <input class="fr-input" type="text" id="reg-matricule" placeholder="Ex : 123456">
-                    </div>
-                  </div>
-
-                  <!-- Champs Entreprise -->
-                  <div id="fields-entreprise" class="hidden fr-my-2w fr-p-2w fr-background-alt--blue-france">
-                    <div class="fr-input-group">
-                      <label class="fr-label" for="reg-company">Raison sociale / Nom de l'entreprise</label>
-                      <input class="fr-input" type="text" id="reg-company">
-                    </div>
-                    <div class="fr-input-group">
-                      <label class="fr-label" for="reg-siret">Numéro SIRET</label>
-                      <input class="fr-input" type="text" id="reg-siret" placeholder="14 chiffres">
-                    </div>
-                  </div>
-
                   <div class="fr-grid-row fr-grid-row--gutters">
                     <div class="fr-col-12 fr-col-sm-6">
                       <div class="fr-input-group">
@@ -203,46 +108,39 @@
                       </div>
                     </div>
                   </div>
-
+                  <div class="fr-input-group">
+                    <label class="fr-label" for="reg-matricule">Matricule / NIGEND (optionnel)</label>
+                    <input class="fr-input" type="text" id="reg-matricule">
+                  </div>
                   <div class="fr-input-group">
                     <label class="fr-label" for="reg-email">Adresse électronique</label>
                     <input class="fr-input" type="email" id="reg-email" required>
                   </div>
                   <div class="fr-input-group">
-                    <label class="fr-label" for="reg-password">
-                      Mot de passe
-                      <span class="fr-hint-text">Minimum 6 caractères</span>
-                    </label>
-                    <input class="fr-input" type="password" id="reg-password" minlength="6" required autocomplete="new-password">
+                    <label class="fr-label" for="reg-password">Mot de passe</label>
+                    <input class="fr-input" type="password" id="reg-password" minlength="6" required>
                   </div>
                   <div class="fr-input-group">
                     <label class="fr-label" for="reg-password-confirm">Confirmer le mot de passe</label>
-                    <input class="fr-input" type="password" id="reg-password-confirm" minlength="6" required autocomplete="new-password">
+                    <input class="fr-input" type="password" id="reg-password-confirm" minlength="6" required>
                   </div>
-
-                  <button type="submit" class="fr-btn fr-btn--lg fr-mt-2w">Créer mon compte</button>
+                  <button type="submit" class="fr-btn fr-btn--icon-left fr-icon-user-add-line">Créer le compte</button>
                 </form>
               </div>
             </div>
           </div>
 
-          <!-- VUE CONNECTÉ -->
+          <!-- Vue connectée -->
           <div id="user-view" class="auth-card hidden">
-            <div class="fr-mb-3w">
-              <p class="fr-badge fr-badge--info fr-mb-1w" id="user-badge"></p>
-              <h1 class="fr-h2 fr-mb-1w" id="user-fullname"></h1>
-              <p class="fr-text--sm fr-mb-0" id="user-details"></p>
+            <h1 class="fr-h4 fr-mb-1w">Mon espace personnel</h1>
+            <p class="fr-text--sm fr-mb-3w" id="user-info-text"></p>
+            <div class="fr-btns-group fr-btns-group--inline fr-mb-4w">
+              <a href="dossiers.html" class="fr-btn fr-icon-folder-2-line">Accéder au Portail Dossiers</a>
+              <button id="logout-btn" class="fr-btn fr-btn--secondary fr-icon-logout-box-r-line">Se déconnecter</button>
             </div>
 
-            <div id="portal-access-box" class="fr-my-3w hidden">
-              <a href="dossiers.html" class="fr-btn fr-btn--lg fr-icon-folder-2-line fr-btn--icon-left">
-                Accéder au portail des dossiers et procédures
-              </a>
-            </div>
-
-            <hr class="fr-hr fr-my-3w">
-
-            <h2 class="fr-h4 fr-mb-2w">Modifier mon mot de passe</h2>
+            <hr class="fr-hr">
+            <h2 class="fr-h5 fr-mt-3w fr-mb-2w">Modifier mon mot de passe</h2>
             <form id="password-form">
               <div class="fr-input-group">
                 <label class="fr-label" for="old-password">Mot de passe actuel</label>
@@ -256,17 +154,8 @@
                 <label class="fr-label" for="new-password-confirm">Confirmer le nouveau mot de passe</label>
                 <input class="fr-input" type="password" id="new-password-confirm" minlength="6" required>
               </div>
-              <button type="submit" class="fr-btn fr-btn--secondary">Mettre à jour le mot de passe</button>
+              <button type="submit" class="fr-btn">Enregistrer le nouveau mot de passe</button>
             </form>
-
-            <hr class="fr-hr fr-my-3w">
-
-            <div class="fr-btns-group fr-btns-group--inline">
-              <a href="index.html" class="fr-btn fr-btn--tertiary">Retour à l'accueil</a>
-              <button type="button" id="logout-btn" class="fr-btn fr-icon-logout-box-r-line fr-btn--icon-left">
-                Se déconnecter
-              </button>
-            </div>
           </div>
 
         </div>
@@ -274,297 +163,150 @@
     </div>
   </main>
 
-  <footer class="fr-footer" role="contentinfo" id="footer">
-    <div class="fr-container">
-      <div class="fr-footer__body">
-        <div class="fr-footer__brand fr-enlarge-link">
-          <a href="index.html" title="Retour à l'accueil">
-            <p class="fr-logo">
-              Ministère<br>
-              de la Justice
-            </p>
-          </a>
-        </div>
-        <div class="fr-footer__content">
-          <p class="fr-footer__content-desc">
-            Tribunal judiciaire de Paris — Ministère de la Justice.
-          </p>
-        </div>
-      </div>
-      <div class="fr-footer__bottom">
-        <ul class="fr-footer__bottom-list">
-          <li class="fr-footer__bottom-item">
-            <a class="fr-footer__bottom-link" href="index.html">Accueil</a>
-          </li>
-          <li class="fr-footer__bottom-item">
-            <a class="fr-footer__bottom-link" href="dossiers.html">Dossiers & Procédures</a>
-          </li>
-          <li class="fr-footer__bottom-item">
-            <a class="fr-footer__bottom-link" id="footer-auth-link" href="connexion.html">Connexion</a>
-          </li>
-        </ul>
-        <div class="fr-footer__bottom-copy">
-          <p>République Française · Liberté, Égalité, Fraternité</p>
-        </div>
-      </div>
-    </div>
-  </footer>
-
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
   <script>
-    (() => {
-      const STORAGE_ACCOUNTS = 'essonneDemoAccounts';
-      const STORAGE_SESSION = 'essonneDemoSession';
+    (function () {
+      const SESSION_KEY = 'tj_session_user';
+      const guestView = document.getElementById('guest-view');
+      const userView = document.getElementById('user-view');
+      const alertBox = document.getElementById('alert-box');
 
-      const GRADES_BY_SERVICE = {
-        'Gendarmerie Nationale': [
-          'Gendarme adjoint volontaire (GAV)',
-          'Élève-gendarme',
-          'Gendarme',
-          'Maréchal des logis-chef',
-          'Adjudant',
-          'Adjudant-chef',
-          'Major',
-          'Sous-lieutenant',
-          'Lieutenant',
-          'Capitaine',
-          'Chef d\'escadron',
-          'Lieutenant-colonel',
-          'Colonel',
-          'Général'
-        ],
-        'Police Nationale': [
-          'Gardien de la paix stagiaire',
-          'Gardien de la paix',
-          'Brigadier-chef',
-          'Major',
-          'Lieutenant de police',
-          'Capitaine de police',
-          'Commandant de police',
-          'Commissaire de police',
-          'Commissaire divisionnaire'
-        ],
-        'Police Municipale': [
-          'Gardien-brigadier',
-          'Brigadier-chef principal',
-          'Chef de service de police municipale',
-          'Directeur de police municipale'
-        ],
-        'Préfecture': [
-          'Agent administratif',
-          'Secrétaire administratif',
-          'Attaché d\'administration',
-          'Sous-préfet',
-          'Préfet'
-        ],
-        'Tribunal judiciaire': [
-          'Greffier',
-          'Greffier en chef',
-          'Substitut du procureur',
-          'Procureur de la République',
-          'Juge d\'instruction',
-          'Président du tribunal'
-        ]
-      };
-
-      const updateGradeOptions = () => {
-        const service = document.getElementById('reg-service').value;
-        const gradeSelect = document.getElementById('reg-grade');
-        const grades = GRADES_BY_SERVICE[service] || [];
-        gradeSelect.innerHTML = grades.map(g => `<option value="${g}">${g}</option>`).join('');
-      };
-
-      const getAccounts = () => {
-        try {
-          const data = JSON.parse(localStorage.getItem(STORAGE_ACCOUNTS) || '[]');
-          return Array.isArray(data) ? data : [];
-        } catch {
-          return [];
-        }
-      };
-
-      const saveAccounts = (accounts) => {
-        localStorage.setItem(STORAGE_ACCOUNTS, JSON.stringify(accounts));
-      };
-
-      const showAlert = (type, title, desc) => {
-        const alertBox = document.getElementById('auth-alert');
+      function showAlert(type, title, msg) {
         alertBox.className = `fr-alert fr-alert--${type} fr-mb-3w`;
-        document.getElementById('auth-alert-title').textContent = title;
-        document.getElementById('auth-alert-desc').textContent = desc;
-      };
+        document.getElementById('alert-title').textContent = title;
+        document.getElementById('alert-message').textContent = msg;
+      }
 
-      const hideAlert = () => {
-        document.getElementById('auth-alert').classList.add('hidden');
-      };
+      function hideAlert() { alertBox.classList.add('hidden'); }
 
-      const updateUI = () => {
-        const email = localStorage.getItem(STORAGE_SESSION);
-        const accounts = getAccounts();
-        const user = email ? accounts.find(a => a.email === email) : null;
+      function getSession() {
+        try { return JSON.parse(localStorage.getItem(SESSION_KEY)); } catch { return null; }
+      }
 
-        const guestView = document.getElementById('guest-view');
-        const userView = document.getElementById('user-view');
-        const portalBox = document.getElementById('portal-access-box');
-        const headerBtn = document.getElementById('header-auth-btn');
-        const navLink = document.getElementById('nav-auth-link');
-        const footerLink = document.getElementById('footer-auth-link');
-
+      function updateUI() {
+        const user = getSession();
         if (user) {
-          const fullName = [user.firstName, user.lastName].filter(Boolean).join(' ').trim() || 'Mon espace';
-          if (headerBtn) headerBtn.textContent = fullName;
-          if (navLink) navLink.textContent = fullName;
-          if (footerLink) footerLink.textContent = fullName;
-
           guestView.classList.add('hidden');
           userView.classList.remove('hidden');
-
-          document.getElementById('user-fullname').textContent = fullName;
-
-          let badgeText = 'Particulier';
-          let detailsText = user.email;
-          if (user.type === 'etat') {
-            badgeText = user.service || "Service de l'État";
-            const parts = [user.grade, user.matricule ? 'Matricule : ' + user.matricule : '', user.email].filter(Boolean);
-            detailsText = parts.join(' · ');
-            portalBox.classList.remove('hidden');
-          } else {
-            portalBox.classList.add('hidden');
-            if (user.type === 'entreprise') {
-              badgeText = 'Entreprise';
-              detailsText = `${user.companyName || ''} ${user.siret ? '(SIRET : ' + user.siret + ')' : ''} · ${user.email}`;
-            }
-          }
-
-          document.getElementById('user-badge').textContent = badgeText;
-          document.getElementById('user-details').textContent = detailsText;
+          document.getElementById('user-info-text').innerHTML =
+            `Connecté en tant que <strong>${user.first_name} ${user.last_name}</strong> — <span class="fr-badge fr-badge--info fr-badge--sm">${user.service}</span>`;
         } else {
-          if (headerBtn) headerBtn.textContent = 'Connexion';
-          if (navLink) navLink.textContent = 'Connexion';
-          if (footerLink) footerLink.textContent = 'Connexion';
-
           guestView.classList.remove('hidden');
           userView.classList.add('hidden');
-          portalBox.classList.add('hidden');
         }
-      };
+      }
 
-      document.getElementById('reg-type').addEventListener('change', (e) => {
-        const val = e.target.value;
-        document.getElementById('fields-etat').classList.toggle('hidden', val !== 'etat');
-        document.getElementById('fields-entreprise').classList.toggle('hidden', val !== 'entreprise');
-      });
-
-      document.getElementById('reg-service').addEventListener('change', updateGradeOptions);
-
-      document.getElementById('login-form').addEventListener('submit', (e) => {
+      // Connexion
+      document.getElementById('login-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         hideAlert();
         const email = document.getElementById('login-email').value.trim().toLowerCase();
         const password = document.getElementById('login-password').value;
 
-        const accounts = getAccounts();
-        const user = accounts.find(a => a.email === email && a.password === password);
+        const { data, error } = await supabaseClient
+          .from('accounts')
+          .select('*')
+          .eq('email', email)
+          .eq('password', password)
+          .maybeSingle();
 
-        if (!user) {
-          showAlert('error', 'Échec de la connexion', 'Adresse électronique ou mot de passe incorrect.');
+        if (error || !data) {
+          showAlert('error', 'Échec de connexion', 'Email ou mot de passe incorrect.');
           return;
         }
 
-        localStorage.setItem(STORAGE_SESSION, user.email);
+        localStorage.setItem(SESSION_KEY, JSON.stringify(data));
+        e.target.reset();
         updateUI();
-        showAlert('success', 'Connexion réussie', 'Vous êtes maintenant connecté à votre espace.');
+        showAlert('success', 'Connexion réussie', `Bienvenue ${data.first_name} ${data.last_name}.`);
       });
 
-      document.getElementById('register-form').addEventListener('submit', (e) => {
+      // Inscription
+      document.getElementById('register-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         hideAlert();
-
-        const type = document.getElementById('reg-type').value;
-        const firstName = document.getElementById('reg-firstname').value.trim();
-        const lastName = document.getElementById('reg-lastname').value.trim();
-        const email = document.getElementById('reg-email').value.trim().toLowerCase();
         const password = document.getElementById('reg-password').value;
-        const passwordConfirm = document.getElementById('reg-password-confirm').value;
+        const confirm = document.getElementById('reg-password-confirm').value;
 
-        if (password !== passwordConfirm) {
-          showAlert('error', 'Erreur de mot de passe', 'Les deux mots de passe saisis ne correspondent pas.');
-          return;
-        }
-
-        const accounts = getAccounts();
-        if (accounts.some(a => a.email === email)) {
-          showAlert('error', 'Compte existant', 'Un compte est déjà associé à cette adresse électronique.');
+        if (password !== confirm) {
+          showAlert('error', 'Erreur', 'Les deux mots de passe ne correspondent pas.');
           return;
         }
 
         const newAccount = {
-          type,
-          firstName,
-          lastName,
-          email,
-          password
+          email: document.getElementById('reg-email').value.trim().toLowerCase(),
+          password,
+          type: 'etat',
+          service: document.getElementById('reg-service').value,
+          first_name: document.getElementById('reg-firstname').value.trim(),
+          last_name: document.getElementById('reg-lastname').value.trim(),
+          matricule: document.getElementById('reg-matricule').value.trim()
         };
 
-        if (type === 'etat') {
-          newAccount.service = document.getElementById('reg-service').value;
-          newAccount.grade = document.getElementById('reg-grade').value;
-          newAccount.matricule = document.getElementById('reg-matricule').value.trim();
-        } else if (type === 'entreprise') {
-          newAccount.companyName = document.getElementById('reg-company').value.trim();
-          newAccount.siret = document.getElementById('reg-siret').value.trim();
+        const { data, error } = await supabaseClient
+          .from('accounts')
+          .insert([newAccount])
+          .select()
+          .single();
+
+        if (error) {
+          showAlert('error', 'Erreur lors de la création', error.message.includes('duplicate') ? 'Cet email est déjà utilisé.' : error.message);
+          return;
         }
 
-        accounts.push(newAccount);
-        saveAccounts(accounts);
-        localStorage.setItem(STORAGE_SESSION, email);
-
+        localStorage.setItem(SESSION_KEY, JSON.stringify(data));
         e.target.reset();
-        updateGradeOptions();
         updateUI();
-        showAlert('success', 'Compte créé', 'Votre compte a été créé et vous êtes maintenant connecté.');
+        showAlert('success', 'Compte créé', 'Votre compte a été enregistré sur le serveur.');
       });
 
-      document.getElementById('password-form').addEventListener('submit', (e) => {
+      // Changement de mot de passe
+      document.getElementById('password-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         hideAlert();
+        const user = getSession();
+        if (!user) return;
 
-        const email = localStorage.getItem(STORAGE_SESSION);
         const oldPwd = document.getElementById('old-password').value;
         const newPwd = document.getElementById('new-password').value;
         const newPwdConfirm = document.getElementById('new-password-confirm').value;
 
         if (newPwd !== newPwdConfirm) {
-          showAlert('error', 'Erreur de mot de passe', 'Les deux nouveaux mots de passe ne correspondent pas.');
+          showAlert('error', 'Erreur', 'Les deux nouveaux mots de passe ne correspondent pas.');
           return;
         }
-
-        const accounts = getAccounts();
-        const idx = accounts.findIndex(a => a.email === email);
-
-        if (idx === -1 || accounts[idx].password !== oldPwd) {
+        if (oldPwd !== user.password) {
           showAlert('error', 'Erreur', 'Le mot de passe actuel est incorrect.');
           return;
         }
 
-        accounts[idx].password = newPwd;
-        saveAccounts(accounts);
+        const { error } = await supabaseClient
+          .from('accounts')
+          .update({ password: newPwd })
+          .eq('id', user.id);
+
+        if (error) {
+          showAlert('error', 'Erreur', error.message);
+          return;
+        }
+
+        user.password = newPwd;
+        localStorage.setItem(SESSION_KEY, JSON.stringify(user));
         e.target.reset();
-        showAlert('success', 'Mot de passe modifié', 'Votre nouveau mot de passe a bien été enregistré.');
+        showAlert('success', 'Mot de passe modifié', 'Votre nouveau mot de passe a été enregistré.');
       });
 
       document.getElementById('logout-btn').addEventListener('click', () => {
-        localStorage.removeItem(STORAGE_SESSION);
+        localStorage.removeItem(SESSION_KEY);
         hideAlert();
         updateUI();
         showAlert('info', 'Déconnexion', 'Vous avez été déconnecté.');
       });
 
-      updateGradeOptions();
       updateUI();
     })();
   </script>
-
   <script type="module" src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.module.min.js"></script>
-  <script nomodule src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.nomodule.min.js"></script>
 </body>
 </html>
