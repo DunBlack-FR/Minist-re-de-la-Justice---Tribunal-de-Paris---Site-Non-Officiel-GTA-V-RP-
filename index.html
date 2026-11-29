@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr" data-fr-scheme="system">
 <head>
@@ -9,6 +10,7 @@
   <title>Accueil - Tribunal de Paris | Ministère de la Justice</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.min.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js?v=2"></script>
 </head>
 <body>
   <header role="banner" class="fr-header">
@@ -271,11 +273,6 @@
   </footer>
 
   <script>
-    const SUPABASE_URL = "VOTRE_URL_SUPABASE";
-    const SUPABASE_KEY = "VOTRE_CLE_ANON";
-    const supabaseClient = (SUPABASE_URL !== "VOTRE_URL_SUPABASE" && window.supabase)
-      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-      : null;
 
     const GRADES_PAR_SERVICE = {
       "Gendarmerie": ["Gendarme", "Maréchal des logis-chef", "Adjudant", "Adjudant-chef", "Major", "Lieutenant", "Capitaine", "Commandant"],
@@ -362,7 +359,7 @@
       const alertText = document.getElementById('profile-alert-text');
 
       if (supabaseClient && user.id) {
-        const { error } = await supabaseClient.from('profiles').update(updates).eq('id', user.id);
+        const { error } = await supabaseClient.from('accounts').update(updates).eq('id', user.id);
         if (error) {
           alertBox.className = 'fr-alert fr-alert--error fr-mb-3w';
           alertText.textContent = "Erreur lors de la mise à jour : " + error.message;
@@ -388,5 +385,6 @@
     refreshUI();
   </script>
   <script type="module" src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.module.min.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
