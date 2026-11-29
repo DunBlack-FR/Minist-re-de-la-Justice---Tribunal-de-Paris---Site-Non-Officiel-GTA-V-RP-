@@ -5,6 +5,7 @@ const dialog = $('#auth-dialog');
 const status = $('#auth-status');
 const configNote = $('#config-note');
 const loginForm = $('#login-form');
+const signupForm = $('#signup-form');
 const recoveryForm = $('#recovery-form');
 const sessionPanel = $('#auth-session');
 const signoutButton = $('#signout');
@@ -33,6 +34,7 @@ function say(message, kind = 'info') {
 function showMode(mode) {
   clearTimeout(redirectTimer);
   loginForm.hidden = mode !== 'login';
+  signupForm.hidden = mode !== 'signup';
   recoveryForm.hidden = mode !== 'recovery';
   sessionPanel.hidden = mode !== 'session';
   adminLink.hidden = mode !== 'session';
@@ -104,9 +106,8 @@ if (configured) {
     : 'Authentification inactive : configurez les valeurs publiques valides du projet dans supabase-config.js.', 'error');
 }
 
-$('#show-signup').addEventListener('click', () => {
-  window.location.assign(new URL('connexion.html?mode=register', document.baseURI).href);
-});
+$('#show-signup').addEventListener('click', () => showMode('signup'));
+$('#show-login').addEventListener('click', () => showMode('login'));
 
 loginForm.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -123,6 +124,36 @@ loginForm.addEventListener('submit', async (event) => {
   redirectToAdmin();
 });
 
+signupForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (!supabase) return say('Création indisponible : configuration Supabase manquante ou invalide.', 'error');
+  if (!signupForm.reportValidity()) return;
+  const email = signupForm.elements.email.value.trim();
+  const password = signupForm.elements.password.value;
+  if (password.length < 8) return say('Le mot de passe doit comporter au moins 8 caractères.', 'error');
+  if (password !== signupForm.elements['confirm-password'].value) return say('Les deux mots de passe ne correspondent pas.', 'error');
+  say('Création du compte en cours…');
+  const { response, thrown } = await callAuth(() => supabase.auth.signUp({
+    email,
+    password,
+    options: { emailRedirectTo: new URL('index.html', document.baseURI).href }
+  }));
+  const error = thrown || response?.error;
+  if (error) return say(friendlyAuthError(error, 'signup'), 'error');
+  const { data } = response;
+  signupForm.reset();
+  if (data.session) {
+    pendingConfirmationEmail = '';
+    showMode('session');
+    say('Compte créé et connecté. Si la confirmation est activée, consultez aussi votre courriel. Le rôle par défaut du schéma fourni est viewer; l’administration reste réservée aux profils admin.', 'success');
+  } else {
+    pendingConfirmationEmail = email;
+    emailInput.value = email;
+    showMode('login');
+    resendButton.hidden = false;
+    say('Demande reçue. Si l’adresse peut être enregistrée, un courriel de confirmation lui sera envoyé. Confirmez-la avant la première connexion.', 'success');
+  }
+});
 
 resendButton.addEventListener('click', async () => {
   if (!supabase || !pendingConfirmationEmail) return say('Aucune demande de confirmation en attente dans cette page.', 'error');
