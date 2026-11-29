@@ -92,6 +92,11 @@
               </select>
             </div>
 
+            <div class="fr-input-group">
+              <label class="fr-label" for="reg-service-code">Code d'accès du service</label>
+              <input class="fr-input" type="password" id="reg-service-code" placeholder="Code fourni par votre hiérarchie" required>
+            </div>
+
             <div class="fr-select-group">
               <label class="fr-label" for="reg-grade">Grade / Fonction</label>
               <select class="fr-select" id="reg-grade" required>
@@ -142,6 +147,17 @@
   </main>
 
   <script>
+    // CODES UNIQUES PAR SERVICE (Modifiez-les selon vos besoins)
+    const SERVICE_CODES = {
+      "Gendarmerie Nationale": "GN-75-2026",
+      "Police Nationale": "PN-75-2026",
+      "Police Municipale": "PM-75-2026",
+      "Sapeurs-Pompiers": "SDIS-75-2026",
+      "SAMU": "SAMU-75-2026",
+      "Préfecture": "PREF-75-2026",
+      "Tribunal judiciaire": "JUST-75-2026"
+    };
+
     const GRADES_BY_SERVICE = {
       "Gendarmerie Nationale": ["Gendarme adjoint volontaire", "Élève-gendarme", "Gendarme", "Maréchal des logis-chef", "Adjudant", "Adjudant-chef", "Major", "Lieutenant", "Capitaine", "Commandant", "Lieutenant-colonel", "Colonel"],
       "Police Nationale": ["Gardien de la paix stagiaire", "Gardien de la paix", "Brigadier", "Brigadier-chef", "Major", "Lieutenant de police", "Capitaine de police", "Commandant de police", "Commissaire de police"],
@@ -155,6 +171,7 @@
     const typeSelect = document.getElementById('reg-type');
     const etatFields = document.getElementById('etat-fields');
     const serviceSelect = document.getElementById('reg-service');
+    const serviceCodeInput = document.getElementById('reg-service-code');
     const gradeSelect = document.getElementById('reg-grade');
     const matriculeInput = document.getElementById('reg-matricule');
 
@@ -162,6 +179,7 @@
       const isCivil = typeSelect.value === 'particulier';
       etatFields.classList.toggle('hidden', isCivil);
       serviceSelect.required = !isCivil;
+      serviceCodeInput.required = !isCivil;
       gradeSelect.required = !isCivil;
       matriculeInput.required = !isCivil;
     });
@@ -180,6 +198,7 @@
     function showAlert(msg) {
       document.getElementById('alert-msg').textContent = msg;
       document.getElementById('alert-box').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // Connexion
@@ -210,6 +229,16 @@
     document.getElementById('register-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const isCivil = typeSelect.value === 'particulier';
+      const selectedService = serviceSelect.value;
+
+      // Vérification du code unique par service
+      if (!isCivil) {
+        const expectedCode = SERVICE_CODES[selectedService];
+        if (!expectedCode || serviceCodeInput.value.trim() !== expectedCode) {
+          return showAlert(`Code d'accès invalide pour le service : ${selectedService}.`);
+        }
+      }
+
       const password = document.getElementById('reg-password').value;
       const passwordConfirm = document.getElementById('reg-password-confirm').value;
       if (password !== passwordConfirm) {
@@ -221,7 +250,7 @@
 
       const newAccount = {
         type: typeSelect.value,
-        service: isCivil ? 'Civil' : serviceSelect.value,
+        service: isCivil ? 'Civil' : selectedService,
         grade: isCivil ? 'Citoyen' : gradeSelect.value,
         matricule: isCivil ? null : matriculeInput.value.trim(),
         first_name: document.getElementById('reg-firstname').value.trim(),
