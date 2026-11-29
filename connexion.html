@@ -139,9 +139,6 @@
   </main>
 
   <script>
-    const supabaseClient = (window.supabase && window.SUPABASE_URL && window.SUPABASE_ANON_KEY)
-      ? window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY)
-      : null;
 
     const GRADES_BY_SERVICE = {
       "Gendarmerie Nationale": ["Gendarme adjoint volontaire", "Élève-gendarme", "Gendarme", "Maréchal des logis-chef", "Adjudant", "Adjudant-chef", "Major", "Lieutenant", "Capitaine", "Commandant", "Lieutenant-colonel", "Colonel"],
