@@ -25,7 +25,7 @@
             </div>
             <div class="fr-header__service">
               <p class="fr-header__service-title">Portail Interservices & Justice</p>
-              <p class="fr-header__service-tagline">Authentification des agents de l'État</p>
+              <p class="fr-header__service-tagline">Authentification Agents de l'État & Citoyens</p>
             </div>
           </div>
         </div>
@@ -34,14 +34,14 @@
   </header>
 
   <main class="fr-container auth-container">
-    <div id="alert-box" class="fr-alert fr-alert--error fr-mb-3w hidden">
-      <p id="alert-text"></p>
+    <div id="alert-box" class="fr-alert fr-alert--error fr-mb-3w hidden" role="alert">
+      <p id="alert-msg"></p>
     </div>
 
     <div class="fr-tabs">
       <ul class="fr-tabs__list" role="tablist">
         <li role="presentation">
-          <button id="tab-login" class="fr-tabs__tab" tabindex="0" role="tab" aria-selected="true" aria-controls="panel-login">Se connecter</button>
+          <button id="tab-login" class="fr-tabs__tab" tabindex="0" role="tab" aria-selected="true" aria-controls="panel-login">Connexion</button>
         </li>
         <li role="presentation">
           <button id="tab-register" class="fr-tabs__tab" tabindex="-1" role="tab" aria-selected="false" aria-controls="panel-register">Créer un compte</button>
@@ -52,14 +52,14 @@
       <div id="panel-login" class="fr-tabs__panel fr-tabs__panel--selected" role="tabpanel">
         <form id="login-form">
           <div class="fr-input-group">
-            <label class="fr-label" for="login-email">Adresse email professionnelle</label>
+            <label class="fr-label" for="login-email">Adresse email</label>
             <input class="fr-input" type="email" id="login-email" required>
           </div>
           <div class="fr-input-group">
             <label class="fr-label" for="login-password">Mot de passe</label>
             <input class="fr-input" type="password" id="login-password" required>
           </div>
-          <button type="submit" class="fr-btn fr-btn--icon-left fr-icon-lock-line fr-mt-2w">Connexion</button>
+          <button type="submit" class="fr-btn fr-mt-2w">Se connecter</button>
         </form>
       </div>
 
@@ -67,24 +67,39 @@
       <div id="panel-register" class="fr-tabs__panel" role="tabpanel">
         <form id="register-form">
           <div class="fr-select-group">
-            <label class="fr-label" for="reg-service">Service d'appartenance</label>
-            <select class="fr-select" id="reg-service" required>
-              <option value="" selected disabled>Sélectionnez votre service</option>
-              <option value="Gendarmerie Nationale">Gendarmerie Nationale</option>
-              <option value="Police Nationale">Police Nationale</option>
-              <option value="Police Municipale">Police Municipale</option>
-              <option value="Sapeurs-Pompiers">Sapeurs-Pompiers</option>
-              <option value="SAMU">SAMU</option>
-              <option value="Préfecture">Préfecture</option>
-              <option value="Tribunal judiciaire">Tribunal judiciaire</option>
+            <label class="fr-label" for="reg-type">Type de compte</label>
+            <select class="fr-select" id="reg-type" required>
+              <option value="etat" selected>Agent de l'État / Service public</option>
+              <option value="particulier">Civil / Particulier</option>
             </select>
           </div>
 
-          <div class="fr-select-group">
-            <label class="fr-label" for="reg-grade">Grade / Fonction</label>
-            <select class="fr-select" id="reg-grade" required>
-              <option value="" selected disabled>Choisissez d'abord un service</option>
-            </select>
+          <div id="etat-fields">
+            <div class="fr-select-group">
+              <label class="fr-label" for="reg-service">Service d'appartenance</label>
+              <select class="fr-select" id="reg-service" required>
+                <option value="" selected disabled>Sélectionnez votre service</option>
+                <option value="Gendarmerie Nationale">Gendarmerie Nationale</option>
+                <option value="Police Nationale">Police Nationale</option>
+                <option value="Police Municipale">Police Municipale</option>
+                <option value="Sapeurs-Pompiers">Sapeurs-Pompiers</option>
+                <option value="SAMU">SAMU</option>
+                <option value="Préfecture">Préfecture</option>
+                <option value="Tribunal judiciaire">Tribunal judiciaire</option>
+              </select>
+            </div>
+
+            <div class="fr-select-group">
+              <label class="fr-label" for="reg-grade">Grade / Fonction</label>
+              <select class="fr-select" id="reg-grade" required>
+                <option value="" selected disabled>Choisissez d'abord un service</option>
+              </select>
+            </div>
+
+            <div class="fr-input-group">
+              <label class="fr-label" for="reg-matricule">Matricule / NIGEND</label>
+              <input class="fr-input" type="text" id="reg-matricule" placeholder="Ex: 123456" required>
+            </div>
           </div>
 
           <div class="fr-grid-row fr-grid-row--gutters">
@@ -100,11 +115,6 @@
                 <input class="fr-input" type="text" id="reg-lastname" required>
               </div>
             </div>
-          </div>
-
-          <div class="fr-input-group">
-            <label class="fr-label" for="reg-matricule">Matricule / NIGEND</label>
-            <input class="fr-input" type="text" id="reg-matricule" placeholder="Ex: 123456" required>
           </div>
 
           <div class="fr-input-group">
@@ -124,41 +134,32 @@
   </main>
 
   <script>
-    const GRADES_PAR_SERVICE = {
-      "Gendarmerie Nationale": [
-        "Gendarme Adjoint Volontaire (GAV)", "Gendarme", "Maréchal des logis-chef", "Adjudant",
-        "Adjudant-chef", "Major", "Sous-lieutenant", "Lieutenant", "Capitaine", "Commandant", "Lieutenant-colonel", "Colonel"
-      ],
-      "Police Nationale": [
-        "Gardien de la paix", "Brigadier-chef", "Major de police", "Lieutenant de police",
-        "Capitaine de police", "Commandant de police", "Commissaire de police", "Commissaire divisionnaire"
-      ],
-      "Police Municipale": [
-        "Gardien-brigadier", "Brigadier-chef principal", "Chef de service de police municipale",
-        "Directeur de police municipale"
-      ],
-      "Sapeurs-Pompiers": [
-        "Sapeur", "Caporal", "Caporal-chef", "Sergent", "Sergent-chef", "Adjudant",
-        "Adjudant-chef", "Lieutenant", "Capitaine", "Commandant", "Colonel"
-      ],
-      "SAMU": [
-        "Ambulancier SMUR", "Infirmier(ère) DE", "Médecin urgentiste", "Médecin régulateur", "Chef de service SAMU"
-      ],
-      "Préfecture": [
-        "Agent administratif", "Attaché de préfecture", "Chef de bureau", "Directeur de cabinet",
-        "Secrétaire général", "Sous-préfet", "Préfet"
-      ],
-      "Tribunal judiciaire": [
-        "Greffier", "Greffier en chef", "Substitut du procureur", "Procureur de la République",
-        "Juge d'instruction", "Magistrat du siège", "Président du Tribunal"
-      ]
+    const GRADES_BY_SERVICE = {
+      "Gendarmerie Nationale": ["Gendarme adjoint volontaire", "Élève-gendarme", "Gendarme", "Maréchal des logis-chef", "Adjudant", "Adjudant-chef", "Major", "Lieutenant", "Capitaine", "Commandant", "Lieutenant-colonel", "Colonel"],
+      "Police Nationale": ["Gardien de la paix stagiaire", "Gardien de la paix", "Brigadier", "Brigadier-chef", "Major", "Lieutenant de police", "Capitaine de police", "Commandant de police", "Commissaire de police"],
+      "Police Municipale": ["Gardien-brigadier", "Brigadier-chef principal", "Chef de service de PM", "Directeur de PM"],
+      "Sapeurs-Pompiers": ["Sapeur", "Caporal", "Caporal-chef", "Sergent", "Sergent-chef", "Adjudant", "Adjudant-chef", "Lieutenant", "Capitaine", "Commandant"],
+      "SAMU": ["Ambulancier", "Infirmier(ère)", "Médecin urgentiste", "Médecin régulateur", "Chef de service"],
+      "Préfecture": ["Agent administratif", "Secrétaire administratif", "Attaché", "Sous-préfet", "Préfet"],
+      "Tribunal judiciaire": ["Greffier", "Greffier en chef", "Substitut du procureur", "Procureur de la République", "Juge d'instruction", "Juge / Magistrat", "Président du Tribunal"]
     };
 
+    const typeSelect = document.getElementById('reg-type');
+    const etatFields = document.getElementById('etat-fields');
     const serviceSelect = document.getElementById('reg-service');
     const gradeSelect = document.getElementById('reg-grade');
+    const matriculeInput = document.getElementById('reg-matricule');
+
+    typeSelect.addEventListener('change', () => {
+      const isCivil = typeSelect.value === 'particulier';
+      etatFields.classList.toggle('hidden', isCivil);
+      serviceSelect.required = !isCivil;
+      gradeSelect.required = !isCivil;
+      matriculeInput.required = !isCivil;
+    });
 
     serviceSelect.addEventListener('change', () => {
-      const grades = GRADES_PAR_SERVICE[serviceSelect.value] || [];
+      const grades = GRADES_BY_SERVICE[serviceSelect.value] || ["Agent"];
       gradeSelect.innerHTML = '<option value="" selected disabled>Sélectionnez votre grade</option>';
       grades.forEach(g => {
         const opt = document.createElement('option');
@@ -169,9 +170,8 @@
     });
 
     function showAlert(msg) {
-      const box = document.getElementById('alert-box');
-      document.getElementById('alert-text').textContent = msg;
-      box.classList.remove('hidden');
+      document.getElementById('alert-msg').textContent = msg;
+      document.getElementById('alert-box').classList.remove('hidden');
     }
 
     // Connexion
@@ -198,15 +198,17 @@
     // Inscription
     document.getElementById('register-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const isCivil = typeSelect.value === 'particulier';
+
       const newAccount = {
-        service: serviceSelect.value,
-        grade: gradeSelect.value,
+        type: typeSelect.value,
+        service: isCivil ? 'Civil' : serviceSelect.value,
+        grade: isCivil ? 'Citoyen' : gradeSelect.value,
+        matricule: isCivil ? null : matriculeInput.value.trim(),
         first_name: document.getElementById('reg-firstname').value.trim(),
         last_name: document.getElementById('reg-lastname').value.trim(),
-        matricule: document.getElementById('reg-matricule').value.trim(),
         email: document.getElementById('reg-email').value.trim(),
-        password: document.getElementById('reg-password').value,
-        type: 'etat'
+        password: document.getElementById('reg-password').value
       };
 
       const { data, error } = await supabaseClient
