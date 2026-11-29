@@ -28,7 +28,13 @@
   <form id="login-form" novalidate>
     <label for="email">Adresse courriel</label><input id="email" name="email" type="email" autocomplete="username" required>
     <label for="password">Mot de passe</label><input id="password" name="password" type="password" autocomplete="current-password" required>
-    <div class="auth-actions"><button class="dark-cta" type="submit">Se connecter <span>→</span></button><button class="text-button" id="show-signup" type="button">Créer un compte complet</button><button class="text-button" id="reset-password" type="button">Mot de passe oublié&nbsp;?</button></div>
+    <div class="auth-actions"><button class="dark-cta" type="submit">Se connecter <span>→</span></button><button class="text-button" id="show-signup" type="button">Créer un compte</button><button class="text-button" id="reset-password" type="button">Mot de passe oublié&nbsp;?</button></div>
+  </form>
+  <form id="signup-form" hidden novalidate>
+    <label for="signup-email">Adresse courriel</label><input id="signup-email" name="email" type="email" autocomplete="email" required>
+    <label for="signup-password">Créer un mot de passe</label><input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="password-hint"><small id="password-hint">Au moins 8 caractères; le projet Supabase peut imposer une règle plus stricte.</small>
+    <label for="signup-confirm">Confirmer le mot de passe</label><input id="signup-confirm" name="confirm-password" type="password" autocomplete="new-password" minlength="8" required>
+    <div class="auth-actions"><button class="dark-cta" type="submit">Créer mon compte <span>→</span></button><button class="text-button" id="show-login" type="button">Retour à la connexion</button></div>
   </form>
   <form id="recovery-form" hidden novalidate>
     <p class="auth-explain">Choisissez un nouveau mot de passe pour terminer la récupération.</p><label for="new-password">Nouveau mot de passe</label><input id="new-password" name="new-password" type="password" autocomplete="new-password" minlength="8" required>
@@ -41,4 +47,5 @@
   <p class="config-note" id="config-note">La configuration publique Supabase est absente ou fictive dans ce build. Vérifiez supabase-config.js avant publication.</p>
 </dialog>
 <script>const t=document.querySelector('.nav-toggle'),n=document.querySelector('#nav');t.addEventListener('click',()=>{let o=t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',o);n.classList.toggle('open',o)});n.addEventListener('click',e=>{if(e.target.closest('a,button')){n.classList.remove('open');t.setAttribute('aria-expanded','false')}});document.querySelectorAll('[data-open-auth]').forEach(b=>b.addEventListener('click',()=>document.querySelector('#auth-dialog').showModal()));document.querySelector('.dialog-close').addEventListener('click',()=>document.querySelector('#auth-dialog').close());document.querySelector('#auth-dialog').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 </body></html>
