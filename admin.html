@@ -56,9 +56,9 @@
       </div>
       <div class="fr-col-12 fr-col-md-4" id="service-filter-container" style="display: none;">
         <select class="fr-select" id="service-filter" onchange="renderTable()">
-          <option value="ALL">Tous les services</option>
-          <option value="Tribunal">Tribunal</option>
-          <option value="Gendarmerie">Gendarmerie</option>
+          <option value="ALL">ALL</option>
+          <option value="Tribunal judiciaire">Tribunal judiciaire</option>
+          <option value="Gendarmerie Nationale">Gendarmerie Nationale</option>
           <option value="Police Nationale">Police Nationale</option>
           <option value="Police Municipale">Police Municipale</option>
           <option value="Préfecture">Préfecture</option>
@@ -92,13 +92,15 @@
   <script>
 
     const GRADES_PAR_SERVICE = {
-      "Gendarmerie": ["Gendarme", "Maréchal des logis-chef", "Adjudant", "Adjudant-chef", "Major", "Lieutenant", "Capitaine", "Commandant"],
-      "Police Nationale": ["Gardien de la Paix", "Brigadier-Chef", "Major", "Lieutenant", "Capitaine", "Commandant", "Commissaire"],
-      "Police Municipale": ["Gardien-Brigadier", "Brigadier-Chef Principal", "Chef de Service", "Directeur de Police Municipale"],
-      "Sapeurs-Pompiers": ["Sapeur", "Caporal", "Caporal-Chef", "Sergent", "Adjudant", "Lieutenant", "Capitaine", "Commandant"],
-      "SAMU": ["Ambulancier", "Infirmier", "Médecin Urgentiste", "Chef de Service"],
-      "Préfecture": ["Agent Administratif", "Secrétaire Administratif", "Attaché Préfectoral", "Sous-Préfet", "Préfet", "RH"],
-      "Tribunal": ["Greffier", "Substitut du Procureur", "Procureur", "Procureur de la République", "Juge d'Instruction", "Magistrat"],
+      "Gendarmerie Nationale": ["Gendarme adjoint volontaire", "Élève-gendarme", "Gendarme", "Maréchal des logis-chef", "Adjudant", "Adjudant-chef", "Major", "Sous-lieutenant", "Lieutenant", "Capitaine", "Commandant", "Lieutenant-colonel", "Colonel", "Général"],
+      "Gendarmerie": ["Gendarme adjoint volontaire", "Élève-gendarme", "Gendarme", "Maréchal des logis-chef", "Adjudant", "Adjudant-chef", "Major", "Sous-lieutenant", "Lieutenant", "Capitaine", "Commandant", "Lieutenant-colonel", "Colonel", "Général"],
+      "Police Nationale": ["Gardien de la paix stagiaire", "Gardien de la paix", "Brigadier", "Brigadier-chef", "Major", "Lieutenant de police", "Capitaine de police", "Commandant de police", "Commissaire de police"],
+      "Police Municipale": ["Gardien-brigadier", "Brigadier-chef principal", "Chef de service de PM", "Directeur de PM"],
+      "Sapeurs-Pompiers": ["Sapeur", "Caporal", "Caporal-chef", "Sergent", "Sergent-chef", "Adjudant", "Adjudant-chef", "Lieutenant", "Capitaine", "Commandant"],
+      "SAMU": ["Ambulancier", "Infirmier(ère)", "Médecin urgentiste", "Médecin régulateur", "Chef de service"],
+      "Préfecture": ["Agent administratif", "Secrétaire administratif", "Attaché", "Sous-préfet", "Préfet", "RH"],
+      "Tribunal judiciaire": ["Greffier", "Greffier en chef", "Substitut du procureur", "Procureur de la République", "Juge d'instruction", "Juge / Magistrat", "Président du Tribunal"],
+      "Tribunal": ["Greffier", "Greffier en chef", "Substitut du procureur", "Procureur de la République", "Juge d'instruction", "Juge / Magistrat", "Président du Tribunal"],
       "Civil": ["Citoyen", "Avocat", "Entreprise"]
     };
 
