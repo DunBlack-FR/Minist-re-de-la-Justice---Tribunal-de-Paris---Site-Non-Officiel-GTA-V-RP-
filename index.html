@@ -8,6 +8,7 @@
   <meta http-equiv="Expires" content="0">
   <title>Accueil - Tribunal de Paris | Ministère de la Justice</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
   <header role="banner" class="fr-header">
@@ -33,6 +34,11 @@
           <div class="fr-header__tools">
             <div class="fr-header__tools-links">
               <ul class="fr-btns-group">
+                <li id="header-profile-item" style="display: none;">
+                  <button type="button" class="fr-btn fr-icon-user-setting-line" data-fr-opened="false" aria-controls="modal-profile" onclick="loadProfileModal()">
+                    Mon compte
+                  </button>
+                </li>
                 <li>
                   <a id="header-auth-btn" class="fr-btn fr-icon-account-line" href="connexion.html">Connexion</a>
                 </li>
@@ -148,6 +154,83 @@
     </section>
   </main>
 
+  <!-- Modale DSFR : Gestion du compte -->
+  <dialog id="modal-profile" class="fr-modal" role="dialog" aria-labelledby="modal-profile-title">
+    <div class="fr-container fr-container--fluid fr-container-md">
+      <div class="fr-grid-row fr-grid-row--center">
+        <div class="fr-col-12 fr-col-md-8 fr-col-lg-6">
+          <div class="fr-modal__body">
+            <div class="fr-modal__header">
+              <button class="fr-btn--close fr-btn" title="Fermer la fenêtre modale" aria-controls="modal-profile">Fermer</button>
+            </div>
+            <div class="fr-modal__content">
+              <h1 id="modal-profile-title" class="fr-modal__title">
+                <span class="fr-icon-user-setting-line fr-icon--lg" aria-hidden="true"></span>
+                Gestion de mon compte
+              </h1>
+
+              <div id="profile-alert" class="fr-alert fr-alert--success fr-mb-3w" style="display: none;">
+                <p id="profile-alert-text"></p>
+              </div>
+
+              <form id="profile-form" onsubmit="saveProfile(event)">
+                <div class="fr-grid-row fr-grid-row--gutters">
+                  <div class="fr-col-12 fr-col-md-6">
+                    <div class="fr-input-group">
+                      <label class="fr-label" for="prof-firstname">Prénom</label>
+                      <input class="fr-input" type="text" id="prof-firstname" required>
+                    </div>
+                  </div>
+                  <div class="fr-col-12 fr-col-md-6">
+                    <div class="fr-input-group">
+                      <label class="fr-label" for="prof-lastname">Nom</label>
+                      <input class="fr-input" type="text" id="prof-lastname" required>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="fr-input-group fr-mt-2w">
+                  <label class="fr-label" for="prof-service">Service d'appartenance</label>
+                  <input class="fr-input" type="text" id="prof-service" disabled>
+                </div>
+
+                <div class="fr-select-group fr-mt-2w">
+                  <label class="fr-label" for="prof-grade">Grade / Qualité</label>
+                  <select class="fr-select" id="prof-grade" required></select>
+                </div>
+
+                <div class="fr-grid-row fr-grid-row--gutters fr-mt-1w">
+                  <div class="fr-col-12 fr-col-md-6">
+                    <div class="fr-input-group">
+                      <label class="fr-label" for="prof-matricule">Matricule / NIGEND</label>
+                      <input class="fr-input" type="text" id="prof-matricule" placeholder="Ex: 123456">
+                    </div>
+                  </div>
+                  <div class="fr-col-12 fr-col-md-6">
+                    <div class="fr-input-group">
+                      <label class="fr-label" for="prof-dob">Date de naissance</label>
+                      <input class="fr-input" type="date" id="prof-dob">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="fr-input-group fr-mt-2w">
+                  <label class="fr-label" for="prof-phone">Téléphone</label>
+                  <input class="fr-input" type="tel" id="prof-phone" placeholder="06 00 00 00 00">
+                </div>
+
+                <div class="fr-mt-4w" style="display: flex; justify-content: space-between; gap: 1rem;">
+                  <button type="button" class="fr-btn fr-btn--secondary" onclick="logout()">Se déconnecter</button>
+                  <button type="submit" class="fr-btn">Enregistrer les modifications</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <footer class="fr-footer" role="contentinfo" id="footer">
     <div class="fr-container">
       <div class="fr-footer__body">
@@ -177,13 +260,41 @@
   </footer>
 
   <script>
-    try {
-      const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+    // ⚠️ Renseignez vos clés Supabase pour sauvegarder en base de données
+    const SUPABASE_URL = "VOTRE_URL_SUPABASE";
+    const SUPABASE_KEY = "VOTRE_CLE_ANON";
+    const supabaseClient = (SUPABASE_URL !== "VOTRE_URL_SUPABASE")
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+      : null;
+
+    const GRADES_PAR_SERVICE = {
+      "Gendarmerie": ["Gendarme", "Maréchal des logis-chef", "Adjudant", "Adjudant-chef", "Major", "Lieutenant", "Capitaine", "Commandant"],
+      "Police Nationale": ["Gardien de la Paix", "Brigadier-Chef", "Major", "Lieutenant", "Capitaine", "Commandant", "Commissaire"],
+      "Police Municipale": ["Gardien-Brigadier", "Brigadier-Chef Principal", "Chef de Service", "Directeur de Police Municipale"],
+      "Sapeurs-Pompiers": ["Sapeur", "Caporal", "Caporal-Chef", "Sergent", "Adjudant", "Lieutenant", "Capitaine", "Commandant"],
+      "SAMU": ["Ambulancier", "Infirmier", "Médecin Urgentiste", "Chef de Service"],
+      "Préfecture": ["Agent Administratif", "Secrétaire Administratif", "Attaché Préfectoral", "Sous-Préfet", "Préfet", "RH"],
+      "Tribunal": ["Greffier", "Substitut du Procureur", "Procureur", "Juge d'Instruction", "Magistrat"],
+      "Civil": ["Citoyen", "Avocat", "Entreprise"]
+    };
+
+    function getCurrentUser() {
+      try {
+        return JSON.parse(localStorage.getItem('currentUser') || 'null');
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function refreshUI() {
+      const user = getCurrentUser();
       if (user) {
         const label = [user.first_name || user.firstName, user.last_name || user.lastName].filter(Boolean).join(' ') || user.name || 'Mon espace';
         const headerBtn = document.getElementById('header-auth-btn');
         headerBtn.textContent = `${label} (Mon espace)`;
         headerBtn.href = 'dossiers.html';
+
+        document.getElementById('header-profile-item').style.display = 'block';
 
         const navLink = document.getElementById('nav-auth-link');
         navLink.textContent = 'Mes dossiers';
@@ -193,7 +304,73 @@
         heroBtn.textContent = 'Accéder à mes dossiers';
         heroBtn.href = 'dossiers.html';
       }
-    } catch (e) {}
+    }
+
+    function loadProfileModal() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      document.getElementById('profile-alert').style.display = 'none';
+      document.getElementById('prof-firstname').value = user.first_name || user.firstName || (user.name ? user.name.split(' ')[0] : '');
+      document.getElementById('prof-lastname').value = user.last_name || user.lastName || (user.name ? user.name.split(' ').slice(1).join(' ') : '');
+      
+      const service = user.service || 'Civil';
+      document.getElementById('prof-service').value = service;
+      document.getElementById('prof-matricule').value = user.matricule || user.nigend || '';
+      document.getElementById('prof-dob').value = user.date_naissance || '';
+      document.getElementById('prof-phone').value = user.telephone || '';
+
+      const gradeSelect = document.getElementById('prof-grade');
+      const grades = GRADES_PAR_SERVICE[service] || ["Agent", "Responsable", "Direction"];
+      gradeSelect.innerHTML = grades.map(g => `<option value="${g}" ${g === user.grade ? 'selected' : ''}>${g}</option>`).join('');
+    }
+
+    async function saveProfile(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const firstName = document.getElementById('prof-firstname').value.trim();
+      const lastName = document.getElementById('prof-lastname').value.trim();
+
+      const updates = {
+        first_name: firstName,
+        last_name: lastName,
+        name: `${firstName} ${lastName}`.trim(),
+        grade: document.getElementById('prof-grade').value,
+        matricule: document.getElementById('prof-matricule').value.trim(),
+        date_naissance: document.getElementById('prof-dob').value || null,
+        telephone: document.getElementById('prof-phone').value.trim()
+      };
+
+      const alertBox = document.getElementById('profile-alert');
+      const alertText = document.getElementById('profile-alert-text');
+
+      if (supabaseClient && user.id) {
+        const { error } = await supabaseClient.from('profiles').update(updates).eq('id', user.id);
+        if (error) {
+          alertBox.className = 'fr-alert fr-alert--error fr-mb-3w';
+          alertText.textContent = "Erreur lors de la mise à jour : " + error.message;
+          alertBox.style.display = 'block';
+          return;
+        }
+      }
+
+      Object.assign(user, updates);
+      localStorage.setItem('currentUser', JSON.stringify(user));
+      refreshUI();
+
+      alertBox.className = 'fr-alert fr-alert--success fr-mb-3w';
+      alertText.textContent = "Votre profil a été mis à jour avec succès.";
+      alertBox.style.display = 'block';
+    }
+
+    function logout() {
+      localStorage.removeItem('currentUser');
+      window.location.href = 'index.html';
+    }
+
+    refreshUI();
   </script>
   <script type="module" src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.module.min.js"></script>
 </body>
