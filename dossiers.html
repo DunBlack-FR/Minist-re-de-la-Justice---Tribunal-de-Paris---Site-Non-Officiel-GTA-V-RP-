@@ -642,6 +642,125 @@
       }
     });
 
+    const tribunalProcedures = {
+      "1. Enquêtes et investigations": [
+        "Enquêtes pénales", "Enquêtes préliminaires", "Enquêtes de flagrance",
+        "Investigations judiciaires", "Instruction judiciaire",
+        "Auditions et confrontations", "Reconstitutions judiciaires"
+      ],
+      "2. Expertises judiciaires": [
+        "Expertises médicales", "Expertises psychiatriques", "Expertises psychologiques",
+        "Expertises ADN", "Expertises informatiques",
+        "Expertises comptables et financières", "Expertises techniques"
+      ],
+      "3. Poursuites pénales": [
+        "Poursuites pénales", "Citation directe", "Comparution immédiate",
+        "Comparution sur reconnaissance préalable de culpabilité (CRPC)",
+        "Ordonnance pénale", "Composition pénale", "Médiation pénale",
+        "Réquisitoire introductif", "Réquisitoire supplétif", "Classement sans suite"
+      ],
+      "4. Mesures judiciaires et coercitives": [
+        "Mise en examen", "Témoin assisté", "Contrôle judiciaire",
+        "Détention provisoire", "Mandat de comparution", "Mandat d'amener",
+        "Mandat d'arrêt", "Mandat de recherche", "Interdiction de contact",
+        "Interdiction de paraître"
+      ],
+      "5. Saisies et confiscations": [
+        "Saisies judiciaires", "Saisies conservatoires", "Saisies pénales",
+        "Saisies immobilières", "Saisies de comptes bancaires",
+        "Gel des avoirs", "Confiscations judiciaires"
+      ],
+      "6. Mesures de protection": [
+        "Protection des victimes", "Ordonnance de protection", "Mesures d'éloignement",
+        "Protection des mineurs", "Assistance éducative", "Placement judiciaire",
+        "Tutelle", "Curatelle", "Sauvegarde de justice"
+      ],
+      "7. Procédures civiles": [
+        "Procédure civile", "Assignation", "Requête", "Référé",
+        "Expertise judiciaire", "Injonction de payer", "Injonction de faire",
+        "Responsabilité civile", "Demande de dommages et intérêts"
+      ],
+      "8. Procédures familiales": [
+        "Divorce", "Autorité parentale", "Résidence des enfants",
+        "Pension alimentaire", "Droit de visite et d'hébergement",
+        "Reconnaissance de filiation", "Contestation de filiation",
+        "Ordonnance de protection familiale"
+      ],
+      "9. Procédures administratives": [
+        "Recours pour excès de pouvoir", "Référé-liberté", "Référé-suspension",
+        "Référé mesures utiles", "Recours indemnitaire", "Contentieux administratif"
+      ],
+      "10. Procédures financières et économiques": [
+        "Enquêtes financières", "Contentieux fiscal", "Fraude fiscale",
+        "Blanchiment d'argent", "Corruption", "Abus de biens sociaux",
+        "Détournement de fonds", "Contentieux commercial"
+      ],
+      "11. Exécution des peines": [
+        "Aménagement de peine", "Bracelet électronique", "Semi-liberté",
+        "Placement extérieur", "Libération conditionnelle",
+        "Révocation d'aménagement de peine", "Réduction de peine"
+      ],
+      "12. Recours et contestations": [
+        "Appel", "Opposition", "Pourvoi en cassation",
+        "Révision d'une décision pénale", "Réexamen d'une décision pénale",
+        "Requête en nullité", "Contestation d'une expertise",
+        "Contestation d'une saisie", "Demande de mise en liberté"
+      ],
+      "13. Procédures internationales": [
+        "Entraide judiciaire internationale", "Coopération judiciaire européenne",
+        "Mandat d'arrêt européen", "Extradition",
+        "Commission rogatoire internationale", "Reconnaissance des décisions étrangères"
+      ],
+      "14. Procédures disciplinaires": [
+        "Procédures disciplinaires professionnelles",
+        "Procédures disciplinaires administratives",
+        "Procédures disciplinaires pénitentiaires",
+        "Sanctions disciplinaires", "Contestation de sanctions disciplinaires"
+      ],
+      "15. Procédures d'urgence": [
+        "Référé d'urgence", "Référé-liberté", "Mesures conservatoires",
+        "Mesures provisoires", "Ordonnance de protection",
+        "Demande urgente de mise en liberté", "Mesures de sauvegarde judiciaire"
+      ]
+    };
+
+    const standardCategories = [
+      "Plainte / Signalement",
+      "Procédure judiciaire",
+      "Demande administrative",
+      "Autre"
+    ];
+
+    function populateCategories() {
+      const select = $('dossier-type');
+      if (!select) return;
+      select.innerHTML = '<option value="" selected disabled hidden>Sélectionnez une catégorie...</option>';
+
+      if (isTribunal) {
+        Object.entries(tribunalProcedures).forEach(([groupName, items]) => {
+          const optgroup = document.createElement('optgroup');
+          optgroup.label = groupName;
+          items.forEach(item => {
+            const option = document.createElement('option');
+            option.value = item;
+            option.textContent = item;
+            optgroup.appendChild(option);
+          });
+          select.appendChild(optgroup);
+        });
+      } else {
+        standardCategories.forEach(cat => {
+          const option = document.createElement('option');
+          option.value = cat;
+          option.textContent = cat;
+          select.appendChild(option);
+        });
+      }
+    }
+
+    populateCategories();
+
+    
     loadDossiers();
   </script>
   <script type="module" src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.module.min.js"></script>
