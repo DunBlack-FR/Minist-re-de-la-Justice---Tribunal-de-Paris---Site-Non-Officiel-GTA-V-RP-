@@ -1,122 +1,343 @@
-<!doctype html>
-<html lang="fr" data-fr-scheme="light">
+<!DOCTYPE html>
+<html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Connexion au site de jeu de rôle Tribunal de Paris. Aucune donnée réelle ne doit être saisie.">
-  <meta name="theme-color" content="#000091">
-  <title>Connexion — Tribunal de Paris · Jeu de rôle</title>
-  <style>
-    :root{color-scheme:light;--blue:#000091;--blue-hover:#1212a0;--red:#e1000f;--ink:#202832;--navy:#142b4a;--muted:#626d7a;--line:#d9e0e7;--paper:#fff;--wash:#f2f5f7;--pale:#f6f6fe;--green:#18753c;--amber:#8a4b08;--serif:Georgia,"Times New Roman",serif;--sans:Marianne,"Helvetica Neue",Arial,sans-serif;--max:1200px;font-family:var(--sans);color:var(--ink);background:var(--wash)}
-    *,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:6rem}body{min-height:100vh;margin:0;display:flex;flex-direction:column;background:var(--wash);font:16px/1.55 var(--sans)}a{color:var(--blue);text-decoration-thickness:.08em;text-underline-offset:.2em}a:hover{color:var(--blue-hover)}button,input,select{font:inherit}.shell{width:min(var(--max),calc(100% - 3rem));margin-inline:auto}.skip-link{position:absolute;z-index:50;top:.7rem;left:1rem;padding:.7rem 1rem;transform:translateY(-180%);background:#fff;color:var(--blue);border:2px solid var(--blue)}.skip-link:focus{transform:translateY(0)}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-    .site-header{background:var(--paper);box-shadow:0 1px 0 rgb(20 43 74 / 12%)}.utility{min-height:2.25rem;border-bottom:1px solid var(--line);color:#46515f;font-size:.73rem;letter-spacing:.045em}.utility .shell{min-height:inherit;display:flex;align-items:center;justify-content:space-between;gap:1rem}.utility-brand{display:flex;align-items:center;gap:.6rem}.tiny-flag{display:inline-flex;width:1.25rem;height:.85rem;overflow:hidden}.tiny-flag i{flex:1}.tiny-flag i:first-child{background:var(--blue)}.tiny-flag i:nth-child(2){background:#fff;border-block:1px solid #ddd}.tiny-flag i:last-child{background:var(--red)}.utility a{font-size:.75rem}.masthead{min-height:6.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{display:inline-flex;align-items:center;gap:.85rem;color:var(--ink);text-decoration:none}.brand:hover{text-decoration:none}.brand-symbol{width:3rem;height:3rem;display:grid;place-items:center;background:var(--blue);color:#fff;font:700 1rem var(--serif);letter-spacing:-.08em}.brand-copy{padding-left:.9rem;border-left:1px solid var(--line)}.brand-copy strong,.brand-copy small{display:block}.brand-copy strong{color:var(--navy);font-size:.94rem;letter-spacing:.075em}.brand-copy small{margin-top:.15rem;color:var(--muted);font-size:.69rem;letter-spacing:.07em}.justice-mark{margin-left:1.25rem;padding-left:1.15rem;border-left:1px solid var(--line);font-size:.67rem;line-height:1.5;letter-spacing:.08em}.justice-mark b{display:block;color:var(--navy);font-size:.75rem;letter-spacing:.1em}.justice-mark span{color:var(--muted);letter-spacing:.025em}.home-link{display:inline-flex;align-items:center;min-height:2.7rem;padding:.55rem .9rem;border:1px solid #9299a3;color:var(--blue);font-size:.84rem;font-weight:700;text-decoration:none}.home-link:hover{background:var(--pale)}.tricolor-rule{height:4px;background:linear-gradient(90deg,var(--blue) 0 58%,#fff 58% 67%,var(--red) 67%)}
-    main{flex:1}.main-shell{width:min(1160px,calc(100% - 3rem));margin-inline:auto;padding:clamp(2.25rem,6vw,5.4rem) 0 4.8rem}.auth-layout{display:grid;grid-template-columns:minmax(230px,.75fr) minmax(0,1.25fr);align-items:start;gap:clamp(2rem,6vw,5.5rem)}.intro{padding-top:.8rem}.eyebrow{margin:0 0 .85rem;color:var(--blue);font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.intro h1{margin:0 0 1rem;color:var(--navy);font:400 clamp(2.65rem,5vw,4.2rem)/1.04 var(--serif);letter-spacing:-.045em}.intro h1 em{color:var(--blue);font-weight:400}.intro-copy{max-width:29rem;color:#586472;line-height:1.8}.notice{margin-top:1.7rem;padding:1rem 1.1rem;border-left:4px solid #ba7b39;background:#fff;color:#4f5964;font-size:.82rem;line-height:1.65}.notice strong{display:block;margin-bottom:.22rem;color:var(--ink)}.notice p{margin:0}.card{min-width:0;border:1px solid var(--line);background:var(--paper);box-shadow:0 16px 48px rgb(20 43 74 / 8%)}.card-head{padding:1.45rem 1.5rem 0}.card-head h2{margin:0 0 1rem;color:var(--navy);font:500 1.65rem/1.25 var(--serif)}.tabs{display:flex;gap:.15rem;overflow-x:auto;border-bottom:1px solid var(--line)}.tab{flex:1 0 auto;min-height:3rem;padding:.65rem .8rem;border:0;border-bottom:3px solid transparent;background:transparent;color:#535e6b;font-size:.81rem;font-weight:750;text-align:center;cursor:pointer}.tab:hover{background:#f4f4ff;color:var(--blue)}.tab[aria-selected=true]{border-bottom-color:var(--blue);color:var(--blue)}.tab:focus-visible{outline-offset:-4px}.card-body{padding:1.4rem 1.5rem 1.65rem}.panel[hidden],[hidden]{display:none!important}.panel{max-width:50rem}.panel-intro{margin:0 0 1rem;color:#596573;font-size:.88rem}.field{min-width:0;margin:0 0 1rem}.field label,.field-label{display:block;margin-bottom:.35rem;color:#263640;font-size:.83rem;font-weight:750}.field input,.field select{display:block;width:100%;min-height:2.9rem;padding:.62rem .72rem;border:1px solid #9299a3;border-radius:0;background:#fff;color:var(--ink)}.field input::placeholder{color:#767f8a}.field input:focus,.field select:focus{outline:3px solid var(--blue);outline-offset:2px}.field [aria-invalid=true]{border:2px solid #b34000}.hint{margin:.32rem 0 0;color:#5d6874;font-size:.76rem;line-height:1.5}.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}.type-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin:.6rem 0 1.1rem}.type-choice{position:relative;display:flex;min-height:5.15rem;align-items:flex-start;gap:.55rem;padding:.75rem .65rem;border:1px solid var(--line);background:#fff;cursor:pointer}.type-choice:has(input:checked){border:2px solid var(--blue);padding:calc(.75rem - 1px) calc(.65rem - 1px);background:#f7f7ff}.type-choice input{flex:0 0 auto;width:1rem;height:1rem;margin:.15rem 0 0;accent-color:var(--blue)}.type-choice strong,.type-choice small{display:block}.type-choice strong{font-size:.78rem;line-height:1.3}.type-choice small{margin-top:.25rem;color:#5d6874;font-size:.68rem;line-height:1.4}.dev-badge{display:inline-block;margin-top:.4rem;padding:.08rem .38rem;background:#fff3cd;color:#714500;font-size:.61rem;font-weight:800;letter-spacing:.025em}.conditional{margin:.2rem 0 1.1rem;padding:.9rem .95rem;border-left:3px solid var(--blue);background:#f7f7ff}.conditional .field:last-child{margin-bottom:0}.code-hint{padding:.6rem .7rem;background:#fff7e8;border-left:3px solid #b87b39;color:#584422}.code-hint code{font-weight:800}.button{display:inline-flex;min-height:2.95rem;align-items:center;justify-content:center;gap:.6rem;padding:.7rem 1rem;border:2px solid var(--blue);background:var(--blue);color:#fff;font-size:.88rem;font-weight:750;cursor:pointer}.button:hover{border-color:var(--blue-hover);background:var(--blue-hover);color:#fff}.button:disabled{opacity:.62;cursor:wait}.secondary-button{display:inline-flex;min-height:2.8rem;align-items:center;padding:.6rem .9rem;border:1px solid #697580;background:#fff;color:var(--blue);font-weight:700;cursor:pointer}.inline-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem}.text-button{padding:.35rem .1rem;border:0;background:none;color:var(--blue);font-size:.83rem;font-weight:700;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}.status{min-height:1.55rem;margin:.75rem 0 0;font-size:.82rem;line-height:1.55}.status[data-kind=error]{color:#a33b00}.status[data-kind=success]{color:var(--green)}.status[data-kind=info]{color:#46515f}.config-note{margin:0 0 1rem;padding:.72rem .85rem;border-left:4px solid #ba7b39;background:#fff7e8;color:#584422;font-size:.79rem;line-height:1.6}.session-box{padding:1rem;border:1px solid var(--line);background:#f7f8fa}.session-box h3{margin:0;color:var(--navy);font:500 1.4rem var(--serif)}.session-box p{color:#596573;font-size:.87rem}.footer{margin-top:auto;color:#f4f5f8;background:#142b4a;border-top:5px solid var(--blue)}.footer-main{display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr;gap:2rem;padding-block:2.4rem}.footer-brand{align-self:start;color:#fff}.footer-brand .brand-copy{border-left-color:#748296}.footer-brand .brand-copy strong{color:#fff}.footer-brand .brand-copy small{color:#d4dbea}.footer-brand .brand-symbol{background:#fff;color:var(--blue)}.footer-col{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem;color:#dce2ec;font-size:.8rem}.footer-col strong{margin-bottom:.2rem;color:#fff;font-size:.76rem;letter-spacing:.04em}.footer-col a{color:#fff}.footer-bottom{border-top:1px solid #3c506d;color:#e1e5ec;font-size:.72rem}.footer-bottom .shell{display:flex;justify-content:space-between;gap:1rem;padding-block:.85rem}.footer-bottom strong{color:#fff}
-    @media(max-width:900px){.auth-layout{grid-template-columns:minmax(210px,.75fr) minmax(0,1.25fr);gap:2rem}.footer-main{grid-template-columns:1.2fr 1fr 1fr}.footer-col:last-child{grid-column:2}}
-    @media(max-width:680px){.shell,.main-shell{width:calc(100% - 2rem)}.utility .shell{align-items:flex-start;padding-block:.45rem}.utility a{max-width:45%;text-align:right}.masthead{min-height:5.2rem}.brand{gap:.6rem}.brand-symbol{width:2.65rem;height:2.65rem}.brand-copy{padding-left:.65rem}.brand-copy strong{font-size:.78rem}.brand-copy small{font-size:.62rem}.justice-mark{margin-left:.6rem;padding-left:.6rem;font-size:.56rem}.justice-mark b{font-size:.64rem}.home-link{min-height:2.45rem;padding:.45rem .58rem;font-size:.72rem}.main-shell{padding-top:2rem}.auth-layout{grid-template-columns:1fr;gap:1.5rem}.intro{padding-top:0}.intro h1{font-size:clamp(2.6rem,11vw,3.5rem)}.intro-copy{margin-bottom:.8rem}.notice{margin-top:1rem}.card-head{padding:1.1rem 1rem 0}.card-head h2{font-size:1.45rem}.tab{padding:.6rem .55rem;font-size:.73rem}.card-body{padding:1.1rem 1rem 1.3rem}.type-grid{grid-template-columns:1fr}.type-choice{min-height:4.3rem}.grid-2{gap:.55rem}.footer-main{grid-template-columns:1fr 1fr;gap:1.5rem 1rem;padding-block:1.8rem}.footer-brand{grid-column:1/-1}.footer-col:last-child{grid-column:auto}.footer-bottom .shell{align-items:flex-start;flex-direction:column;gap:.3rem}}
-    @media(max-width:380px){.justice-mark{display:none}.grid-2{grid-template-columns:1fr}.utility{font-size:.66rem}.home-link{font-size:.68rem}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion - Mon Espace RP</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.11.2/dist/dsfr.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.11.2/dist/utility/utility.min.css">
+<style>
+  body { background-color: #f6f6f6; }
+  .conditional-field { display: none; }
+  .conditional-field.active { display: block; }
+  .fr-tabs__panel[hidden] { display: none !important; }
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
-  <header class="site-header">
-    <div class="utility"><div class="shell"><span class="utility-brand"><span class="tiny-flag" aria-hidden="true"><i></i><i></i><i></i></span>RÉPUBLIQUE FRANÇAISE&nbsp; · &nbsp;JUSTICE</span><a href="https://www.justice.fr/" target="_blank" rel="noopener noreferrer">Le portail de la justice ↗</a></div></div>
-    <div class="shell masthead"><a class="brand" href="index.html" aria-label="Tribunal judiciaire de Paris, accueil"><span class="brand-symbol" aria-hidden="true">TP</span><span class="brand-copy"><strong>TRIBUNAL JUDICIAIRE</strong><small>DE PARIS · UNIVERS DE JEU</small></span></a><div class="justice-mark" aria-label="Marque de jeu de rôle"><b>MINISTÈRE DE LA JUSTICE</b><span>Liberté · Égalité · Fraternité</span></div><a class="home-link" href="index.html">← <span>Retour à l’accueil</span></a></div>
-    <div class="tricolor-rule" aria-hidden="true"></div>
-  </header>
-  <main id="contenu" tabindex="-1">
-    <div class="main-shell"><div class="auth-layout">
-      <section class="intro" aria-labelledby="page-title"><p class="eyebrow">Espace numérique · jeu de rôle</p><h1 id="page-title">Un accès simple,<br><em>un cadre clair.</em></h1><p class="intro-copy">Connectez-vous ou créez votre espace dans l’univers fictif du Tribunal de Paris. Les profils sont des déclarations de jeu et ne donnent pas, à eux seuls, d’autorisation.</p><aside class="notice"><strong>Démo uniquement — aucune donnée réelle</strong><p>Ce site n’est pas un service officiel du ministère ou d’un service public. N’entrez aucun nom, date de naissance, courriel, matricule, identifiant ou renseignement réel. Les codes affichés sont fictifs et aucune identité ni fonction n’est vérifiée.</p></aside></section>
-      <section class="card" aria-labelledby="card-title"><div class="card-head"><h2 id="card-title">Mon espace de jeu</h2><div class="tabs" role="tablist" aria-label="Actions du compte">
-        <button class="tab" id="tab-login" type="button" role="tab" aria-selected="true" aria-controls="panel-login" tabindex="0">Connexion</button>
-        <button class="tab" id="tab-register" type="button" role="tab" aria-selected="false" aria-controls="panel-register" tabindex="-1">Créer un compte</button>
-        <button class="tab" id="tab-recovery" type="button" role="tab" aria-selected="false" aria-controls="panel-recovery" tabindex="-1">Mot de passe oublié / Modifier</button>
-      </div></div>
-        <div class="card-body"><p class="config-note" id="config-note" role="status" aria-live="polite">Vérification de la configuration Supabase…</p>
-          <form class="panel" id="panel-login" role="tabpanel" aria-labelledby="tab-login" tabindex="0" novalidate>
-            <p class="panel-intro">Utilisez l’adresse courriel associée à votre compte de jeu.</p>
-            <div class="field"><label for="login-email">Adresse mail RP</label><input id="login-email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" required></div>
-            <div class="field"><label for="login-password">Mot de passe</label><input id="login-password" name="password" type="password" autocomplete="current-password" required></div>
-            <div class="inline-actions"><button class="button" type="submit">Se connecter <span aria-hidden="true">→</span></button><button class="text-button" type="button" data-show-tab="recovery">Mot de passe oublié ?</button></div>
-            <p class="status" id="login-status" role="status" aria-live="polite"></p>
-          </form>
-          <form class="panel" id="panel-register" role="tabpanel" aria-labelledby="tab-register" tabindex="0" hidden novalidate>
-            <p class="panel-intro">Les informations ci-dessous sont fictives et réservées au jeu. Aucun profil ne vérifie une identité ou n’accorde de droits administratifs.</p>
-            <fieldset class="field" style="border:0;padding:0;margin:0 0 1rem"><legend class="field-label">Type de compte</legend><div class="type-grid">
-              <label class="type-choice"><input type="radio" name="account-type" value="citizen" checked><span><strong>Citoyen</strong><small>Profil de jeu personnel</small><span class="dev-badge">En cours de développement</span></span></label>
-              <label class="type-choice"><input type="radio" name="account-type" value="state"><span><strong>Service de l’État</strong><small>Déclaration de service RP</small></span></label>
-              <label class="type-choice"><input type="radio" name="account-type" value="justice"><span><strong>Ministère de la Justice</strong><small>Profil de jeu uniquement</small></span></label>
-            </div><p class="hint" id="citizen-notice" role="status" aria-live="polite" hidden>La création de comptes Citoyen est en cours de développement; choisissez un autre profil pour poursuivre l’inscription.</p></fieldset>
-            <div id="service-fields" class="conditional" hidden>
-              <div class="field"><label for="service-select">Service associé (déclaratif)</label><select id="service-select" name="service"><option value="">Sélectionnez un service</option><option value="gendarmerie">Gendarmerie</option><option value="police_nationale">Police Nationale</option><option value="prefecture">Préfecture</option><option value="sapeurs_pompiers">Sapeurs-Pompiers</option><option value="samu">SAMU</option><option value="police_municipale">Police Municipale</option></select></div>
-              <div class="field" id="agent-field" hidden><label for="agent-number" id="agent-label">Identifiant de jeu</label><input id="agent-number" name="agent-number" maxlength="120" autocomplete="off" aria-describedby="agent-hint"><p class="hint" id="agent-hint">Identifiant de jeu fictif uniquement. N’utilisez aucun matricule ou numéro d’agent réel.</p></div>
-            </div>
-            <div id="justice-fields" class="conditional" hidden>
-              <div class="field"><label for="justice-demo-code">Code de démonstration (fictif)</label><input id="justice-demo-code" name="justice-demo-code" maxlength="40" autocomplete="off" aria-describedby="demo-code-hint"><p class="hint code-hint" id="demo-code-hint">Valeur publique, fictive et sans privilège : <code>MJL-DEMO-PUBLIC</code>. Ce garde-fou est vérifié uniquement dans le navigateur. Ce n’est pas le véritable code MJL ni un code d’accès.</p></div>
-            </div>
-            <div class="grid-2"><div class="field"><label for="first-name">Prénom (fictif)</label><input id="first-name" name="first_name" autocomplete="given-name" maxlength="100" required></div><div class="field"><label for="last-name">Nom (fictif)</label><input id="last-name" name="last_name" autocomplete="family-name" maxlength="100" required></div></div>
-            <div class="grid-2"><div class="field"><label for="birth-date">Date de naissance fictive</label><input id="birth-date" name="birth_date" type="date" autocomplete="off" required></div><div class="field"><label for="discord">Discord RP</label><input id="discord" name="discord_handle" maxlength="100" placeholder="pseudo fictif" autocomplete="off" required></div></div>
-            <div class="field"><label for="register-email">Adresse mail RP</label><input id="register-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required></div>
-            <div class="grid-2"><div class="field"><label for="register-password">Mot de passe</label><input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="password-hint"><p class="hint" id="password-hint">Au moins 8 caractères. La politique Supabase peut être plus exigeante.</p></div><div class="field"><label for="register-confirm">Confirmation du mot de passe</label><input id="register-confirm" name="password_confirmation" type="password" autocomplete="new-password" minlength="8" required></div></div>
-            <button class="button" type="submit">Créer mon compte <span aria-hidden="true">→</span></button><p class="status" id="register-status" role="status" aria-live="polite"></p>
-          </form>
-          <section class="panel" id="panel-recovery" role="tabpanel" aria-labelledby="tab-recovery" tabindex="0" hidden>
-            <form id="recovery-form" novalidate><p class="panel-intro">Demandez un lien de réinitialisation ou, si une session est ouverte, choisissez un nouveau mot de passe.</p><div class="field" id="recovery-email-field"><label for="recovery-email">Adresse mail RP</label><input id="recovery-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required></div><div class="inline-actions" id="reset-actions"><button class="button" type="submit">Envoyer le lien de réinitialisation</button></div></form>
-            <form id="change-password-form" novalidate hidden><p class="panel-intro">Modification depuis une session déjà ouverte. Confirmez votre mot de passe actuel avant le changement.</p><div class="field"><label for="current-password">Mot de passe actuel</label><input id="current-password" type="password" autocomplete="current-password" required></div><div class="grid-2"><div class="field"><label for="new-password">Nouveau mot de passe</label><input id="new-password" type="password" minlength="8" autocomplete="new-password" required></div><div class="field"><label for="new-password-confirm">Confirmer le nouveau mot de passe</label><input id="new-password-confirm" type="password" minlength="8" autocomplete="new-password" required></div></div><button class="button" type="submit">Modifier le mot de passe</button></form>
-            <form id="recovery-update-form" novalidate hidden><p class="panel-intro">Le lien de récupération a été validé. Choisissez un nouveau mot de passe pour terminer.</p><div class="grid-2"><div class="field"><label for="recovery-new-password">Nouveau mot de passe</label><input id="recovery-new-password" type="password" minlength="8" autocomplete="new-password" required></div><div class="field"><label for="recovery-new-confirm">Confirmer le nouveau mot de passe</label><input id="recovery-new-confirm" type="password" minlength="8" autocomplete="new-password" required></div></div><button class="button" type="submit">Enregistrer le nouveau mot de passe</button></form>
-            <p class="status" id="recovery-status" role="status" aria-live="polite"></p><div class="session-box" id="session-box" hidden><h3>Session déjà ouverte</h3><p>Vous pouvez continuer vers l’accueil du Tribunal de Paris.</p><a class="secondary-button" href="index.html">Continuer vers l’accueil ↗</a></div>
-            <div class="inline-actions" style="margin-top:1rem"><button class="text-button" type="button" data-show-tab="login">Retour à la connexion</button></div>
-          </section>
-        </div>
-      </section>
-    </div></div>
-  </main>
-  <footer class="footer"><div class="shell footer-main"><a class="brand footer-brand" href="index.html" aria-label="Tribunal de Paris — accueil"><span class="brand-symbol" aria-hidden="true">TP</span><span class="brand-copy"><strong>TRIBUNAL JUDICIAIRE</strong><small>DE PARIS · UNIVERS DE JEU</small></span></a><div class="footer-col"><strong>Vos droits et démarches</strong><a href="https://www.justice.fr/" target="_blank" rel="noopener noreferrer">Justice.fr ↗</a><a href="https://www.service-public.fr/" target="_blank" rel="noopener noreferrer">Service-Public.fr ↗</a></div><div class="footer-col"><strong>Le tribunal</strong><a href="https://www.tribunal-de-paris.justice.fr/75/contact" target="_blank" rel="noopener noreferrer">Contact officiel ↗</a><a href="index.html">Accueil du site de jeu</a></div><div class="footer-col"><strong>Jeu de rôle</strong><span>Aucune donnée réelle</span><span>Aucun service officiel</span></div></div><div class="footer-bottom"><div class="shell"><strong>République Française · Liberté, Égalité, Fraternité</strong><span>Univers de jeu — seul le site officiel fait foi</span></div></div></footer>
-  <script type="module">
-    // Configurez ces deux valeurs publiques avec celles de votre projet Supabase.
-    // Placeholders intentionnels : utiliser une clé anon/publishable publique uniquement.
-    // N'insérez JAMAIS de clé service_role, sb_secret ou autre secret serveur dans le navigateur.
-    const SUPABASE_URL = 'https://VOTRE-PROJET.supabase.co';
-    const SUPABASE_ANON_KEY = 'VOTRE_CLE_ANON_OU_PUBLISHABLE';
-    const SDK_MODULE = 'https://esm.sh/@supabase/supabase-js@2';
-    const DEMO_CODE = 'MJL-DEMO-PUBLIC'; // Valeur fictive, publique, contournable et sans pouvoir d'autorisation.
-    const $ = (id) => document.getElementById(id);
-    const tabs = [...document.querySelectorAll('[role="tab"]')];
-    const panels = {login:$('panel-login'),register:$('panel-register'),recovery:$('panel-recovery')};
-    let supabase = null, activeSession = null, recoveryFlow = false;
 
-    function announce(id, message='', kind='info') { const node=$(id); node.textContent=message; node.dataset.kind=message?kind:''; }
-    function focusFirst(panel) { const target=panel?.querySelector('input:not([disabled]),select:not([disabled]),button:not([disabled]),a[href]'); target?.focus(); }
-    function showTab(name, moveFocus=false) {
-      for (const tab of tabs) { const selected=tab.id===`tab-${name}`; tab.setAttribute('aria-selected',String(selected)); tab.tabIndex=selected?0:-1; const controlled=$(tab.getAttribute('aria-controls')); controlled.hidden=!selected; if(selected&&moveFocus)tab.focus(); }
-      if(name==='recovery')syncRecoveryMode();
-      if(moveFocus&&!tabs.some(t=>t.id===`tab-${name}`))focusFirst(panels[name]);
-      if(name!=='recovery')$('recovery-status').textContent='';
+<header role="banner" class="fr-header">
+  <div class="fr-header__body">
+    <div class="fr-container">
+      <div class="fr-header__body-row">
+        <div class="fr-header__brand">
+          <div class="fr-header__logo">
+            <p class="fr-logo">République<br>Française</p>
+          </div>
+          <div class="fr-header__service">
+            <p class="fr-header__service-title">Mon Espace RP</p>
+            <p class="fr-header__service-tagline">Espace sécurisé</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="fr-container fr-py-6w">
+  <div class="fr-grid-row fr-grid-row--center">
+    <div class="fr-col-12 fr-col-md-8 fr-col-lg-6">
+
+      <div class="fr-tabs">
+        <ul class="fr-tabs__list" role="tablist">
+          <li role="presentation">
+            <button id="tab-0" class="fr-tabs__tab fr-tabs__tab--selected" aria-selected="true" aria-controls="panel-0" role="tab">Connexion</button>
+          </li>
+          <li role="presentation">
+            <button id="tab-1" class="fr-tabs__tab" aria-selected="false" aria-controls="panel-1" role="tab" tabindex="-1">Créer un compte</button>
+          </li>
+          <li role="presentation">
+            <button id="tab-2" class="fr-tabs__tab" aria-selected="false" aria-controls="panel-2" role="tab" tabindex="-1">Mot de passe oublié</button>
+          </li>
+        </ul>
+
+        <!-- PANNEAU 1 : CONNEXION -->
+        <div id="panel-0" class="fr-tabs__panel fr-tabs__panel--selected" role="tabpanel" aria-labelledby="tab-0">
+          <form id="form-login">
+            <div class="fr-input-group">
+              <label class="fr-label" for="login-email">Adresse courriel</label>
+              <input class="fr-input" type="email" id="login-email" required>
+            </div>
+            <div class="fr-input-group">
+              <label class="fr-label" for="login-pass">Mot de passe</label>
+              <input class="fr-input" type="password" id="login-pass" required>
+            </div>
+            <button type="submit" class="fr-btn fr-mt-2w">Se connecter</button>
+          </form>
+        </div>
+
+        <!-- PANNEAU 2 : CREER UN COMPTE -->
+        <div id="panel-1" class="fr-tabs__panel" role="tabpanel" aria-labelledby="tab-1" hidden>
+          <form id="form-register">
+
+            <!-- CHOIX DU TYPE -->
+            <fieldset class="fr-fieldset fr-mb-3w">
+              <legend class="fr-fieldset__legend">Je suis :</legend>
+              <div class="fr-fieldset__content">
+                <div class="fr-radio-group">
+                  <input type="radio" id="type-civil" name="type" value="civil" checked>
+                  <label class="fr-label" for="type-civil">Civil <span class="fr-hint-text">(fonctionnalité en développement)</span></label>
+                </div>
+                <div class="fr-radio-group">
+                  <input type="radio" id="type-etat" name="type" value="etat">
+                  <label class="fr-label" for="type-etat">Service de l'État</label>
+                </div>
+                <div class="fr-radio-group">
+                  <input type="radio" id="type-justice" name="type" value="justice">
+                  <label class="fr-label" for="type-justice">Ministère de la Justice</label>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- CHAMPS COMMUNS -->
+            <div class="fr-input-group">
+              <label class="fr-label" for="reg-nom">Nom</label>
+              <input class="fr-input" type="text" id="reg-nom" name="nom" required>
+            </div>
+
+            <div class="fr-input-group">
+              <label class="fr-label" for="reg-prenom">Prénom</label>
+              <input class="fr-input" type="text" id="reg-prenom" name="prenom" required>
+            </div>
+
+            <div class="fr-input-group">
+              <label class="fr-label" for="reg-dob">Date de naissance</label>
+              <input class="fr-input" type="date" id="reg-dob" name="dob" required>
+            </div>
+
+            <!-- BLOC SERVICE DE L'ETAT (caché par défaut) -->
+            <div id="bloc-etat" class="conditional-field fr-mb-2w">
+              <div class="fr-select-group">
+                <label class="fr-label" for="service">Votre service</label>
+                <select class="fr-select" id="service" name="service">
+                  <option value="">-- Choisir --</option>
+                  <option value="gendarmerie">Gendarmerie</option>
+                  <option value="police_nationale">Police Nationale</option>
+                  <option value="prefecture">Préfecture</option>
+                  <option value="sapeurs_pompiers">Sapeurs-Pompiers</option>
+                  <option value="samu">SAMU</option>
+                  <option value="police_municipale">Police Municipale</option>
+                </select>
+              </div>
+              <div class="fr-input-group fr-mt-2w">
+                <label class="fr-label" for="matricule" id="label-matricule">Matricule / NIGEND / Numéro d'agent</label>
+                <input class="fr-input" type="text" id="matricule" name="matricule">
+              </div>
+            </div>
+
+            <!-- BLOC JUSTICE (caché par défaut) -->
+            <div id="bloc-justice" class="conditional-field fr-mb-2w">
+              <div class="fr-input-group">
+                <label class="fr-label" for="num-justice">Numéro de magistrat / greffier</label>
+                <input class="fr-input" type="text" id="num-justice" name="num_justice">
+              </div>
+            </div>
+
+            <div class="fr-input-group">
+              <label class="fr-label" for="reg-discord">Discord</label>
+              <input class="fr-input" type="text" id="reg-discord" name="discord" placeholder="@pseudo ou pseudo#1234" required>
+            </div>
+
+            <div class="fr-input-group">
+              <label class="fr-label" for="reg-email">Adresse mail RP</label>
+              <input class="fr-input" type="email" id="reg-email" name="email" required>
+            </div>
+
+            <div class="fr-input-group">
+              <label class="fr-label" for="reg-pass">Mot de passe</label>
+              <input class="fr-input" type="password" id="reg-pass" name="password" minlength="8" required>
+              <p class="fr-hint-text">Minimum 8 caractères</p>
+            </div>
+
+            <div class="fr-input-group">
+              <label class="fr-label" for="reg-pass2">Confirmer le mot de passe</label>
+              <input class="fr-input" type="password" id="reg-pass2" name="password2" minlength="8" required>
+            </div>
+
+            <div id="msg-register" class="fr-mt-2w"></div>
+
+            <button type="submit" class="fr-btn fr-mt-2w">Créer mon compte</button>
+          </form>
+        </div>
+
+        <!-- PANNEAU 3 : MDP OUBLIE -->
+        <div id="panel-2" class="fr-tabs__panel" role="tabpanel" aria-labelledby="tab-2" hidden>
+          <form id="form-reset">
+            <div class="fr-input-group">
+              <label class="fr-label" for="reset-email">Adresse courriel</label>
+              <input class="fr-input" type="email" id="reset-email" required>
+            </div>
+            <button type="submit" class="fr-btn fr-mt-2w">Envoyer le lien</button>
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer class="fr-footer">
+  <div class="fr-container">
+    <div class="fr-footer__bottom">
+      <ul class="fr-footer__bottom-list">
+        <li class="fr-footer__bottom-item">Mon Espace RP - 2026</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.11.2/dist/dsfr.module.min.js" type="module"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+// ==========================================
+// SUPABASE - REMPLACEZ CES 2 LIGNES
+// ==========================================
+const SUPABASE_URL = 'https://xxxxx.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOi...';
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// ==========================================
+// GESTION DES ONGLETS (100% fonctionnel)
+// ==========================================
+const tabs = document.querySelectorAll('.fr-tabs__tab');
+const panels = document.querySelectorAll('.fr-tabs__panel');
+
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => {
+    // Retirer la sélection de tous
+    tabs.forEach(t => {
+      t.classList.remove('fr-tabs__tab--selected');
+      t.setAttribute('aria-selected', 'false');
+      t.setAttribute('tabindex', '-1');
+    });
+    panels.forEach(p => {
+      p.classList.remove('fr-tabs__panel--selected');
+      p.hidden = true;
+    });
+
+    // Activer le cliqué
+    tab.classList.add('fr-tabs__tab--selected');
+    tab.setAttribute('aria-selected', 'true');
+    tab.setAttribute('tabindex', '0');
+    panels[index].classList.add('fr-tabs__panel--selected');
+    panels[index].hidden = false;
+  });
+});
+
+// ==========================================
+// AFFICHAGE CONDITIONNEL DES CHAMPS
+// ==========================================
+const radios = document.querySelectorAll('input[name="type"]');
+const blocEtat = document.getElementById('bloc-etat');
+const blocJustice = document.getElementById('bloc-justice');
+const serviceSelect = document.getElementById('service');
+const labelMatricule = document.getElementById('label-matricule');
+const inputMatricule = document.getElementById('matricule');
+
+function majChamps() {
+  const val = document.querySelector('input[name="type"]:checked').value;
+  blocEtat.classList.remove('active');
+  blocJustice.classList.remove('active');
+
+  if (val === 'etat') {
+    blocEtat.classList.add('active');
+    inputMatricule.required = true;
+  } else if (val === 'justice') {
+    blocJustice.classList.add('active');
+    document.getElementById('num-justice').required = true;
+  } else {
+    inputMatricule.required = false;
+  }
+}
+
+radios.forEach(r => r.addEventListener('change', majChamps));
+majChamps(); // Init
+
+// Label dynamique selon le service
+serviceSelect.addEventListener('change', () => {
+  const s = serviceSelect.value;
+  if (s === 'gendarmerie') labelMatricule.textContent = 'NIGEND';
+  else if (s === 'police_nationale' || s === 'police_municipale') labelMatricule.textContent = 'Matricule';
+  else if (s === 'sapeurs_pompiers' || s === 'samu') labelMatricule.textContent = "Numéro d'agent";
+  else labelMatricule.textContent = 'Identifiant';
+});
+
+// ==========================================
+// INSCRIPTION SUPABASE
+// ==========================================
+document.getElementById('form-register').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('msg-register');
+  const pass = document.getElementById('reg-pass').value;
+  const pass2 = document.getElementById('reg-pass2').value;
+
+  if (pass !== pass2) {
+    msg.innerHTML = '<div class="fr-alert fr-alert--error">Les mots de passe ne correspondent pas.</div>';
+    return;
+  }
+
+  const data = {
+    email: document.getElementById('reg-email').value,
+    password: pass,
+    options: {
+      data: {
+        nom: document.getElementById('reg-nom').value,
+        prenom: document.getElementById('reg-prenom').value,
+        date_naissance: document.getElementById('reg-dob').value,
+        discord: document.getElementById('reg-discord').value,
+        type_compte: document.querySelector('input[name="type"]:checked').value,
+        service: serviceSelect.value || null,
+        matricule: inputMatricule.value || null,
+        num_justice: document.getElementById('num-justice').value || null
+      }
     }
-    tabs.forEach(tab=>{tab.addEventListener('click',()=>showTab(tab.id.slice(4)));tab.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const i=tabs.indexOf(tab);const j=event.key==='Home'?0:event.key==='End'?tabs.length-1:(i+(event.key==='ArrowRight'?1:tabs.length-1))%tabs.length;showTab(tabs[j].id.slice(4),true);});});
-    document.querySelectorAll('[data-show-tab]').forEach(button=>button.addEventListener('click',()=>{const name=button.dataset.showTab;showTab(name);const panel=panels[name];focusFirst(panel);}));
-    function selectedType(){return document.querySelector('[name="account-type"]:checked')?.value||'citizen';}
-    function syncRegistration(){const type=selectedType(),isState=type==='state',isJustice=type==='justice',isCitizen=type==='citizen';$('service-fields').hidden=!isState;$('service-select').disabled=!isState;$('service-select').required=isState;$('justice-fields').hidden=!isJustice;$('justice-demo-code').disabled=!isJustice;$('justice-demo-code').required=isJustice;$('citizen-notice').hidden=!isCitizen;$('citizen-notice').textContent=isCitizen?'La création de comptes Citoyen est en cours de développement; choisissez un autre profil pour poursuivre l’inscription.':'';$('panel-register').querySelector('[type="submit"]').disabled=isCitizen;syncServiceIdentifier();}
-    function syncServiceIdentifier(){const service=$('service-select').value;const hasNumber=['gendarmerie','police_nationale','sapeurs_pompiers','samu','police_municipale'].includes(service);const needed=service==='gendarmerie'?'NIGEND de jeu (fictif)':service==='police_nationale'?'Matricule RP (fictif)':service==='police_municipale'?'Matricule / numéro d’agent RP (fictif)':service==='sapeurs_pompiers'?'Matricule RP (fictif)':service==='samu'?'Identifiant SAMU RP (fictif)':'';$('agent-field').hidden=!hasNumber;$('agent-number').disabled=!hasNumber;$('agent-number').required=hasNumber;$('agent-label').textContent=needed;}
-    document.querySelectorAll('[name="account-type"]').forEach(radio=>radio.addEventListener('change',syncRegistration));$('service-select').addEventListener('change',syncServiceIdentifier);syncRegistration();
-    function validConfig(url,key){if(typeof url!=='string'||!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)||/VOTRE|YOUR|EXAMPLE|PROJECT|placeholder/i.test(url)||typeof key!=='string'||key.length<=30||/VOTRE|YOUR|EXAMPLE|PROJECT|placeholder|sb_secret_|service_role/i.test(key))return false;if(key.startsWith('sb_publishable_'))return true;if(!key.startsWith('eyJ'))return false;try{const part=key.split('.')[1];if(!part)return false;const payload=JSON.parse(atob(part.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-part.length%4)%4)));return payload.role==='anon';}catch{return false;}}
-    function authError(error,operation=''){const text=String(error?.message||'').toLowerCase(),status=Number(error?.status||0);if(text.includes('invalid login credentials'))return'Adresse ou mot de passe incorrect.';if(text.includes('email not confirmed'))return'Adresse non confirmée. Consultez le courriel de confirmation puis réessayez.';if(text.includes('user already registered'))return'Un compte existe déjà. Essayez de vous connecter ou de réinitialiser le mot de passe.';if(text.includes('password should')||text.includes('password is too short'))return'Mot de passe trop court au regard de la règle Supabase.';if(text.includes('signup is disabled'))return'La création de compte est désactivée dans Supabase Auth.';if(text.includes('redirect')||text.includes('site url'))return'URL de retour refusée. Vérifiez les URL autorisées dans Supabase.';if(status===429||text.includes('rate limit'))return'Trop de demandes rapprochées. Patientez avant de réessayer.';if(text.includes('network')||text.includes('fetch'))return'Supabase est inaccessible. Vérifiez la connexion et la configuration.';return operation==='recovery'?'Envoi impossible. Vérifiez la configuration des courriels et des URL Auth.':'Opération refusée. Vérifiez la configuration du projet Supabase.';}
-    function syncRecoveryMode(){const hasSession=Boolean(activeSession),isReset=hasSession&&recoveryFlow;$('recovery-form').hidden=hasSession;$('change-password-form').hidden=!hasSession||isReset;$('recovery-update-form').hidden=!isReset;$('session-box').hidden=!hasSession;}
-    function safeProfileMetadata(){const form=$('panel-register'),type=selectedType(),service=$('service-select').value,known=['gendarmerie','police_nationale','sapeurs_pompiers','samu'].includes(service);let account_type=type==='citizen'?'citizen':type==='justice'?'professional':'state_service';let justice_profession=null,professional_department=null;
-      if(type==='justice'){justice_profession='Ministère de la Justice (déclaration RP)';}
-      if(type==='state'&&service==='prefecture'){account_type='professional';justice_profession='Préfecture (déclaration RP)';professional_department='prefecture';}
-      if(type==='state'&&service==='police_municipale'){justice_profession='Police Municipale (déclaration RP)';}
-      return {account_type,first_name:form.elements.first_name.value.trim(),last_name:form.elements.last_name.value.trim(),birth_date:form.elements.birth_date.value,discord_handle:form.elements.discord_handle.value.trim(),state_service:type==='state'&&known?service:null,declared_identifier:type==='state'&&$('agent-number').value.trim()? $('agent-number').value.trim():null,justice_profession,professional_department};
-    }
-    $('panel-login').addEventListener('submit',async event=>{event.preventDefault();const form=event.currentTarget;if(!supabase){announce('login-status','Connexion indisponible : configurez les valeurs publiques Supabase.','error');return;}if(!form.reportValidity())return;const button=form.querySelector('[type=submit]');button.disabled=true;button.textContent='Connexion…';announce('login-status','');try{const {data,error}=await supabase.auth.signInWithPassword({email:form.elements.email.value.trim(),password:form.elements.password.value});if(error)throw error;activeSession=data.session;announce('login-status','Connexion réussie. Redirection vers l’accueil…','success');setTimeout(()=>location.assign(new URL('index.html',document.baseURI).href),450);}catch(error){announce('login-status',authError(error),'error');}finally{button.disabled=false;button.innerHTML='Se connecter <span aria-hidden="true">→</span>';}});
-    $('panel-register').addEventListener('submit',async event=>{event.preventDefault();const form=event.currentTarget;if(selectedType()==='citizen'){announce('register-status','La création de comptes Citoyen est en cours de développement. Choisissez un autre type de compte.','error');document.querySelector('[name="account-type"][value="citizen"]').focus();return;}if(!supabase){announce('register-status','Inscription indisponible : configurez les valeurs publiques Supabase.','error');return;}if(!form.reportValidity())return;const birth=new Date(`${$('birth-date').value}T00:00:00`);if(Number.isNaN(birth.getTime())||birth>new Date()){announce('register-status','Saisissez une date fictive valide, qui ne soit pas dans le futur.','error');$('birth-date').focus();return;}if($('register-password').value.length<8){announce('register-status','Le mot de passe doit comporter au moins 8 caractères.','error');$('register-password').focus();return;}if($('register-password').value!==$('register-confirm').value){announce('register-status','Les deux mots de passe ne correspondent pas.','error');$('register-confirm').focus();return;}if(selectedType()==='justice'&&$('justice-demo-code').value.trim()!==DEMO_CODE){announce('register-status','Code fictif incorrect. Utilisez uniquement la valeur de démonstration affichée.','error');$('justice-demo-code').focus();return;}const submit=form.querySelector('[type=submit]');submit.disabled=true;submit.textContent='Création du compte…';announce('register-status','');try{const metadata=safeProfileMetadata();const email=form.elements.email.value.trim();const redirectTo=new URL('connexion.html',document.baseURI).href;const {data,error}=await supabase.auth.signUp({email,password:form.elements.password.value,options:{emailRedirectTo:redirectTo,data:metadata}});if(error)throw error;form.reset();syncRegistration();if(data.session){activeSession=data.session;syncRecoveryMode();announce('register-status','Compte créé. Le profil est créé par le déclencheur Supabase du schéma fourni; le rôle par défaut reste viewer. Vous pouvez vous connecter pour continuer.','success');}else{showTab('login',false);$('login-email').value=email;announce('login-status','Demande reçue. Confirmez l’adresse courriel puis connectez-vous. Les profils et rattachements sont fictifs et non vérifiés.','success');$('login-email').focus();}}catch(error){announce('register-status',authError(error,'signup'),'error');}finally{submit.disabled=false;submit.textContent='Créer mon compte →';}});
-    $('recovery-form').addEventListener('submit',async event=>{event.preventDefault();const form=event.currentTarget;if(!supabase){announce('recovery-status','Réinitialisation indisponible avant la configuration Supabase.','error');return;}if(!form.reportValidity())return;const button=form.querySelector('[type=submit]');button.disabled=true;try{const redirectTo=new URL('connexion.html?type=recovery',document.baseURI).href;const {error}=await supabase.auth.resetPasswordForEmail(form.elements.email.value.trim(),{redirectTo});if(error)throw error;form.reset();announce('recovery-status','Si cette adresse est enregistrée, un lien de réinitialisation a été demandé.','success');}catch(error){announce('recovery-status',authError(error,'recovery'),'error');}finally{button.disabled=false;button.textContent='Envoyer le lien de réinitialisation';}});
-    $('change-password-form').addEventListener('submit',async event=>{event.preventDefault();const form=event.currentTarget;if(!supabase||!activeSession?.user?.email){announce('recovery-status','Session non disponible. Reconnectez-vous.','error');return;}if(!form.reportValidity())return;const current=$('current-password').value,next=$('new-password').value;if(next.length<8){announce('recovery-status','Le nouveau mot de passe doit avoir au moins 8 caractères.','error');return;}if(next!==$('new-password-confirm').value){announce('recovery-status','Les nouveaux mots de passe ne correspondent pas.','error');$('new-password-confirm').focus();return;}const button=form.querySelector('[type=submit]');button.disabled=true;try{const {error:verifyError}=await supabase.auth.signInWithPassword({email:activeSession.user.email,password:current});if(verifyError)throw new Error('Le mot de passe actuel est incorrect.');const {error}=await supabase.auth.updateUser({password:next});if(error)throw error;form.reset();announce('recovery-status','Mot de passe modifié avec succès.','success');}catch(error){announce('recovery-status',error.message==='Le mot de passe actuel est incorrect.'?error.message:authError(error,'recovery'),'error');}finally{button.disabled=false;}});
-    $('recovery-update-form').addEventListener('submit',async event=>{event.preventDefault();const form=event.currentTarget;if(!supabase||!activeSession){announce('recovery-status','Session de récupération indisponible. Ouvrez le lien reçu par courriel.','error');return;}if(!form.reportValidity())return;const next=$('recovery-new-password').value;if(next.length<8){announce('recovery-status','Le nouveau mot de passe doit avoir au moins 8 caractères.','error');return;}if(next!==$('recovery-new-confirm').value){announce('recovery-status','Les nouveaux mots de passe ne correspondent pas.','error');$('recovery-new-confirm').focus();return;}const button=form.querySelector('[type=submit]');button.disabled=true;try{const {error}=await supabase.auth.updateUser({password:next});if(error)throw error;form.reset();recoveryFlow=false;syncRecoveryMode();announce('recovery-status','Mot de passe réinitialisé avec succès.','success');}catch(error){announce('recovery-status',authError(error,'recovery'),'error');}finally{button.disabled=false;}});
-    const query=new URLSearchParams(location.search);recoveryFlow=query.get('type')==='recovery'||location.hash.includes('type=recovery');
-    async function start(){if(!validConfig(SUPABASE_URL,SUPABASE_ANON_KEY)){ $('config-note').textContent='Authentification inactive : remplacez les placeholders par l’URL du projet et sa clé publique anon/publishable. N’utilisez jamais service_role ou sb_secret.';announce('login-status','Service indisponible tant que Supabase n’est pas configuré.','error');syncRecoveryMode();return;}try{const {createClient}=await import(SDK_MODULE);supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});$('config-note').hidden=true;const {data,error}=await supabase.auth.getSession();if(error)throw error;activeSession=data.session;if(recoveryFlow)showTab('recovery',false);syncRecoveryMode();supabase.auth.onAuthStateChange((event,session)=>{activeSession=session;if(event==='PASSWORD_RECOVERY'){recoveryFlow=true;showTab('recovery',false);announce('recovery-status','Lien validé. Choisissez votre nouveau mot de passe.','info');}else if(event==='SIGNED_OUT'){recoveryFlow=false;syncRecoveryMode();}else if(event==='SIGNED_IN'||event==='TOKEN_REFRESHED'||event==='USER_UPDATED'){syncRecoveryMode();}});}catch(error){$('config-note').hidden=false;$('config-note').textContent='Impossible d’initialiser le client Supabase. Vérifiez le réseau et les URL/clefs publiques de configuration.';announce('login-status','Service d’authentification indisponible.','error');}}
-    start();
-  </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
+  };
+
+  msg.innerHTML = '<div class="fr-alert fr-alert--info">Création en cours...</div>';
+
+  const { data: authData, error } = await supabase.auth.signUp(data);
+
+  if (error) {
+    msg.innerHTML = `<div class="fr-alert fr-alert--error">${error.message}</div>`;
+  } else {
+    // Insertion dans la table profiles
+    await supabase.from('profiles').insert({
+      id: authData.user.id,
+      email: data.email,
+      nom: data.options.data.nom,
+      prenom: data.options.data.prenom,
+      date_naissance: data.options.data.date_naissance,
+      discord: data.options.data.discord,
+      type_compte: data.options.data.type_compte,
+      service: data.options.data.service,
+      matricule: data.options.data.matricule,
+      num_justice: data.options.data.num_justice
+    });
+
+    msg.innerHTML = '<div class="fr-alert fr-alert--success">Compte créé ! Vérifiez votre email.</div>';
+  }
+});
+
+// Connexion
+document.getElementById('form-login').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const { error } = await supabase.auth.signInWithPassword({
+    email: document.getElementById('login-email').value,
+    password: document.getElementById('login-pass').value
+  });
+  if (error) alert(error.message);
+  else window.location.href = 'index.html';
+});
+
+// MDP oublié
+document.getElementById('form-reset').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const { error } = await supabase.auth.resetPasswordForEmail(document.getElementById('reset-email').value);
+  if (error) alert(error.message);
+  else alert('Email envoyé !');
+});
+</script>
+
 </body>
 </html>
