@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Administration & RH - Tribunal de Paris</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=2"></script>
 </head>
 <body>
@@ -26,12 +26,11 @@
               <p class="fr-header__service-tagline">Gestion des effectifs & Habilitations RH</p>
             </div>
           </div>
-                    <div class="fr-header__tools">
+          <div class="fr-header__tools">
             <ul class="fr-btns-group">
-              <li><a class="fr-btn fr-btn--secondary" href="dossiers.html">Mes dossiers</a></li>
-              <li><a class="fr-btn" href="index.html">Accueil</a></li>
+                <li><a class="fr-btn fr-btn--secondary" href="dossiers.html">Mes dossiers</a></li>
+                <li><a class="fr-btn" href="index.html">Accueil</a></li>
             </ul>
-          </div>
           </div>
         </div>
       </div>
@@ -137,7 +136,7 @@
     }
 
     async function loadUsers() {
-      let query = supabaseClient.from('profiles').select('*').order('last_name', { ascending: true });
+      let query = supabaseClient.from('accounts').select('*').order('last_name', { ascending: true });
       
       // Si simple RH, on ne charge que son service
       if (!isProcureur) {
@@ -205,7 +204,7 @@
     }
 
     async function updateGrade(userId, newGrade) {
-      const { error } = await supabaseClient.from('profiles').update({ grade: newGrade }).eq('id', userId);
+      const { error } = await supabaseClient.from('accounts').update({ grade: newGrade }).eq('id', userId);
       if (error) return alert("Erreur : " + error.message);
       const target = allUsers.find(u => u.id === userId);
       if (target) target.grade = newGrade;
@@ -213,7 +212,7 @@
 
     async function toggleRH(userId, isRh) {
       if (!isProcureur) return;
-      const { error } = await supabaseClient.from('profiles').update({ is_rh: isRh }).eq('id', userId);
+      const { error } = await supabaseClient.from('accounts').update({ is_rh: isRh }).eq('id', userId);
       if (error) return alert("Erreur : " + error.message);
       const target = allUsers.find(u => u.id === userId);
       if (target) target.is_rh = isRh;
@@ -224,7 +223,7 @@
       if (userId === currentUser.id) return alert("Vous ne pouvez pas supprimer votre propre compte.");
       if (!confirm(`Voulez-vous vraiment supprimer le compte de ${name} ?`)) return;
 
-      const { error } = await supabaseClient.from('profiles').delete().eq('id', userId);
+      const { error } = await supabaseClient.from('accounts').delete().eq('id', userId);
       if (error) return alert("Erreur lors de la suppression : " + error.message);
       
       allUsers = allUsers.filter(u => u.id !== userId);
@@ -234,5 +233,6 @@
     init();
   </script>
   <script type="module" src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.module.min.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
