@@ -7,4 +7,4 @@ Les rôles RH sont accordés uniquement par `redeem_service_invite()` côté SQL
 Aucun projet distant n’était configuré ou accessible ici. La clé publique dans `supabase-config.js` reste un placeholder; l’intégration devient active après application de `schema.sql` et configuration des valeurs publiques. Aucun secret/service_role ne doit être publié. Le site est réservé au jeu de rôle et ne vérifie pas d’identité ni de qualité officielle; n’utilisez pas de données réelles.
 
 
-Inscription : les catégories et champs sont déclaratifs. Le code Préfecture `PREFECTURE-RP` est un simple garde-fou de démonstration côté navigateur, public et contournable; il n’est ni transmis à Supabase ni utilisé pour attribuer des droits. Aucun statut officiel ou identité n’est vérifié.
+Inscription : les catégories et champs sont déclaratifs. Le champ MJL contient uniquement la valeur générique fictive `MJL-DEMO-PUBLIC` (pas le véritable code MJL, aucun code réel n’est inclus); ce garde-fou de démonstration côté navigateur est public et contournable; il n’est ni transmis à Supabase ni utilisé pour attribuer des droits. Aucun statut officiel ou identité n’est vérifié.

@@ -3,451 +3,90 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Connexion et création de compte — Tribunal judiciaire de Paris.">
-  <meta name="theme-color" content="#102a43">
-  <title>Connexion — Tribunal judiciaire de Paris</title>
-  <link rel="stylesheet" href="site.css">
+  <meta name="description" content="Espace de compte de démonstration pour le jeu de rôle Tribunal de Paris.">
+  <meta name="theme-color" content="#f2f5f7">
+  <title>Connexion et comptes — Tribunal de Paris</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.min.css">
   <link rel="stylesheet" href="tribunal.css">
   <style>
-    :root { --auth-ink:#172b3b; --auth-paper:#fffefa; --auth-wash:#f3f1eb; --auth-blue:#183d56; --auth-red:#bd4a3d; --auth-muted:#64727b; --auth-line:#d7d8d4; }
-    body { min-height:100vh; display:flex; flex-direction:column; background:var(--auth-wash); color:var(--auth-ink); }
-    .auth-topline { height:5px; background:linear-gradient(90deg,#183d56 0 58%,#fff 58% 67%,#bd4a3d 67%); }
-    .auth-header { background:var(--auth-paper); border-bottom:1px solid var(--auth-line); }
-    .auth-header .navrow { min-height:88px; height:auto; }
-    .auth-header .identity { color:var(--auth-ink); }
-    .auth-header .identity img { width:120px; }
-    .auth-home { padding:.68rem .9rem; border:1px solid #9aa6ab; font-size:.83rem; }
-    .auth-home:hover { background:#f3f1eb; }
-    .auth-main { flex:1; width:min(1130px,calc(100% - 48px)); margin:0 auto; padding:clamp(2.5rem,7vw,5.8rem) 0 5rem; }
-    .auth-grid { display:grid; grid-template-columns:minmax(230px,.77fr) minmax(0,1.23fr); align-items:start; gap:clamp(2rem,7vw,6rem); }
-    .auth-intro { padding-top:1rem; }
-    .auth-kicker { margin:0 0 1rem; color:#a3543c; font-size:.69rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
-    .auth-intro h1 { margin:0 0 1.15rem; color:#102a43; font:500 clamp(2.65rem,5vw,4.25rem)/1.04 var(--serif,Georgia,serif); letter-spacing:-.045em; }
-    .auth-intro h1 em { color:#a25b44; font-weight:500; }
-    .auth-intro > p:not(.auth-kicker) { max-width:30rem; color:#53616a; line-height:1.8; }
-    .auth-note { margin-top:2rem; padding:1rem 1.1rem; border-left:3px solid #ba8054; background:#fffefa; color:#59666e; font-size:.82rem; line-height:1.65; }
-    .auth-note strong { display:block; margin-bottom:.25rem; color:#172b3b; }
-    .auth-card { min-width:0; background:#fffefa; border:1px solid var(--auth-line); box-shadow:0 16px 48px rgb(16 42 67 / 9%); }
-    .auth-card-head { padding:1.5rem 1.6rem 0; }
-    .auth-card-head h2 { margin:0 0 1rem; color:#102a43; font:500 1.65rem/1.25 var(--serif,Georgia,serif); }
-    .auth-tabs { display:flex; gap:.2rem; overflow-x:auto; border-bottom:1px solid var(--auth-line); }
-    /* Tabs keep explicit button styling instead of relying on browser defaults. */
-    .auth-tab { flex:0 0 auto; min-height:2.8rem; padding:.65rem .85rem; border:0; border-bottom:3px solid transparent; background:transparent; color:#53616a; font:inherit; font-size:.83rem; font-weight:700; cursor:pointer; }
-    .auth-tab:hover { background:#f3f1eb; color:#102a43; }
-    .auth-tab:focus-visible { outline:3px solid #183d56; outline-offset:-3px; }
-    .auth-tab[aria-selected="true"] { border-bottom-color:#183d56; color:#183d56; }
-    .auth-card-body { padding:1.55rem 1.6rem 1.8rem; }
-    .auth-panel[hidden], [hidden] { display:none !important; }
-    .auth-form { display:block; max-width:43rem; }
-    .auth-form > p:first-child { margin-top:0; }
-    .auth-form .field { margin:0 0 1.05rem; }
-    .auth-form label:not(.choice) { display:block; margin-bottom:.35rem; color:#263640; font-size:.83rem; font-weight:700; }
-    .auth-form input, .auth-form select { display:block; width:100%; min-height:2.85rem; padding:.65rem .75rem; border:1px solid #92999b; border-radius:0; background:white; color:#172b3b; font:inherit; }
-    .auth-form input:focus, .auth-form select:focus { outline:3px solid #183d56; outline-offset:2px; }
-    .auth-form input[aria-invalid="true"], .auth-form select[aria-invalid="true"] { border:2px solid #b34000; }
-    .auth-hint { margin:.35rem 0 0; color:#59666e; font-size:.77rem; line-height:1.5; }
-    .auth-form fieldset { min-width:0; margin:0 0 1.3rem; padding:0; border:0; }
-    .auth-form legend { margin-bottom:.35rem; color:#263640; font-size:.85rem; font-weight:800; }
-    .auth-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; margin-top:.7rem; }
-    .auth-choice { display:flex; min-height:5.25rem; align-items:flex-start; gap:.55rem; padding:.8rem .7rem; border:1px solid var(--auth-line); background:white; cursor:pointer; }
-    .auth-choice:has(input:checked) { border:2px solid #183d56; padding:calc(.8rem - 1px) calc(.7rem - 1px); background:#f1f3f4; }
-    .auth-choice input { flex:0 0 auto; width:1rem; min-height:auto; height:1rem; margin:.16rem 0 0; accent-color:#183d56; }
-    .auth-choice strong, .auth-choice small { display:block; }
-    .auth-choice strong { font-size:.79rem; line-height:1.35; }
-    .auth-choice small { margin-top:.25rem; color:#59666e; font-size:.69rem; line-height:1.4; }
-    .auth-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; }
-    .auth-submit { display:inline-flex; min-height:2.9rem; align-items:center; justify-content:center; padding:.72rem 1.05rem; border:2px solid #183d56; background:#183d56; color:#fff; font-size:.88rem; font-weight:700; cursor:pointer; }
-    .auth-submit:hover { background:#102a43; }
-    .auth-submit:disabled { opacity:.65; cursor:wait; }
-    .auth-inline { display:flex; align-items:center; flex-wrap:wrap; gap:.75rem 1rem; }
-    
-    .auth-status { min-height:1.6rem; margin:.85rem 0 0; font-size:.84rem; line-height:1.55; }
-    .auth-status[data-kind="error"] { color:#a33b00; }
-    .auth-status[data-kind="success"] { color:#176b3a; }
-    .auth-status[data-kind="info"] { color:#3f4c55; }
-    .auth-config { margin:0 0 1.1rem; padding:.8rem 1rem; border-left:4px solid #a3543c; background:#f3f1eb; color:#4d5b63; font-size:.8rem; line-height:1.6; }
-    .auth-session { padding:1.3rem; border:1px solid var(--auth-line); background:#f7f6f1; }
-    .auth-session h3 { margin:0 0 .5rem; font:500 1.35rem var(--serif,Georgia,serif); }
-    .auth-session p { color:#53616a; overflow-wrap:anywhere; }
-    .auth-footer { margin-top:auto; background:#102a43; color:#f3f2ed; }
-    .auth-footer .footer-main { grid-template-columns:1.2fr 1fr 1fr; }
-    .auth-footer a { color:#f3f2ed; }
-    .auth-footer .identity > span { border-left-color:#71808a; }
-    .auth-footer .footer-bottom { border-top:1px solid #3b5060; }
-    @media(max-width:820px) { .auth-grid { grid-template-columns:1fr; gap:2rem; } .auth-intro { padding:0; } .auth-intro h1 { max-width:15ch; } .auth-footer .footer-main { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    @media(max-width:580px) { .auth-main { width:calc(100% - 32px); padding-top:2.3rem; } .auth-header .navrow { min-height:74px; } .auth-header .identity img { width:86px; } .auth-home { padding:.55rem .6rem; font-size:.74rem; } .auth-card-head { padding:1.15rem 1rem 0; } .auth-card-head h2 { font-size:1.45rem; } .auth-card-body { padding:1.2rem 1rem 1.4rem; } .auth-choice-grid { grid-template-columns:1fr; } .auth-choice { min-height:0; } .auth-row { grid-template-columns:1fr; gap:0; } .auth-footer .footer-main { grid-template-columns:1fr; gap:1.4rem; } }
-    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
+    :root{--auth-ink:#172b3b;--auth-navy:#102a43;--auth-blue:#183d56;--auth-red:#bd4a3d;--auth-muted:#53616a;--auth-line:#d7d8d4;--auth-paper:#fffefa;--auth-wash:#f3f1eb;--auth-green:#176b3a;--auth-warn:#8b4a0a}
+    *{box-sizing:border-box}body{min-height:100vh;display:flex;flex-direction:column;background:var(--auth-wash);color:var(--auth-ink)}.auth-topline{height:5px;background:linear-gradient(90deg,#183d56 0 58%,#fff 58% 67%,#bd4a3d 67%)}
+    .auth-header{background:var(--auth-paper);border-bottom:1px solid var(--auth-line)}.auth-header .navrow{min-height:82px;height:auto}.auth-header .identity{color:var(--auth-ink)}.auth-header .identity img{width:102px}.auth-home{padding:.65rem .9rem;border:1px solid #9aa6ab;font-size:.83rem}.auth-main{flex:1;width:min(1160px,calc(100% - 40px));margin:0 auto;padding:clamp(2rem,6vw,5.4rem) 0 4.5rem}.auth-grid{display:grid;grid-template-columns:minmax(230px,.76fr) minmax(0,1.24fr);align-items:start;gap:clamp(2rem,6vw,5.5rem)}.auth-intro{padding-top:.8rem}.auth-kicker{margin:0 0 .85rem;color:#a3543c;font-size:.7rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.auth-intro h1,.session-title{font-family:Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:-.045em}.auth-intro h1{margin:0 0 1.1rem;color:var(--auth-navy);font-size:clamp(2.6rem,5vw,4.2rem);line-height:1.04}.auth-intro h1 em{color:#a25b44}.auth-intro>p:not(.auth-kicker){max-width:31rem;color:var(--auth-muted);line-height:1.8}.auth-note{margin-top:1.8rem;padding:1rem 1.1rem;border-left:3px solid #ba8054;background:var(--auth-paper);color:#59666e;font-size:.82rem;line-height:1.65}.auth-note strong{display:block;margin-bottom:.25rem;color:var(--auth-ink)}
+    .auth-card,.session-card{min-width:0;background:var(--auth-paper);border:1px solid var(--auth-line);box-shadow:0 16px 48px rgb(16 42 67 / 9%)}.auth-card-head{padding:1.4rem 1.5rem 0}.auth-card-head h2{margin:0 0 1rem;color:var(--auth-navy);font:500 1.65rem/1.25 Georgia,serif}.auth-tabs{display:flex;gap:.2rem;overflow-x:auto;border-bottom:1px solid var(--auth-line)}.auth-tab{flex:0 0 auto;min-height:2.9rem;padding:.65rem .85rem;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--auth-muted);font:inherit;font-size:.83rem;font-weight:750;cursor:pointer}.auth-tab:hover{background:#f3f1eb;color:var(--auth-navy)}.auth-tab:focus-visible{outline:3px solid var(--auth-blue);outline-offset:-3px}.auth-tab[aria-selected=true]{border-bottom-color:var(--auth-blue);color:var(--auth-blue)}.auth-card-body{padding:1.45rem 1.5rem 1.7rem}.auth-panel[hidden],[hidden]{display:none!important}.auth-form{max-width:48rem}.auth-form>p:first-child{margin-top:0}.auth-form .field{margin:0 0 1rem}.auth-form label:not(.choice){display:block;margin-bottom:.35rem;color:#263640;font-size:.83rem;font-weight:700}.auth-form input,.auth-form select{display:block;width:100%;min-height:2.8rem;padding:.62rem .72rem;border:1px solid #92999b;border-radius:0;background:white;color:var(--auth-ink);font:inherit}.auth-form input:focus,.auth-form select:focus{outline:3px solid var(--auth-blue);outline-offset:2px}.auth-form input[aria-invalid=true],.auth-form select[aria-invalid=true]{border:2px solid #b34000}.auth-hint{margin:.32rem 0 0;color:#59666e;font-size:.76rem;line-height:1.5}.auth-form fieldset{min-width:0;margin:0 0 1.15rem;padding:0;border:0}.auth-form legend{margin-bottom:.3rem;color:#263640;font-size:.85rem;font-weight:800}.auth-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin-top:.65rem}.auth-choice{display:flex;min-height:4.7rem;align-items:flex-start;gap:.55rem;padding:.75rem .7rem;border:1px solid var(--auth-line);background:#fff;cursor:pointer}.auth-choice:has(input:checked){border:2px solid var(--auth-blue);padding:calc(.75rem - 1px) calc(.7rem - 1px);background:#f1f3f4}.auth-choice input{flex:0 0 auto;width:1rem;height:1rem;min-height:auto;margin:.16rem 0 0;accent-color:var(--auth-blue)}.auth-choice strong,.auth-choice small{display:block}.auth-choice strong{font-size:.79rem;line-height:1.35}.auth-choice small{margin-top:.2rem;color:#59666e;font-size:.69rem;line-height:1.4}.auth-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.auth-submit{display:inline-flex;min-height:2.85rem;align-items:center;justify-content:center;padding:.7rem 1rem;border:2px solid var(--auth-blue);background:var(--auth-blue);color:#fff;font-size:.87rem;font-weight:750;cursor:pointer}.auth-submit:hover{background:var(--auth-navy)}.auth-submit:disabled{opacity:.65;cursor:wait}.auth-secondary{display:inline-flex;min-height:2.75rem;align-items:center;padding:.62rem .9rem;border:1px solid #69777f;background:transparent;color:var(--auth-navy);font-weight:700;cursor:pointer}.auth-inline,.session-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem}.auth-link-button{border:0;background:none;color:var(--auth-blue);font:inherit;font-size:.84rem;text-decoration:underline;cursor:pointer}.auth-status{min-height:1.55rem;margin:.8rem 0 0;font-size:.83rem;line-height:1.55}.auth-status[data-kind=error]{color:#a33b00}.auth-status[data-kind=success]{color:var(--auth-green)}.auth-status[data-kind=info]{color:#3f4c55}.auth-config{margin:0 0 1rem;padding:.75rem .9rem;border-left:4px solid #a3543c;background:#f3f1eb;color:#4d5b63;font-size:.79rem;line-height:1.6}.auth-session{padding:clamp(1rem,3vw,1.5rem);border:1px solid var(--auth-line);background:#f7f6f1}.session-heading{display:flex;justify-content:space-between;gap:1rem;align-items:start}.session-title{margin:0;font-size:clamp(1.8rem,4vw,2.5rem);color:var(--auth-navy)}.session-email{overflow-wrap:anywhere;color:var(--auth-muted)}.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.2rem 1.2rem;margin:1.2rem 0}.profile-grid div{padding:.65rem 0;border-bottom:1px solid #dfe1dd;min-width:0}.profile-grid dt{color:var(--auth-muted);font-size:.74rem}.profile-grid dd{margin:.15rem 0 0;font-weight:650;overflow-wrap:anywhere}.rp-banner{margin:1rem 0;padding:.85rem 1rem;border-left:4px solid #b87b39;background:#fff7e8;color:#584422;font-size:.81rem;line-height:1.55}.subpanel{margin-top:1rem;padding:1rem;border:1px solid var(--auth-line);background:#fff}.subpanel h3,.subpanel h4{margin:.1rem 0 .6rem;color:var(--auth-navy);font-family:Georgia,serif}.subpanel p{color:var(--auth-muted);font-size:.84rem;line-height:1.55}.table-wrap{overflow-x:auto;margin-top:.8rem}table{width:100%;border-collapse:collapse;font-size:.82rem}th,td{padding:.65rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--auth-line)}th{background:#f3f5f5;color:#3d4a51;font-size:.74rem}.empty{color:var(--auth-muted);font-style:italic}.footer.auth-footer{margin-top:auto;background:var(--auth-navy);color:#f3f2ed}.auth-footer .footer-main{grid-template-columns:1.2fr 1fr 1fr}.auth-footer a{color:#f3f2ed}.auth-footer .identity>span{border-left-color:#71808a}.auth-footer .footer-bottom{border-top:1px solid #3b5060}
+    @media(max-width:820px){.auth-grid{grid-template-columns:1fr;gap:1.8rem}.auth-intro{padding:0}.auth-intro h1{max-width:15ch}.auth-footer .footer-main{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.auth-main{width:calc(100% - 30px);padding-top:2rem}.auth-header .identity img{width:78px}.auth-home{padding:.5rem .6rem;font-size:.74rem}.auth-card-head{padding:1.1rem 1rem 0}.auth-card-head h2{font-size:1.45rem}.auth-card-body{padding:1.15rem 1rem 1.35rem}.auth-choices,.auth-row{grid-template-columns:1fr;gap:.1rem}.auth-choice{min-height:0}.profile-grid{grid-template-columns:1fr 1fr}.session-heading{display:block}.auth-footer .footer-main{grid-template-columns:1fr;gap:1.25rem}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   </style>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
-  <header class="auth-header">
-    <div class="topline"><div class="shell topline-inner"><span>RÉPUBLIQUE FRANÇAISE <i aria-hidden="true"></i> JUSTICE</span><a href="https://www.justice.fr/" target="_blank" rel="noopener noreferrer">Le portail de la justice <span aria-hidden="true">↗</span></a></div></div>
-    <div class="shell navrow">
-      <a class="identity" href="index.html" aria-label="Tribunal judiciaire de Paris — accueil"><img src="tribunal-logo.png" alt="" width="204" height="63"><span>TRIBUNAL JUDICIAIRE<br><b>DE PARIS</b></span></a>
-      <a class="auth-home" href="index.html">← Retour à l’accueil</a>
-    </div>
-  </header>
+  <header class="auth-header"><div class="topline"><div class="shell topline-inner"><span>RÉPUBLIQUE FRANÇAISE <i aria-hidden="true"></i> JUSTICE</span><a href="https://www.justice.fr/" target="_blank" rel="noopener noreferrer">Le portail de la justice <span aria-hidden="true">↗</span></a></div></div><div class="shell navrow"><a class="identity" href="index.html" aria-label="Tribunal judiciaire de Paris — accueil"><img src="assets/tribunal-logo.png" alt="" width="204" height="63"><span>TRIBUNAL JUDICIAIRE<br><b>DE PARIS</b></span></a><a class="auth-home" href="index.html">← Retour à l’accueil</a></div></header>
   <div class="auth-topline" aria-hidden="true"></div>
   <main class="auth-main" id="contenu" tabindex="-1">
-    <div class="auth-grid">
-      <section class="auth-intro" aria-labelledby="page-title">
-        <p class="auth-kicker">Services numériques · Accès à votre compte</p>
-        <h1 id="page-title">Votre espace,<br><em>en confiance.</em></h1>
-        <p>Connectez-vous à votre compte ou demandez sa création. Les accès aux informations et services sont déterminés par les règles vérifiées côté serveur.</p>
-        <aside class="auth-note"><strong>Protection et minimisation des données</strong>Les informations de profil sont déclaratives et stockées dans Supabase. Elles ne vérifient aucune identité ni qualité professionnelle. Un accès RH exige une invitation à usage unique contrôlée côté serveur. Site de jeu de rôle : ne saisissez aucune vraie donnée personnelle, administrative ou de dossier.</aside>
-      </section>
-      <section class="auth-card" aria-labelledby="auth-card-title">
-        <div class="auth-card-head">
-          <h2 id="auth-card-title">Connexion à mon espace</h2>
-          <div class="auth-tabs" role="tablist" aria-label="Actions du compte">
-            <button class="auth-tab" id="tab-login" type="button" role="tab" aria-selected="true" aria-controls="panel-login" tabindex="0">Se connecter</button>
-            <button class="auth-tab" id="tab-register" type="button" role="tab" aria-selected="false" aria-controls="panel-register" tabindex="-1">Créer un compte</button>
-            <button class="auth-tab" id="tab-recovery" type="button" role="tab" aria-selected="false" aria-controls="panel-recovery" tabindex="-1">Mot de passe oublié</button>
-          </div>
-        </div>
-        <div class="auth-card-body">
-          <p class="auth-config" id="config-note" role="status">Vérification de la configuration du service d’authentification…</p>
-          <form class="auth-form auth-panel" id="panel-login" role="tabpanel" aria-labelledby="tab-login" tabindex="0" novalidate>
-            <p>Utilisez l’adresse courriel confirmée associée à votre compte.</p>
-            <div class="field"><label for="login-email">Adresse courriel</label><input id="login-email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
-            <div class="field"><label for="login-password">Mot de passe</label><input id="login-password" name="password" type="password" autocomplete="current-password" required></div>
-            <div class="auth-inline"><button class="auth-submit" type="submit">Se connecter</button><button class="auth-link-button" type="button" data-show-tab="recovery">Mot de passe oublié ?</button></div>
-            <p class="auth-status" id="login-status" role="status" aria-live="polite"></p>
-          </form>
-          <form class="auth-form auth-panel" id="panel-register" role="tabpanel" aria-labelledby="tab-register" tabindex="0" hidden novalidate>
-            <p>Un compte Supabase Auth est créé par courriel. Toutes les informations sont déclaratives et fictives; aucune identité, fonction ou appartenance n’est vérifiée.</p>
-            <fieldset><legend>Type de compte souhaité</legend><p class="auth-hint" id="type-hint">Ce choix décrit uniquement un profil de jeu de rôle : il ne confère ni rôle ni autorisation.</p>
-              <div class="auth-choices auth-choice-grid" aria-describedby="type-hint">
-                <label class="auth-choice"><input type="radio" name="account_type" value="citizen" checked><span><strong>Citoyen</strong><small>Compte personnel</small></span></label>
-                <label class="auth-choice"><input type="radio" name="account_type" value="professional"><span><strong>Professionnel — Préfecture</strong><small>Déclaration RP, sans vérification</small></span></label>
-                <label class="auth-choice"><input type="radio" name="account_type" value="state_service"><span><strong>Services de l’État</strong><small>Gendarmerie, Police Nationale, Sapeurs-Pompiers ou SAMU</small></span></label>
-                <label class="auth-choice"><input type="radio" name="account_type" value="company"><span><strong>Entreprise</strong><small>Compte professionnel distinct</small></span></label>
-              </div>
-            </fieldset>
-            <div class="auth-row"><div class="field"><label for="register-last-name">Nom</label><input id="register-last-name" name="last_name" autocomplete="family-name" maxlength="100" required></div><div class="field"><label for="register-first-name">Prénom</label><input id="register-first-name" name="first_name" autocomplete="given-name" maxlength="100" required></div></div>
-            <div class="auth-row"><div class="field"><label for="register-birth-date">Date de naissance (fictive)</label><input id="register-birth-date" name="birth_date" type="date" autocomplete="bday" required></div><div class="field"><label for="register-discord">Identifiant Discord</label><input id="register-discord" name="discord_handle" maxlength="100" required></div></div>
-            <div class="field"><label for="register-email">Courriel RP</label><input id="register-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required></div>
-            <div class="field" id="prefecture-code-group" hidden><label for="prefecture-code">Code Préfecture (démo RP)</label><input id="prefecture-code" name="prefecture_code" type="text" autocomplete="off" maxlength="40" disabled aria-describedby="prefecture-code-hint"><p class="auth-hint" id="prefecture-code-hint">Code générique de démonstration : <code>PREFECTURE-RP</code>. Vérification locale uniquement : ce code public n’est ni un secret ni une preuve et ne donne aucun accès, droit ou privilège.</p></div>
-            <div class="field" id="state-service-group" hidden>
-              <label for="state-service">Service de l’État</label>
-              <select id="state-service" name="state_service" disabled>
-                <option value="">Sélectionnez un service</option><option value="gendarmerie">Gendarmerie</option><option value="police_nationale">Police Nationale</option><option value="sapeurs_pompiers">Sapeurs-Pompiers</option><option value="samu">SAMU</option>
-              </select>
-            </div>
-            <div class="field" id="state-identifier-group" hidden><label for="state-identifier" id="state-identifier-label">Identifiant professionnel déclaré</label><input id="state-identifier" name="state_identifier" autocomplete="off" maxlength="120" disabled aria-describedby="state-identifier-hint"><p class="auth-hint" id="state-identifier-hint">Déclaration RP seulement. Aucune identité ou qualité n’est vérifiée; n’utilisez aucun identifiant réel.</p></div>
-            <div class="auth-row" id="company-fields" hidden><div class="field"><label for="company-name">Nom de l’entreprise</label><input id="company-name" name="company_name" maxlength="160" disabled></div><div class="field"><label for="company-number">SIRET / numéro RP</label><input id="company-number" name="company_number" maxlength="80" disabled></div><div class="field"><label for="company-sector">Secteur d’activité</label><input id="company-sector" name="company_sector" maxlength="160" disabled></div><div class="field"><label for="company-position">Poste / rôle</label><input id="company-position" name="company_position" maxlength="120" disabled></div></div>
-            <div class="auth-row">
-              <div class="field"><label for="register-password">Mot de passe</label><input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="password-hint"><p class="auth-hint" id="password-hint">8 caractères minimum ; les règles du service peuvent être plus strictes.</p></div>
-              <div class="field"><label for="register-confirm">Confirmer le mot de passe</label><input id="register-confirm" name="password_confirmation" type="password" autocomplete="new-password" minlength="8" required></div>
-            </div>
-            <button class="auth-submit" type="submit">Demander la création du compte</button>
-            <p class="auth-status" id="register-status" role="status" aria-live="polite"></p>
-          </form>
-          <form class="auth-form auth-panel" id="panel-recovery" role="tabpanel" aria-labelledby="tab-recovery" tabindex="0" hidden novalidate>
-            <p id="recovery-intro">Saisissez l’adresse associée à votre compte. Si elle est enregistrée, un lien de réinitialisation sera envoyé.</p>
-            <div class="field" id="recovery-email-group"><label for="recovery-email">Adresse courriel</label><input id="recovery-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required></div>
-            <div id="new-password-fields" hidden>
-              <div class="field"><label for="new-password">Nouveau mot de passe</label><input id="new-password" name="new_password" type="password" autocomplete="new-password" minlength="8" disabled required></div>
-              <div class="field"><label for="new-password-confirm">Confirmer le nouveau mot de passe</label><input id="new-password-confirm" name="new_password_confirmation" type="password" autocomplete="new-password" minlength="8" disabled required></div>
-            </div>
-            <div class="auth-inline"><button class="auth-submit" id="recovery-submit" type="submit">Envoyer le lien de réinitialisation</button><button class="auth-link-button" type="button" data-show-tab="login">Retour à la connexion</button></div>
-            <p class="auth-status" id="recovery-status" role="status" aria-live="polite"></p>
-          </form>
-          <section class="auth-session" id="session-panel" aria-labelledby="session-title" hidden>
-            <h3 id="session-title">Vous êtes connecté(e)</h3><p id="session-email"></p><p id="profile-summary"></p>
-            <div id="invite-box" hidden><h4>Activer l’accès RH de jeu de rôle</h4><p>Entrez l’invitation privée à usage unique fournie par l’administrateur de ce site. Elle ne valide pas une fonction réelle.</p><label for="invite-token">Jeton d’invitation</label><input id="invite-token" type="password" autocomplete="off" maxlength="256"><button class="auth-submit" id="redeem-invite" type="button">Vérifier l’invitation</button><p class="auth-status" id="invite-status" role="status" aria-live="polite"></p></div>
-            <div id="rh-panel" hidden><h4>Gestion d’effectifs (jeu de rôle)</h4><p id="rh-scope"></p><form id="member-form" class="auth-form"><div class="auth-row"><div class="field"><label for="member-first">Prénom</label><input id="member-first" maxlength="100" required></div><div class="field"><label for="member-last">Nom</label><input id="member-last" maxlength="100" required></div></div><div class="field"><label for="member-email">Courriel du compte à lier</label><input id="member-email" type="email" maxlength="254" required></div><div class="auth-row"><div class="field"><label for="member-arrival">Date d’arrivée</label><input id="member-arrival" type="date" required></div><div class="field"><label for="member-rank">Grade (déclaratif)</label><input id="member-rank" maxlength="120" required></div></div><div class="field"><label for="member-identifier">Identifiant de jeu de rôle</label><input id="member-identifier" maxlength="120" required></div><button class="auth-submit" type="submit">Créer et lier si le compte est confirmé</button></form><div id="member-list"></div><p class="auth-status" id="rh-status" role="status" aria-live="polite"></p></div>
-            <button class="auth-submit" id="signout-button" type="button">Se déconnecter</button><p class="auth-status" id="session-status" role="status" aria-live="polite"></p>
+    <div class="auth-grid" id="auth-layout">
+      <section class="auth-intro" aria-labelledby="page-title"><p class="auth-kicker">Espace numérique · Jeu de rôle</p><h1 id="page-title">Un accès simple,<br><em>un cadre clair.</em></h1><p>Connectez-vous ou créez un espace de jeu de rôle. Les autorisations éventuelles sont décidées par la base de données, jamais par le choix de votre profil.</p><aside class="auth-note"><strong>Démo uniquement — aucun service officiel</strong>Les identités, métiers et rattachements sont déclaratifs, non vérifiés et fictifs. Ne saisissez aucune donnée personnelle, identité, matricule ou information opérationnelle réelle. Le site ne constitue pas un service du ministère.</aside></section>
+      <section class="auth-card" aria-labelledby="auth-card-title"><div class="auth-card-head"><h2 id="auth-card-title">Mon espace personnel</h2><div class="auth-tabs" role="tablist" aria-label="Actions du compte"><button class="auth-tab" id="tab-login" type="button" role="tab" aria-selected="true" aria-controls="panel-login" tabindex="0">Connexion</button><button class="auth-tab" id="tab-register" type="button" role="tab" aria-selected="false" aria-controls="panel-register" tabindex="-1">Créer un compte</button><button class="auth-tab" id="tab-recovery" type="button" role="tab" aria-selected="false" aria-controls="panel-recovery" tabindex="-1">Mot de passe oublié</button></div></div>
+        <div class="auth-card-body"><p class="auth-config" id="config-note" role="status" aria-live="polite">Vérification de la configuration Supabase…</p>
+          <form class="auth-form auth-panel" id="panel-login" role="tabpanel" aria-labelledby="tab-login" tabindex="0" novalidate><p>Utilisez l’adresse courriel associée à votre compte.</p><div class="field"><label for="login-email">Adresse courriel</label><input id="login-email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" required></div><div class="field"><label for="login-password">Mot de passe</label><input id="login-password" name="password" type="password" autocomplete="current-password" required></div><div class="auth-inline"><button class="auth-submit" type="submit">Se connecter</button><button class="auth-link-button" type="button" data-show-tab="recovery">Mot de passe oublié ?</button></div><p class="auth-status" id="login-status" role="status" aria-live="polite"></p></form>
+          <form class="auth-form auth-panel" id="panel-register" role="tabpanel" aria-labelledby="tab-register" tabindex="0" hidden novalidate><p>Les champs de profil sont des déclarations fictives. Le type sélectionné ne valide pas un statut et ne confère aucun droit.</p>
+            <fieldset><legend>Type de compte</legend><p class="auth-hint" id="type-hint">Choisissez un profil de jeu de rôle; les habilitations sont établies séparément, côté serveur.</p><div class="auth-choices" aria-describedby="type-hint"><label class="auth-choice"><input type="radio" name="account_type" value="citizen" checked><span><strong>Citoyen</strong><small>Espace personnel de jeu de rôle</small></span></label><label class="auth-choice"><input type="radio" name="account_type" value="professional"><span><strong>Professionnel de la Justice</strong><small>Déclaration Préfecture — code démo, aucune validation</small></span></label><label class="auth-choice"><input type="radio" name="account_type" value="state_service"><span><strong>Service de l’État</strong><small>Gendarmerie, Police, Pompiers ou SAMU</small></span></label><label class="auth-choice"><input type="radio" name="account_type" value="service_hr"><span><strong>RH d’un service</strong><small>Déclaration seulement; invitation SQL requise pour tout droit RH</small></span></label><label class="auth-choice"><input type="radio" name="account_type" value="company"><span><strong>Entreprise</strong><small>Profil professionnel fictif et déclaratif</small></span></label></div></fieldset>
+            <div class="auth-row"><div class="field"><label for="register-first-name">Prénom</label><input id="register-first-name" name="first_name" autocomplete="given-name" maxlength="100" required></div><div class="field"><label for="register-last-name">Nom</label><input id="register-last-name" name="last_name" autocomplete="family-name" maxlength="100" required></div></div>
+            <div class="auth-row"><div class="field"><label for="register-birth-date">Date de naissance fictive</label><input id="register-birth-date" name="birth_date" type="date" autocomplete="bday" required></div><div class="field"><label for="register-discord">Identifiant Discord</label><input id="register-discord" name="discord_handle" maxlength="100" placeholder="pseudo fictif" required></div></div>
+            <div class="field"><label for="register-email">Adresse courriel RP</label><input id="register-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required></div>
+            <div class="field" id="justice-code-group" hidden><label for="justice-code">Code MJL (démo uniquement)</label><input id="justice-code" name="justice_code" type="text" autocomplete="off" maxlength="40" disabled aria-describedby="justice-code-hint"><p class="auth-hint" id="justice-code-hint">Valeur de démonstration publique et fictive : <code>MJL-DEMO-PUBLIC</code>. Ce code n’est pas le véritable code MJL; le garde-fou d’interface est contournable, ne constitue pas un secret ni une preuve, et ne donne aucun rôle ou privilège.</p></div>
+            <div class="field" id="justice-profession-group" hidden><label for="justice-profession">Profession / fonction de jeu</label><input id="justice-profession" name="justice_profession" maxlength="80" placeholder="Fonction fictive" disabled></div>
+            <div class="field" id="service-group" hidden><label for="state-service">Service associé (déclaratif)</label><select id="state-service" name="state_service" disabled><option value="">Sélectionnez un service</option><option value="gendarmerie">Gendarmerie</option><option value="police_nationale">Police Nationale</option><option value="sapeurs_pompiers">Sapeurs-Pompiers</option><option value="samu">SAMU</option></select></div>
+            <div class="field" id="state-identifier-group" hidden><label for="state-identifier" id="state-identifier-label">Identifiant professionnel déclaré</label><input id="state-identifier" name="declared_identifier" autocomplete="off" maxlength="120" disabled aria-describedby="identifier-hint"><p class="auth-hint" id="identifier-hint">Saisie de jeu uniquement. N’utilisez aucun matricule ni identifiant réel; aucune appartenance n’est vérifiée.</p></div>
+            <div class="field" id="company-fields" hidden><label for="company-name">Nom de l’entreprise (fictif)</label><input id="company-name" name="company_name" maxlength="160" disabled></div>
+            <div class="auth-row" id="company-extra-fields" hidden><div class="field"><label for="company-number">Identifiant d’entreprise RP</label><input id="company-number" name="company_number" maxlength="80" disabled></div><div class="field"><label for="company-sector">Secteur d’activité fictif</label><input id="company-sector" name="company_sector" maxlength="160" disabled></div></div>
+            <div class="auth-row"><div class="field"><label for="register-password">Mot de passe</label><input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="password-hint"><p class="auth-hint" id="password-hint">Au moins 8 caractères; la politique du projet peut être plus stricte.</p></div><div class="field"><label for="register-confirm">Confirmer le mot de passe</label><input id="register-confirm" name="password_confirmation" type="password" autocomplete="new-password" minlength="8" required></div></div>
+            <button class="auth-submit" type="submit">Créer mon compte</button><p class="auth-status" id="register-status" role="status" aria-live="polite"></p></form>
+          <form class="auth-form auth-panel" id="panel-recovery" role="tabpanel" aria-labelledby="tab-recovery" tabindex="0" hidden novalidate><p id="recovery-intro">Saisissez l’adresse courriel du compte; un lien sera envoyé si l’adresse est enregistrée.</p><div class="field" id="recovery-email-group"><label for="recovery-email">Adresse courriel</label><input id="recovery-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required></div><div id="new-password-fields" hidden><div class="field"><label for="new-password">Nouveau mot de passe</label><input id="new-password" name="new_password" type="password" autocomplete="new-password" minlength="8" disabled required></div><div class="field"><label for="new-password-confirm">Confirmer le nouveau mot de passe</label><input id="new-password-confirm" name="new_password_confirmation" type="password" autocomplete="new-password" minlength="8" disabled required></div></div><div class="auth-inline"><button class="auth-submit" id="recovery-submit" type="submit">Envoyer le lien</button><button class="auth-link-button" type="button" data-show-tab="login">Retour à la connexion</button></div><p class="auth-status" id="recovery-status" role="status" aria-live="polite"></p></form>
+          <section class="auth-session" id="session-panel" aria-labelledby="session-title" hidden><div class="session-heading"><div><p class="auth-kicker">Session Supabase active</p><h2 class="session-title" id="session-title">Bienvenue.</h2><p class="session-email" id="session-email"></p></div><a class="auth-secondary" href="index.html">Continuer vers l’accueil <span aria-hidden="true">↗</span></a></div><div class="rp-banner"><strong>Profil de jeu de rôle non vérifié.</strong> Le compte n’est pas une preuve d’identité, de fonction, de rattachement ou d’accès officiel.</div><dl class="profile-grid"><div><dt>Profil déclaré</dt><dd id="profile-type">—</dd></div><div><dt>Nom déclaré</dt><dd id="profile-name">—</dd></div><div><dt>Service déclaré</dt><dd id="profile-service">—</dd></div><div><dt>Rôle d’application</dt><dd id="profile-role">—</dd></div></dl>
+            <section class="subpanel" id="invite-box" hidden><h3>Invitation RH de jeu de rôle</h3><p>Un code métier ou le choix « RH » ne donne aucun droit. Saisissez ici un jeton privé à usage unique remis par l’administrateur; la fonction SQL vérifie le jeton, son expiration, l’email confirmé et le service déclaré.</p><label for="invite-token">Jeton d’invitation</label><input id="invite-token" type="password" autocomplete="off" maxlength="256"><button class="auth-submit" id="redeem-invite" type="button">Vérifier l’invitation</button><p class="auth-status" id="invite-status" role="status" aria-live="polite"></p></section>
+            <section class="subpanel" id="rh-panel" hidden><h3>Gestion des effectifs · accès limité au service autorisé</h3><p id="rh-scope"></p><form id="member-form" class="auth-form" novalidate><div class="auth-row"><div class="field"><label for="member-first">Prénom fictif</label><input id="member-first" maxlength="100" required></div><div class="field"><label for="member-last">Nom fictif</label><input id="member-last" maxlength="100" required></div></div><div class="field"><label for="member-email">Courriel RP à lier après confirmation</label><input id="member-email" type="email" maxlength="254" required><p class="auth-hint">Le rapprochement se fait uniquement via l’email confirmé; un identifiant ou nom déclaré ne prouve rien.</p></div><div class="auth-row"><div class="field"><label for="member-arrival">Date d’arrivée fictive</label><input id="member-arrival" type="date" required></div><div class="field"><label for="member-rank">Grade fictif</label><input id="member-rank" maxlength="120" required></div></div><div class="field"><label for="member-identifier">Identifiant de jeu</label><input id="member-identifier" maxlength="120" required></div><button class="auth-submit" type="submit">Ajouter à l’effectif autorisé</button></form><p class="auth-status" id="rh-status" role="status" aria-live="polite"></p><div class="table-wrap"><table><thead><tr><th>Nom fictif</th><th>Service</th><th>Grade</th><th>Identifiant déclaré</th><th>Liaison du compte</th></tr></thead><tbody id="member-list"><tr><td colspan="5" class="empty">Chargement des effectifs…</td></tr></tbody></table></div></section>
+            <section class="subpanel"><h3>Sécurité du compte</h3><form id="change-password-form" class="auth-form" novalidate><div class="field"><label for="current-password">Mot de passe actuel</label><input id="current-password" type="password" autocomplete="current-password" required></div><div class="auth-row"><div class="field"><label for="changed-password">Nouveau mot de passe</label><input id="changed-password" type="password" minlength="8" autocomplete="new-password" required></div><div class="field"><label for="changed-password-confirm">Confirmer le nouveau mot de passe</label><input id="changed-password-confirm" type="password" minlength="8" autocomplete="new-password" required></div></div><button class="auth-submit" type="submit">Modifier le mot de passe</button><p class="auth-status" id="change-status" role="status" aria-live="polite"></p></form></section><div class="session-actions"><button class="auth-secondary" id="signout-button" type="button">Se déconnecter</button></div><p class="auth-status" id="session-status" role="status" aria-live="polite"></p>
           </section>
         </div>
       </section>
     </div>
   </main>
-  <footer class="auth-footer">
-    <div class="shell footer-main">
-      <a class="identity footer-brand" href="index.html" aria-label="Tribunal judiciaire de Paris — accueil"><img src="tribunal-logo.png" alt="" width="204" height="63"><span>TRIBUNAL JUDICIAIRE<br><b>DE PARIS</b></span></a>
-      <div><b>Vos droits et démarches</b><a href="https://www.justice.fr/" target="_blank" rel="noopener noreferrer">Justice.fr</a><a href="https://www.service-public.fr/" target="_blank" rel="noopener noreferrer">Service-Public.fr</a></div>
-      <div><b>Le tribunal</b><a href="https://www.tribunal-de-paris.justice.fr/75/contact" target="_blank" rel="noopener noreferrer">Contact officiel</a><a href="https://www.tribunal-de-paris.justice.fr/75/mentions-legales-site-du-tribunal-de-paris" target="_blank" rel="noopener noreferrer">Mentions légales officielles</a></div>
-    </div>
-    <div class="footer-bottom"><div class="shell"><span>République Française · Liberté, Égalité, Fraternité</span><span>Les accès et habilitations sont vérifiés côté serveur.</span></div></div>
-  </footer>
+  <footer class="footer auth-footer"><div class="shell footer-main"><a class="identity" href="index.html" aria-label="Tribunal de Paris — accueil"><img src="assets/tribunal-logo.png" alt="" width="204" height="63"><span>TRIBUNAL JUDICIAIRE<br><b>DE PARIS</b></span></a><div><b>Vos droits et démarches</b><a href="https://www.justice.fr/" target="_blank" rel="noopener noreferrer">Justice.fr</a><a href="https://www.service-public.fr/" target="_blank" rel="noopener noreferrer">Service-Public.fr</a></div><div><b>Le tribunal</b><a href="https://www.tribunal-de-paris.justice.fr/75/contact" target="_blank" rel="noopener noreferrer">Contact officiel</a><a href="https://www.tribunal-de-paris.justice.fr/75/mentions-legales-site-du-tribunal-de-paris" target="_blank" rel="noopener noreferrer">Mentions légales</a></div></div><div class="footer-bottom"><div class="shell"><span>République Française · Liberté, Égalité, Fraternité</span><span>Site de jeu de rôle — aucune authentification officielle.</span></div></div></footer>
   <script type="module">
-    // Configuration publique : la page réutilise le fichier partagé du site. Ne placez jamais
-    // ici de clé sb_secret/service_role ni de secret serveur. Alternative pour une configuration
-    // autonome, à décommenter seulement avec des valeurs PUBLIQUES valides, sans les partager :
-    // const SUPABASE_URL = 'https://VOTRE-PROJET.supabase.co';
-    // const SUPABASE_KEY = 'VOTRE_CLE_ANON_OU_PUBLISHABLE';
+    // Valeurs de remplacement uniquement : configurez plutôt ./supabase-config.js.
+    // Seule une clé publique anon/publishable convient au navigateur; jamais sb_secret/service_role.
+    const SUPABASE_URL = 'https://VOTRE-PROJET.supabase.co';
+    const SUPABASE_ANON_KEY = 'VOTRE_CLE_ANON_OU_PUBLISHABLE';
     const CONFIG_MODULE = './supabase-config.js';
     const SDK_MODULE = 'https://esm.sh/@supabase/supabase-js@2';
-    const $ = (id) => document.getElementById(id);
-    const tabs = [...document.querySelectorAll('[role="tab"]')];
-    const panels = [...document.querySelectorAll('.auth-panel')];
-    const configNote = $('config-note');
-    // La copie aplatie conserve le logo à la racine; l’archive de déploiement le range sous assets/.
-    document.querySelectorAll('img[src="tribunal-logo.png"]').forEach((image) => {
-      image.addEventListener('error', () => { image.src = new URL('assets/tribunal-logo.png', document.baseURI).href; }, { once:true });
-    });
-    let supabase = null;
-    let recoveryMode = false;
-    let authSubscription = null;
-    const say = (id, text = '', kind = 'info') => { const node = $(id); node.textContent = text; node.dataset.kind = text ? kind : ''; };
-    function showTab(name, focus = false) {
-      for (const tab of tabs) {
-        const selected = tab.id === `tab-${name}`;
-        tab.setAttribute('aria-selected', String(selected));
-        tab.tabIndex = selected ? 0 : -1;
-        $(tab.getAttribute('aria-controls')).hidden = !selected;
-        if (selected && focus) tab.focus();
-      }
-      $('session-panel').hidden = true;
-    }
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => showTab(tab.id.replace('tab-', '')));
-      tab.addEventListener('keydown', (event) => {
-        if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
-        event.preventDefault();
-        const index = tabs.indexOf(tab);
-        const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
-        showTab(tabs[next].id.replace('tab-', ''), true);
-      });
-    });
-    document.querySelectorAll('[data-show-tab]').forEach((button) => button.addEventListener('click', () => showTab(button.dataset.showTab, true)));
-    function showSession(user) {
-      panels.forEach((panel) => { panel.hidden = true; });
-      tabs.forEach((tab) => { tab.setAttribute('aria-selected', 'false'); tab.tabIndex = -1; });
-      $('session-panel').hidden = false;
-      $('session-email').textContent = user?.email ? `Compte authentifié : ${user.email}` : 'Session Supabase active.';
-      void loadProfileAndRh();
-    }
-    const accountType = () => document.querySelector('[name="account_type"]:checked')?.value || 'citizen';
-    const requiredWhenShown = (id, required, enabled) => { const field = $(id); field.required = required; field.disabled = !enabled; };
-    function updateAccountFields() {
-      const type = accountType();
-      const professional = type === 'professional';
-      $('prefecture-code-group').hidden = !professional;
-      requiredWhenShown('prefecture-code', professional, professional);
-      const state = type === 'state_service';
-      $('state-service-group').hidden = !state;
-      requiredWhenShown('state-service', state, state);
-      const service = $('state-service').value;
-      const identifierRequired = state && !!service;
-      $('state-identifier-group').hidden = !identifierRequired;
-      requiredWhenShown('state-identifier', identifierRequired, identifierRequired);
-      $('state-identifier-label').textContent = service === 'gendarmerie' ? 'NIGEND déclaré (fictif)' : service === 'police_nationale' ? 'Matricule déclaré (fictif)' : 'Identifiant déclaré';
-      const company = type === 'company';
-      $('company-fields').hidden = !company;
-      ['company-name','company-number','company-sector','company-position'].forEach((id) => { $(id).disabled = !company; $(id).required = company; });
-    }
-    document.querySelectorAll('[name="account_type"]').forEach((radio) => radio.addEventListener('change', updateAccountFields));
-    $('state-service').addEventListener('change', updateAccountFields);
-    updateAccountFields();
-    let activeProfile = null;
-    async function loadProfileAndRh() {
-      if (!supabase) return;
-      const { data: authData } = await supabase.auth.getUser();
-      if (!authData.user) return;
-      const { data: profile } = await supabase.from('profiles').select('account_type,first_name,last_name,state_service').eq('id', authData.user.id).maybeSingle();
-      activeProfile = profile;
-      $('profile-summary').textContent = profile ? `Profil déclaré : ${profile.first_name || ''} ${profile.last_name || ''} · ${profile.account_type}${profile.state_service ? ` · ${profile.state_service}` : ''}. Ces déclarations ne sont pas vérifiées.` : 'Profil indisponible.';
-      $('invite-box').hidden = !(profile?.account_type === 'service_hr' && profile.state_service);
-      const { data: roles } = await supabase.from('service_roles').select('service_id,role_key').eq('user_id', authData.user.id);
-      const scoped = (roles || []).filter(r => ['service_hr_manager','service_admin'].includes(r.role_key));
-      const permittedService = scoped.find(r => r.service_id === profile?.state_service)?.service_id || null;
-      $('rh-panel').hidden = !permittedService;
-      if (permittedService) {
-        $('rh-scope').textContent = `Portée autorisée par la base : ${permittedService}.`;
-        await loadMembers(permittedService);
-      }
-    }
-    async function loadMembers(service) {
-      const { data, error } = await supabase.from('personnel_members').select('first_name,last_name,joined_on,rank_name,identifier,contact_email,linked_user_id').eq('service_id', service).order('created_at', {ascending:false});
-      $('member-list').textContent = error ? 'Lecture refusée par les règles RLS.' : (data || []).map(m => `${m.first_name} ${m.last_name} — ${m.rank_name} — ${m.identifier} — ${m.linked_user_id ? 'compte lié' : 'en attente de confirmation'} (${m.contact_email})`).join(' | ') || 'Aucun effectif.';
-    }
-    $('redeem-invite').addEventListener('click', async () => {
-      const token = $('invite-token').value.trim();
-      if (!token || !supabase) return say('invite-status','Saisissez une invitation.','error');
-      const { data, error } = await supabase.rpc('redeem_service_invite', {p_token:token});
-      if (error) return say('invite-status','Invitation refusée ou expirée. Vérifiez que le compte confirmé a le service déclaré correspondant.','error');
-      $('invite-token').value = '';
-      say('invite-status',`Accès RH activé pour le service ${data}.`,'success');
-      await loadProfileAndRh();
-    });
-    $('member-form').addEventListener('submit', async (event) => {
-      event.preventDefault();
-      if (!activeProfile?.state_service) return say('rh-status','Aucun service autorisé.','error');
-      const args = {p_service:activeProfile.state_service,p_first:$('member-first').value.trim(),p_last:$('member-last').value.trim(),p_joined:$('member-arrival').value,p_rank:$('member-rank').value.trim(),p_identifier:$('member-identifier').value.trim(),p_email:$('member-email').value.trim()};
-      const {error} = await supabase.rpc('create_service_member', args);
-      if (error) return say('rh-status','Création refusée par le serveur. Vérifiez les droits et l’unicité des données.','error');
-      event.currentTarget.reset(); say('rh-status','Effectif ajouté. Le compte sera lié automatiquement après confirmation du courriel correspondant.','success');
-      await loadMembers(activeProfile.state_service);
-    });
-    function setBusy(form, busy, label) {
-      form.querySelectorAll('button[type="submit"]').forEach((button) => { button.disabled = busy; if (button.dataset.defaultLabel === undefined) button.dataset.defaultLabel = button.textContent; button.textContent = busy ? label : button.dataset.defaultLabel; });
-    }
-    function authError(error, operation) {
-      const text = String(error?.message || '').toLowerCase();
-      const status = Number(error?.status || 0);
-      if (text.includes('invalid login credentials')) return 'Identifiants incorrects. Vérifiez l’adresse et le mot de passe.';
-      if (text.includes('email not confirmed')) return 'Adresse non confirmée. Consultez le courriel de confirmation avant de vous connecter.';
-      if (text.includes('user already registered')) return 'Demande reçue. Essayez de vous connecter ou de réinitialiser votre mot de passe.';
-      if (text.includes('password should be at least') || text.includes('password is too short')) return 'Mot de passe trop court selon la règle configurée dans Supabase.';
-      if (text.includes('signup is disabled')) return 'La création publique de comptes est désactivée dans les paramètres Auth.';
-      if (text.includes('redirect') || text.includes('site url')) return 'Adresse de retour refusée : configurez cette URL dans les redirections autorisées de Supabase.';
-      if (text.includes('network') || text.includes('fetch')) return 'Service Supabase injoignable. Vérifiez la connexion réseau et la disponibilité du projet.';
-      if (status === 429 || text.includes('rate limit')) return 'Trop de demandes rapprochées. Patientez avant de réessayer.';
-      if (operation === 'recovery') return 'Envoi impossible. Vérifiez l’adresse du site autorisée et la configuration des courriels Supabase.';
-      if (operation === 'signup') return 'Création impossible. Vérifiez les paramètres Auth, la politique de mot de passe et le service de courriel.';
-      return 'Opération refusée par Supabase. Vérifiez vos identifiants et la configuration du service.';
-    }
-    async function start() {
-      try {
-        // Ces constantes fictives sont partagées dans supabase-config.js; aucune valeur secrète n'est lue ici.
-        const config = await import(CONFIG_MODULE);
-        const SUPABASE_URL = config.SUPABASE_URL;
-        const SUPABASE_KEY = config.SUPABASE_ANON_KEY;
-        const validUrl = typeof SUPABASE_URL === 'string' && /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(SUPABASE_URL) && !/(VOTRE|YOUR|EXAMPLE|PROJECT|placeholder)/i.test(SUPABASE_URL);
-        const validPublicKey = (() => {
-          if (typeof SUPABASE_KEY !== 'string' || SUPABASE_KEY.length <= 30 || /(VOTRE|YOUR|EXAMPLE|PROJECT|placeholder)/i.test(SUPABASE_KEY)) return false;
-          if (SUPABASE_KEY.startsWith('sb_publishable_')) return true;
-          if (!SUPABASE_KEY.startsWith('eyJ') || SUPABASE_KEY.startsWith('sb_secret_')) return false;
-          try {
-            const payload = SUPABASE_KEY.split('.')[1];
-            if (!payload) return false;
-            const decoded = JSON.parse(atob(payload.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - payload.length % 4) % 4)));
-            return decoded.role === 'anon';
-          } catch { return false; }
-        })();
-        if (!validUrl || !validPublicKey) {
-          configNote.textContent = 'Authentification inactive : renseignez dans supabase-config.js l’URL HTTPS du projet et sa clé anon/publishable publique. Ne publiez jamais une clé secrète/service_role.';
-          say('login-status', 'Service indisponible tant que la configuration publique Supabase n’est pas valide.', 'error');
-          return;
-        }
-        const { createClient } = await import(SDK_MODULE);
-        supabase = createClient(SUPABASE_URL, SUPABASE_KEY, { auth:{ persistSession:true, autoRefreshToken:true, detectSessionInUrl:true } });
-        configNote.hidden = true;
-        const { data, error } = await supabase.auth.getSession();
-        if (error) throw error;
-        const params = new URLSearchParams(location.search);
-        recoveryMode = params.get('type') === 'recovery' || location.hash.includes('type=recovery');
-        if (recoveryMode) {
-          $('recovery-email-group').hidden = true;
-          $('recovery-email').disabled = true;
-          $('new-password-fields').hidden = false;
-          $('new-password').disabled = false;
-          $('new-password-confirm').disabled = false;
-          $('recovery-submit').textContent = 'Enregistrer le nouveau mot de passe';
-          $('recovery-intro').textContent = 'Choisissez un nouveau mot de passe pour votre compte.';
-          showTab('recovery');
-          say('recovery-status', 'Lien reçu. Après validation du lien Supabase, définissez votre nouveau mot de passe.', 'info');
-        } else if (data.session) {
-          showSession(data.session.user);
-        }
-        authSubscription = supabase.auth.onAuthStateChange((event, session) => {
-          if (event === 'PASSWORD_RECOVERY') {
-            recoveryMode = true;
-            $('recovery-email-group').hidden = true;
-            $('recovery-email').disabled = true;
-            $('new-password-fields').hidden = false;
-            $('new-password').disabled = false;
-            $('new-password-confirm').disabled = false;
-            $('recovery-submit').textContent = 'Enregistrer le nouveau mot de passe';
-            $('recovery-intro').textContent = 'Choisissez un nouveau mot de passe pour votre compte.';
-            showTab('recovery');
-            say('recovery-status', 'Définissez votre nouveau mot de passe.', 'info');
-          } else if (event === 'SIGNED_OUT' || !session) {
-            $('session-panel').hidden = true;
-            showTab('login');
-          } else if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') {
-            if (!recoveryMode) showSession(session.user);
-          }
-        });
-      } catch (error) {
-        configNote.hidden = false;
-        configNote.textContent = 'Impossible d’initialiser le service d’authentification. Vérifiez le chargement de supabase-config.js, le réseau et le SDK Supabase.';
-        say('login-status', 'Service d’authentification indisponible pour le moment.', 'error');
-      }
-    }
-    $('panel-login').addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const form = event.currentTarget;
-      if (!supabase) return say('login-status', 'Connexion indisponible : configuration Supabase manquante ou invalide.', 'error');
-      if (!form.reportValidity()) return;
-      setBusy(form, true, 'Connexion…'); say('login-status', '');
-      try {
-        const { data, error } = await supabase.auth.signInWithPassword({ email:form.elements.email.value.trim(), password:form.elements.password.value });
-        if (error) throw error;
-        form.reset(); showSession(data.user); say('session-status', 'Session Supabase ouverte.', 'success');
-      } catch (error) { say('login-status', authError(error, 'login'), 'error'); }
-      finally { setBusy(form, false); }
-    });
-    $('panel-register').addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const form = event.currentTarget;
-      if (!supabase) return say('register-status', 'Création indisponible : configuration Supabase manquante ou invalide.', 'error');
-      if (!form.reportValidity()) return;
-      const password = form.elements.password.value;
-      if (password.length < 8) return say('register-status', 'Le mot de passe doit comporter au moins 8 caractères.', 'error');
-      if (password !== form.elements.password_confirmation.value) return say('register-status', 'Les deux mots de passe ne correspondent pas.', 'error');
-      setBusy(form, true, 'Envoi…'); say('register-status', '');
-      try {
-        const email = form.elements.email.value.trim();
-        if (accountType() === 'professional' && form.elements.prefecture_code.value.trim() !== 'PREFECTURE-RP') return say('register-status', 'Code démo incorrect. Ce contrôle local ne valide aucun statut réel.', 'error');
-        const redirectTo = new URL('connexion.html', document.baseURI).href;
-        // Metadata are self-declared profile attributes only. The SQL trigger forces role=viewer;
-        // RH permissions require redeem_service_invite() and are never accepted from client role fields.
-        const metadata = {account_type:accountType(),first_name:form.elements.first_name.value.trim(),last_name:form.elements.last_name.value.trim(),birth_date:form.elements.birth_date.value,discord_handle:form.elements.discord_handle.value.trim(),state_service:form.elements.state_service?.value || null,professional_department:accountType()==='professional'?'prefecture':null,declared_identifier:form.elements.state_identifier?.value.trim() || null,company_name:form.elements.company_name?.value.trim() || null,company_number:form.elements.company_number?.value.trim() || null,company_sector:form.elements.company_sector?.value.trim() || null,company_position:form.elements.company_position?.value.trim() || null};
-        const { data, error } = await supabase.auth.signUp({ email, password, options:{ emailRedirectTo:redirectTo, data:metadata } });
-        if (error) throw error;
-        form.reset(); updateAccountFields();
-        if (data.session) { showSession(data.user); say('session-status', 'Compte créé. Profil enregistré à titre déclaratif; aucun privilège n’est accordé par le choix du compte.', 'success'); }
-        else { $('login-email').value = email; showTab('login'); say('login-status', 'Demande reçue. Confirmez le courriel puis connectez-vous. Les informations déclaratives ont été enregistrées; aucune identité ou qualité n’est vérifiée et aucun privilège n’est accordé par le choix du compte.', 'success'); }
-      } catch (error) { say('register-status', authError(error, 'signup'), 'error'); }
-      finally { setBusy(form, false); }
-    });
-    $('panel-recovery').addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const form = event.currentTarget;
-      if (!supabase) return say('recovery-status', 'Réinitialisation indisponible avant la configuration Supabase.', 'error');
-      if (!form.reportValidity()) return;
-      setBusy(form, true, 'Traitement…'); say('recovery-status', '');
-      try {
-        if (recoveryMode) {
-          const password = $('new-password').value;
-          if (password.length < 8) throw new Error('Le mot de passe doit comporter au moins 8 caractères.');
-          if (password !== $('new-password-confirm').value) throw new Error('Les deux mots de passe ne correspondent pas.');
-          const { error } = await supabase.auth.updateUser({ password });
-          if (error) throw error;
-          recoveryMode = false;
-          form.reset();
-          $('recovery-email-group').hidden = false; $('recovery-email').disabled = false;
-          $('new-password-fields').hidden = true; $('new-password').disabled = true; $('new-password-confirm').disabled = true;
-          $('recovery-submit').textContent = 'Envoyer le lien de réinitialisation';
-          $('recovery-intro').textContent = 'Saisissez l’adresse associée à votre compte. Si elle est enregistrée, un lien de réinitialisation sera envoyé.';
-          history.replaceState(null, '', location.pathname);
-          showSession((await supabase.auth.getUser()).data.user);
-          say('session-status', 'Mot de passe modifié. Votre session est ouverte.', 'success');
-        } else {
-          const email = form.elements.email.value.trim();
-          const redirectTo = new URL('connexion.html?type=recovery', document.baseURI).href;
-          const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
-          if (error) throw error;
-          form.reset(); say('recovery-status', 'Si cette adresse est enregistrée, un courriel de réinitialisation a été demandé.', 'success');
-        }
-      } catch (error) {
-        const custom = ['Le mot de passe doit comporter au moins 8 caractères.','Les deux mots de passe ne correspondent pas.'].includes(error.message);
-        say('recovery-status', custom ? error.message : authError(error, 'recovery'), 'error');
-      } finally { setBusy(form, false); }
-    });
-    $('signout-button').addEventListener('click', async () => {
-      if (!supabase) return;
-      $('signout-button').disabled = true;
-      try { const { error } = await supabase.auth.signOut(); if (error) throw error; showTab('login'); say('login-status', 'Session Supabase fermée.', 'success'); $('login-email').focus(); }
-      catch { say('session-status', 'La déconnexion a échoué. Réessayez.', 'error'); }
-      finally { $('signout-button').disabled = false; }
-    });
-    window.addEventListener('pagehide', () => authSubscription?.data?.subscription?.unsubscribe(), { once:true });
-    start();
+    const RP_JUSTICE_CODE = 'MJL-DEMO-PUBLIC'; // Valeur générique demo-only publique; jamais le véritable code MJL et sans privilège.
+    const $ = id => document.getElementById(id);
+    let supabase = null, activeUser = null, activeProfile = null, recoveryMode = false, authSubscription = null;
+    const say = (id,text='',kind='info') => { const n=$(id); if(n){n.textContent=text;n.dataset.kind=text?'': ''; if(text)n.dataset.kind=kind;} };
+    const serviceLabels={gendarmerie:'Gendarmerie',police_nationale:'Police Nationale',sapeurs_pompiers:'Sapeurs-Pompiers',samu:'SAMU'};
+    const typeLabels={citizen:'Citoyen',professional:'Professionnel de la Justice (déclaratif)',justice_professional:'Professionnel de la Justice (déclaratif)',state_service:'Service de l’État (déclaratif)',service_hr:'RH de service (déclaration; sans droit automatique)',company:'Entreprise (déclaratif)'};
+    const tabs=[...document.querySelectorAll('[role="tab"]')];
+    function showTab(name,focus=false){for(const t of tabs){const yes=t.id===`tab-${name}`;t.setAttribute('aria-selected',String(yes));t.tabIndex=yes?0:-1;$(t.getAttribute('aria-controls')).hidden=!yes;if(yes&&focus)t.focus();}$('session-panel').hidden=true;$('auth-layout').scrollIntoView({block:'start',behavior:'smooth'});}
+    tabs.forEach(t=>{t.addEventListener('click',()=>showTab(t.id.slice(4)));t.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const i=tabs.indexOf(t),j=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;showTab(tabs[j].id.slice(4),true);});});
+    document.querySelectorAll('[data-show-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.showTab,true)));
+    function accountType(){return document.querySelector('[name="account_type"]:checked')?.value||'citizen';}
+    function setField(id,{show=false,required=false,enabled=false}={}){const wrap=$(id);if(wrap)wrap.hidden=!show;wrap?.querySelectorAll('input,select').forEach(el=>{el.disabled=!enabled;el.required=required;});}
+    function syncRegistration(){const type=accountType(),pro=type==='professional',state=type==='state_service'||type==='service_hr',company=type==='company';setField('justice-code-group',{show:pro,required:pro,enabled:pro});setField('justice-profession-group',{show:pro,required:false,enabled:pro});setField('service-group',{show:state,required:state,enabled:state});const service=$('state-service').value;const ident=state&&!!service;setField('state-identifier-group',{show:ident,required:ident,enabled:ident});setField('company-fields',{show:company,required:company,enabled:company});setField('company-extra-fields',{show:company,required:company,enabled:company});$('state-identifier-label').textContent=service==='gendarmerie'?'NIGEND déclaré (fictif)':(service==='police_nationale'||service==='sapeurs_pompiers')?'Matricule déclaré (fictif)':service==='samu'?'Identifiant SAMU déclaré (fictif)':'Identifiant professionnel déclaré (fictif)';}
+    document.querySelectorAll('[name="account_type"]').forEach(r=>r.addEventListener('change',syncRegistration));$('state-service').addEventListener('change',syncRegistration);syncRegistration();
+    function busy(form,on,label='Traitement…'){form.querySelectorAll('button[type="submit"]').forEach(b=>{if(!b.dataset.label)b.dataset.label=b.textContent;b.disabled=on;b.textContent=on?label:b.dataset.label;});}
+    function authError(error,op=''){const t=String(error?.message||'').toLowerCase(),s=Number(error?.status||0);if(t.includes('invalid login credentials'))return'Adresse ou mot de passe incorrect.';if(t.includes('email not confirmed'))return'Adresse non confirmée. Consultez le courriel de confirmation.';if(t.includes('user already registered'))return'Demande reçue. Essayez de vous connecter ou de réinitialiser le mot de passe.';if(t.includes('password should')||t.includes('password is too short'))return'Mot de passe insuffisant au regard de la règle configurée.';if(t.includes('signup is disabled'))return'Les inscriptions sont désactivées dans les paramètres Supabase Auth.';if(t.includes('redirect')||t.includes('site url'))return'URL de retour refusée. Ajoutez cette adresse aux redirections autorisées dans Supabase.';if(t.includes('network')||t.includes('fetch'))return'Supabase est inaccessible. Vérifiez la connexion et la disponibilité du projet.';if(s===429||t.includes('rate limit'))return'Trop de demandes rapprochées. Patientez avant de réessayer.';if(op==='recovery')return'Envoi impossible. Vérifiez la configuration des courriels et URL Auth.';return'Opération refusée. Vérifiez la configuration Supabase et les règles Auth.';}
+    function showSession(user){activeUser=user;document.querySelectorAll('.auth-panel').forEach(p=>p.hidden=true);tabs.forEach(t=>{t.setAttribute('aria-selected','false');t.tabIndex=-1;});$('session-panel').hidden=false;$('session-email').textContent=user?.email?`Compte authentifié : ${user.email}`:'Session Supabase active.';void loadProfileAndRh();}
+    async function loadProfileAndRh(){if(!supabase||!activeUser)return;const {data:{user},error:userError}=await supabase.auth.getUser();if(userError||!user)return;activeUser=user;const {data:profile,error}=await supabase.from('profiles').select('account_type,first_name,last_name,state_service,declared_identifier,justice_profession,professional_department,role').eq('id',user.id).maybeSingle();activeProfile=profile||null;$('profile-type').textContent=profile?typeLabels[profile.account_type]||profile.account_type:'Indisponible';$('profile-name').textContent=profile?[profile.first_name,profile.last_name].filter(Boolean).join(' ')||'—':'—';$('profile-service').textContent=profile?.state_service?serviceLabels[profile.state_service]||profile.state_service:'Aucun';$('profile-role').textContent=profile?.role==='admin'?'Administrateur global':profile?.role==='viewer'?'Utilisateur standard':'Indisponible';$('invite-box').hidden=!(profile?.account_type==='service_hr'&&profile?.state_service);$('rh-panel').hidden=true;if(error){say('session-status','Lecture du profil refusée. Vérifiez l’application de schema.sql.','error');return;}const {data:roles, error:rolesError}=await supabase.from('service_roles').select('service_id,role_key').eq('user_id',user.id);const permitted=(roles||[]).find(r=>['service_hr_manager','service_admin'].includes(r.role_key)&&r.service_id===profile?.state_service);if(rolesError){say('rh-status','Le serveur n’a pas confirmé d’autorisation RH.','error');return;}if(permitted){$('rh-panel').hidden=false;$('rh-scope').textContent=`Portée autorisée côté base : ${serviceLabels[permitted.service_id]||permitted.service_id}. Les appels restent contrôlés par RLS/RPC.`;await loadMembers(permitted.service_id);}}
+    async function loadMembers(service){const {data,error}=await supabase.from('personnel_members').select('service_id,first_name,last_name,rank_name,identifier,linked_user_id').eq('service_id',service).order('created_at',{ascending:false});const tbody=$('member-list');tbody.replaceChildren();if(error){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.className='empty';td.textContent='Lecture refusée par RLS. Vérifiez les autorisations du service.';tr.append(td);tbody.append(tr);return;}if(!data?.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.className='empty';td.textContent='Aucun effectif enregistré.';tr.append(td);tbody.append(tr);return;}for(const m of data){const tr=document.createElement('tr');[`${m.first_name} ${m.last_name}`,serviceLabels[m.service_id]||m.service_id,m.rank_name,m.identifier,m.linked_user_id?'Compte lié':'En attente de confirmation'].forEach(text=>{const td=document.createElement('td');td.textContent=text;tr.append(td);});tbody.append(tr);}}
+    $('redeem-invite').addEventListener('click',async()=>{const token=$('invite-token').value.trim();if(!token||!supabase)return say('invite-status','Saisissez le jeton fourni par l’administrateur.','error');const b=$('redeem-invite');b.disabled=true;say('invite-status','Vérification sécurisée côté serveur…');try{const {data,error}=await supabase.rpc('redeem_service_invite',{p_token:token});if(error)throw error;$('invite-token').value='';say('invite-status',`Invitation acceptée pour ${serviceLabels[data]||data}.`,'success');await loadProfileAndRh();}catch(e){say('invite-status','Invitation refusée ou expirée. Vérifiez email confirmé, service déclaré, usage unique et configuration SQL.','error');}finally{b.disabled=false;}});
+    $('member-form').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget;if(!form.reportValidity())return;if(!activeProfile?.state_service)return say('rh-status','Aucun service déclaré pour ce compte.','error');const args={p_service:activeProfile.state_service,p_first:$('member-first').value.trim(),p_last:$('member-last').value.trim(),p_joined:$('member-arrival').value,p_rank:$('member-rank').value.trim(),p_identifier:$('member-identifier').value.trim(),p_email:$('member-email').value.trim()};const b=form.querySelector('[type=submit]');b.disabled=true;say('rh-status','Vérification des droits et enregistrement côté serveur…');try{const {error}=await supabase.rpc('create_service_member',args);if(error)throw error;form.reset();say('rh-status','Fiche RP créée; liaison automatique uniquement si l’adresse correspond à un compte confirmé.','success');await loadMembers(activeProfile.state_service);}catch(e){say('rh-status','Création refusée par le serveur. Vérifiez droits RH scoped, données obligatoires et unicité.','error');}finally{b.disabled=false;}});
+    $('panel-login').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget;if(!supabase)return say('login-status','Connexion indisponible : configurez les valeurs publiques Supabase.','error');if(!form.reportValidity())return;busy(form,true,'Connexion…');say('login-status');try{const {data,error}=await supabase.auth.signInWithPassword({email:form.elements.email.value.trim(),password:form.elements.password.value});if(error)throw error;form.reset();showSession(data.user);say('session-status','Connexion réussie. Votre espace est prêt.','success');}catch(error){say('login-status',authError(error),'error');}finally{busy(form,false);}});
+    $('panel-register').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget;if(!supabase)return say('register-status','Inscription indisponible : configuration Supabase manquante ou invalide.','error');if(!form.reportValidity())return;const type=accountType(),pw=form.elements.password.value;if(pw.length<8)return say('register-status','Le mot de passe doit contenir au moins 8 caractères.','error');if(pw!==form.elements.password_confirmation.value)return say('register-status','Les mots de passe ne correspondent pas.','error');if(type==='professional'&&form.elements.justice_code.value.trim()!==RP_JUSTICE_CODE)return say('register-status','Valeur MJL de démonstration incorrecte. Le code n’est pas vérifié côté serveur ni lié à un statut réel.','error');busy(form,true,'Création…');say('register-status');try{const service=type==='state_service'||type==='service_hr'?form.elements.state_service.value:null;const metadata={account_type:type,first_name:form.elements.first_name.value.trim(),last_name:form.elements.last_name.value.trim(),birth_date:form.elements.birth_date.value,discord_handle:form.elements.discord_handle.value.trim(),state_service:service,declared_identifier:service?form.elements.declared_identifier.value.trim():null,justice_profession:type==='professional'?form.elements.justice_profession.value.trim():null,professional_department:type==='professional'?'prefecture':null,company_name:type==='company'?form.elements.company_name.value.trim():null,company_number:type==='company'?form.elements.company_number.value.trim():null,company_sector:type==='company'?form.elements.company_sector.value.trim():null};const redirectTo=new URL('connexion.html',document.baseURI).href;const {data,error}=await supabase.auth.signUp({email:form.elements.email.value.trim(),password:pw,options:{emailRedirectTo:redirectTo,data:metadata}});if(error)throw error;const email=form.elements.email.value.trim();form.reset();syncRegistration();if(data.session){showSession(data.user);say('session-status','Compte créé. Les éléments de profil sont déclaratifs; le rôle global reste viewer et aucun droit ne découle du choix du profil.','success');}else{$('login-email').value=email;showTab('login');say('login-status','Demande reçue. Confirmez votre adresse courriel puis connectez-vous. Le profil n’est pas vérifié et le choix du type ne confère aucune autorisation.','success');}}catch(error){say('register-status',authError(error,'signup'),'error');}finally{busy(form,false);}});
+    function recoveryFields(){recoveryMode=true;$('recovery-email-group').hidden=true;$('recovery-email').disabled=true;$('new-password-fields').hidden=false;$('new-password').disabled=false;$('new-password-confirm').disabled=false;$('recovery-submit').textContent='Enregistrer le nouveau mot de passe';$('recovery-intro').textContent='Le lien Supabase a été validé. Choisissez un nouveau mot de passe.';showTab('recovery');}
+    $('panel-recovery').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget;if(!supabase)return say('recovery-status','Réinitialisation indisponible avant configuration Supabase.','error');if(!form.reportValidity())return;busy(form,true,'Traitement…');say('recovery-status');try{if(recoveryMode){const password=$('new-password').value;if(password.length<8)throw Error('Le nouveau mot de passe doit comporter au moins 8 caractères.');if(password!==$('new-password-confirm').value)throw Error('Les mots de passe ne correspondent pas.');const {error}=await supabase.auth.updateUser({password});if(error)throw error;recoveryMode=false;form.reset();$('recovery-email-group').hidden=false;$('recovery-email').disabled=false;$('new-password-fields').hidden=true;$('new-password').disabled=true;$('new-password-confirm').disabled=true;$('recovery-submit').textContent='Envoyer le lien';history.replaceState(null,'',location.pathname);showSession((await supabase.auth.getUser()).data.user);say('session-status','Mot de passe modifié.','success');}else{const redirectTo=new URL('connexion.html?type=recovery',document.baseURI).href;const {error}=await supabase.auth.resetPasswordForEmail(form.elements.email.value.trim(),{redirectTo});if(error)throw error;form.reset();say('recovery-status','Si cette adresse est enregistrée, un courriel de réinitialisation a été demandé.','success');}}catch(error){const custom=['Le nouveau mot de passe doit comporter au moins 8 caractères.','Les mots de passe ne correspondent pas.'].includes(error.message);say('recovery-status',custom?error.message:authError(error,'recovery'),'error');}finally{busy(form,false);}});
+    $('change-password-form').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget;if(!supabase||!activeUser?.email)return say('change-status','Session non disponible. Reconnectez-vous.','error');if(!form.reportValidity())return;const current=$('current-password').value,next=$('changed-password').value;if(next.length<8)return say('change-status','Le nouveau mot de passe doit contenir au moins 8 caractères.','error');if(next!==$('changed-password-confirm').value)return say('change-status','Les nouveaux mots de passe ne correspondent pas.','error');const b=form.querySelector('[type=submit]');b.disabled=true;try{const {error:verifyError}=await supabase.auth.signInWithPassword({email:activeUser.email,password:current});if(verifyError)throw new Error('Le mot de passe actuel est incorrect.');const {error}=await supabase.auth.updateUser({password:next});if(error)throw error;form.reset();say('change-status','Mot de passe modifié.','success');}catch(error){say('change-status',error.message==='Le mot de passe actuel est incorrect.'?error.message:authError(error),'error');}finally{b.disabled=false;}});
+    $('signout-button').addEventListener('click',async()=>{if(!supabase)return;const b=$('signout-button');b.disabled=true;try{const {error}=await supabase.auth.signOut();if(error)throw error;activeUser=null;activeProfile=null;$('session-panel').hidden=true;showTab('login');say('login-status','Vous êtes déconnecté(e).','success');$('login-email').focus();}catch{say('session-status','Déconnexion impossible pour le moment. Réessayez.','error');}finally{b.disabled=false;}});
+    async function start(){try{let url=SUPABASE_URL,key=SUPABASE_ANON_KEY;try{const config=await import(CONFIG_MODULE);url=config.SUPABASE_URL;key=config.SUPABASE_ANON_KEY;}catch{}const validUrl=typeof url==='string'&&/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)&&!/(VOTRE|YOUR|EXAMPLE|PROJECT|placeholder)/i.test(url);const validKey=(()=>{if(typeof key!=='string'||key.length<=30||/(VOTRE|YOUR|EXAMPLE|PROJECT|placeholder)/i.test(key)||key.startsWith('sb_secret_')||/^service_role$/i.test(key))return false;if(key.startsWith('sb_publishable_'))return true;if(!key.startsWith('eyJ'))return false;try{const part=key.split('.')[1];if(!part)return false;const payload=JSON.parse(atob(part.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-part.length%4)%4)));return payload.role==='anon';}catch{return false;}})();if(!validUrl||!validKey){$('config-note').textContent='Authentification inactive : renseignez dans supabase-config.js l’URL du projet et sa clé anon/publishable publique. Ne publiez jamais sb_secret ou service_role.';say('login-status','Service indisponible tant que la configuration publique Supabase n’est pas valide.','error');return;}const {createClient}=await import(SDK_MODULE);supabase=createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});$('config-note').hidden=true;const {data,error}=await supabase.auth.getSession();if(error)throw error;const params=new URLSearchParams(location.search);recoveryMode=params.get('type')==='recovery'||location.hash.includes('type=recovery');if(recoveryMode)recoveryFields();else if(data.session)showSession(data.session.user);authSubscription=supabase.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){recoveryFields();say('recovery-status','Définissez votre nouveau mot de passe.','info');}else if(event==='SIGNED_OUT'||!session){activeUser=null;$('session-panel').hidden=true;showTab('login');}else if(['SIGNED_IN','TOKEN_REFRESHED','USER_UPDATED'].includes(event)&&!recoveryMode)showSession(session.user);});}catch(error){$('config-note').hidden=false;$('config-note').textContent='Impossible d’initialiser Supabase. Vérifiez le chargement de la configuration, du SDK et du réseau.';say('login-status','Service d’authentification indisponible.','error');}}
+    window.addEventListener('pagehide',()=>authSubscription?.data?.subscription?.unsubscribe(),{once:true});start();
   </script>
 </body>
 </html>

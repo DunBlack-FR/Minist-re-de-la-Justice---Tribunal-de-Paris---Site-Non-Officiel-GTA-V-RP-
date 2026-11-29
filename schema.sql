@@ -118,7 +118,9 @@ grant execute on function public.is_admin() to authenticated;
 revoke all on function public.has_service_role(text,text) from public;
 grant execute on function public.has_service_role(text,text) to authenticated;
 
--- Auth metadata is user-submitted declaration only. Privileged roles never come from it.
+-- Auth metadata from connexion.html is user-submitted roleplay declaration only (including service_hr).
+-- MJL-DEMO-PUBLIC is a fictional public demo stand-in, not the true MJL code; no real code is included. It is not stored, verified, or used to grant privileges.
+-- Privileged roles never come from metadata; account_type does not grant any service/global role.
 create or replace function public.on_auth_user_created() returns trigger language plpgsql security definer set search_path=public,auth,pg_temp as $$
 declare m jsonb:=coalesce(new.raw_user_meta_data,'{}'::jsonb); v_service text;
 begin
