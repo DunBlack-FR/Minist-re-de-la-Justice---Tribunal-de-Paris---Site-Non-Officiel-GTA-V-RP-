@@ -1,40 +1,50 @@
-<!doctype html>
-<html lang="fr" data-fr-scheme="light">
+<!DOCTYPE html>
+<html lang="fr" data-fr-scheme="system">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="theme-color" content="#000091">
-  <title>Dossiers & Procédures — Tribunal judiciaire de Paris</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dossiers & Procédures - Portail État</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/utility/icons/icons.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
   <style>
-    .portal-section { background-color: var(--background-alt-grey); min-height: 70vh; padding: 2.5rem 0; }
-    .portal-card { background-color: var(--background-default-grey); border: 1px solid var(--border-default-grey); padding: 1.5rem; }
-    .dossier-item { border: 1px solid var(--border-default-grey); background-color: var(--background-default-grey); padding: 1rem 1.25rem; margin-bottom: 1rem; cursor: pointer; }
-    .dossier-item:hover { border-color: var(--border-plain-blue-france); }
-    .msg-bubble { border-left: 4px solid var(--border-plain-blue-france); background-color: var(--background-alt-grey); padding: 1rem; margin-bottom: 1rem; }
-    .msg-bubble--tribunal { border-left-color: #b34000; }
     .hidden { display: none !important; }
+    .dossier-card { cursor: pointer; transition: transform 0.15s; }
+    .dossier-card:hover { transform: translateY(-2px); border-color: var(--border-action-high-blue-france); }
+    .stat-box { background: var(--background-alt-grey); padding: 1rem; border-radius: 4px; text-align: center; }
+    .stat-num { font-size: 1.75rem; font-weight: 700; color: var(--text-title-blue-france); }
+    .msg-box { border-left: 4px solid var(--border-default-grey); padding-left: 1rem; margin-bottom: 1rem; }
+    .msg-box--tribunal { border-left-color: var(--border-action-high-blue-france); background: var(--background-alt-blue-france); padding: 1rem; }
+    @media print {
+      .no-print { display: none !important; }
+    }
   </style>
 </head>
 <body>
-  <header role="banner" class="fr-header">
+  <header role="banner" class="fr-header no-print">
     <div class="fr-header__body">
       <div class="fr-container">
         <div class="fr-header__body-row">
           <div class="fr-header__brand fr-enlarge-link">
             <div class="fr-header__brand-top">
-              <div class="fr-header__logo"><p class="fr-logo">Ministère<br>de la Justice</p></div>
+              <div class="fr-header__logo">
+                <p class="fr-logo">République<br>Française</p>
+              </div>
             </div>
             <div class="fr-header__service">
-              <a href="dossiers.html"><p class="fr-header__service-title">Portail Dossiers & Procédures</p></a>
-              <p class="fr-header__service-tagline">Échanges Services de l'État — Tribunal judiciaire</p>
+              <p class="fr-header__service-title">Portail Dossiers & Justice</p>
+              <p class="fr-header__service-tagline" id="user-banner">Chargement...</p>
             </div>
           </div>
           <div class="fr-header__tools">
             <div class="fr-header__tools-links">
               <ul class="fr-btns-group">
-                <li><a class="fr-btn fr-icon-account-circle-line" href="connexion.html" id="header-account-btn">Mon compte</a></li>
+                <li>
+                  <button class="fr-btn fr-btn--secondary fr-btn--sm fr-icon-user-line" id="btn-open-profile">Mon Profil</button>
+                </li>
+                <li>
+                  <button class="fr-btn fr-btn--tertiary-no-outline fr-btn--sm fr-icon-logout-box-r-line" id="btn-logout">Déconnexion</button>
+                </li>
               </ul>
             </div>
           </div>
@@ -43,166 +53,295 @@
     </div>
   </header>
 
-  <main class="portal-section">
-    <div class="fr-container">
-      <div id="access-denied" class="portal-card hidden">
-        <h1 class="fr-h4">Accès restreint</h1>
-        <p>Vous devez être connecté avec un compte Service de l'État ou Tribunal pour accéder au portail.</p>
-        <a href="connexion.html" class="fr-btn">Se connecter</a>
-      </div>
+  <main class="fr-container fr-my-4w">
+    <!-- STATISTIQUES -->
+    <div class="fr-grid-row fr-grid-row--gutters fr-mb-4w no-print">
+      <div class="fr-col-6 fr-col-md-3"><div class="stat-box"><div class="stat-num" id="stat-total">0</div><div class="fr-text--sm">Total dossiers</div></div></div>
+      <div class="fr-col-6 fr-col-md-3"><div class="stat-box"><div class="stat-num" id="stat-attente">0</div><div class="fr-text--sm">En attente</div></div></div>
+      <div class="fr-col-6 fr-col-md-3"><div class="stat-box"><div class="stat-num" id="stat-encours">0</div><div class="fr-text--sm">En cours</div></div></div>
+      <div class="fr-col-6 fr-col-md-3"><div class="stat-box"><div class="stat-num" id="stat-traite">0</div><div class="fr-text--sm">Traités / Classés</div></div></div>
+    </div>
 
-      <div id="portal-content" class="hidden">
-        <div class="fr-grid-row fr-grid-row--middle fr-mb-3w">
-          <div class="fr-col">
-            <h1 class="fr-h3 fr-mb-0" id="portal-title">Dossiers & Procédures</h1>
-            <p class="fr-text--sm fr-mb-0" id="portal-subtitle"></p>
+    <!-- MODAL MON PROFIL -->
+    <div id="profile-modal" class="fr-card fr-p-3w fr-mb-4w hidden no-print" style="border: 2px solid var(--border-action-high-blue-france);">
+      <div class="fr-grid-row fr-grid-row--middle fr-mb-2w">
+        <div class="fr-col"><h2 class="fr-h4 fr-mb-0">Modifier mon profil</h2></div>
+        <div class="fr-col-auto"><button class="fr-btn fr-btn--tertiary-no-outline fr-btn--sm" id="btn-close-profile">Fermer</button></div>
+      </div>
+      <form id="profile-form">
+        <div class="fr-grid-row fr-grid-row--gutters">
+          <div class="fr-col-12 fr-col-md-6">
+            <div class="fr-input-group">
+              <label class="fr-label" for="prof-firstname">Prénom</label>
+              <input class="fr-input" type="text" id="prof-firstname" required>
+            </div>
           </div>
-          <div class="fr-col-auto">
-            <button id="btn-new-dossier" class="fr-btn fr-btn--icon-left fr-icon-add-line hidden">Nouveau dossier</button>
+          <div class="fr-col-12 fr-col-md-6">
+            <div class="fr-input-group">
+              <label class="fr-label" for="prof-lastname">Nom</label>
+              <input class="fr-input" type="text" id="prof-lastname" required>
+            </div>
+          </div>
+          <div class="fr-col-12 fr-col-md-6">
+            <div class="fr-select-group">
+              <label class="fr-label" for="prof-grade">Grade</label>
+              <select class="fr-select" id="prof-grade" required></select>
+            </div>
+          </div>
+          <div class="fr-col-12 fr-col-md-6">
+            <div class="fr-input-group">
+              <label class="fr-label" for="prof-matricule">Matricule / NIGEND</label>
+              <input class="fr-input" type="text" id="prof-matricule" required>
+            </div>
           </div>
         </div>
+        <button type="submit" class="fr-btn fr-mt-2w">Enregistrer les modifications</button>
+      </form>
+    </div>
 
-        <!-- Formulaire création -->
-        <div id="create-dossier-card" class="portal-card fr-mb-4w hidden">
-          <h2 class="fr-h5 fr-mb-3w">Transmettre un nouveau dossier au Tribunal</h2>
-          <form id="create-dossier-form">
+    <!-- BARRE D'ACTIONS & FILTRES -->
+    <div class="fr-grid-row fr-grid-row--gutters fr-grid-row--middle fr-mb-3w no-print">
+      <div class="fr-col-12 fr-col-md-4">
+        <input class="fr-input" type="search" id="filter-search" placeholder="Rechercher (réf, objet, auteur)...">
+      </div>
+      <div class="fr-col-6 fr-col-md-2">
+        <select class="fr-select" id="filter-status">
+          <option value="">Tous les statuts</option>
+          <option value="En attente">En attente</option>
+          <option value="En cours">En cours</option>
+          <option value="Traité">Traité</option>
+          <option value="Classé sans suite">Classé sans suite</option>
+        </select>
+      </div>
+      <div class="fr-col-6 fr-col-md-2">
+        <select class="fr-select" id="filter-service">
+          <option value="">Tous services</option>
+          <option value="Gendarmerie Nationale">Gendarmerie</option>
+          <option value="Police Nationale">Police Nationale</option>
+          <option value="Police Municipale">Police Municipale</option>
+          <option value="Sapeurs-Pompiers">Pompiers</option>
+          <option value="SAMU">SAMU</option>
+          <option value="Préfecture">Préfecture</option>
+          <option value="Tribunal judiciaire">Tribunal</option>
+        </select>
+      </div>
+      <div class="fr-col-12 fr-col-md-4 fr-text--right">
+        <button class="fr-btn fr-btn--secondary fr-icon-refresh-line" id="btn-refresh" title="Actualiser"></button>
+        <button class="fr-btn fr-icon-add-line" id="btn-new-dossier">Nouveau dossier</button>
+      </div>
+    </div>
+
+    <!-- CRÉATION DE DOSSIER -->
+    <div id="create-dossier-card" class="fr-card fr-p-3w fr-mb-4w hidden no-print">
+      <h2 class="fr-h4">Transmettre une nouvelle procédure</h2>
+      <form id="create-dossier-form">
+        <div class="fr-grid-row fr-grid-row--gutters">
+          <div class="fr-col-12 fr-col-md-8">
             <div class="fr-input-group">
-              <label class="fr-label" for="dossier-objet">Objet de la procédure</label>
+              <label class="fr-label" for="dossier-objet">Objet du dossier</label>
               <input class="fr-input" type="text" id="dossier-objet" required>
             </div>
+          </div>
+          <div class="fr-col-12 fr-col-md-4">
+            <div class="fr-select-group">
+              <label class="fr-label" for="dossier-urgence">Niveau d'urgence</label>
+              <select class="fr-select" id="dossier-urgence">
+                <option value="Normal">Normal</option>
+                <option value="Prioritaire">Prioritaire</option>
+                <option value="Urgent">Urgent</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="fr-input-group">
+          <label class="fr-label" for="dossier-texte">Rapport / Exposé des faits</label>
+          <textarea class="fr-input" id="dossier-texte" rows="4" required></textarea>
+        </div>
+        <div class="fr-upload-group">
+          <label class="fr-label" for="dossier-files">Pièces jointes (Images, PDF...)</label>
+          <input class="fr-upload" type="file" id="dossier-files" multiple>
+        </div>
+        <div class="fr-mt-2w">
+          <button type="submit" class="fr-btn">Envoyer le dossier</button>
+          <button type="button" class="fr-btn fr-btn--secondary" id="btn-cancel-dossier">Annuler</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- LISTE & DÉTAIL -->
+    <div class="fr-grid-row fr-grid-row--gutters">
+      <div class="fr-col-12 fr-col-md-5 no-print" id="dossiers-list"></div>
+
+      <div class="fr-col-12 fr-col-md-7 hidden" id="dossier-detail">
+        <div class="fr-card fr-p-3w">
+          <div class="fr-grid-row fr-grid-row--middle fr-mb-2w">
+            <div class="fr-col">
+              <span class="fr-badge fr-badge--info" id="detail-ref"></span>
+              <span class="fr-badge" id="detail-status"></span>
+              <span class="fr-badge" id="detail-urgence"></span>
+            </div>
+            <div class="fr-col-auto no-print">
+              <button class="fr-btn fr-btn--secondary fr-btn--sm fr-icon-printer-line" onclick="window.print()">Imprimer</button>
+            </div>
+          </div>
+
+          <h2 class="fr-h3" id="detail-objet"></h2>
+          <p class="fr-text--sm fr-text--mention-grey" id="detail-meta"></p>
+          <p id="detail-texte" style="white-space: pre-wrap;"></p>
+          <div id="detail-attachments" class="fr-mb-3w"></div>
+
+          <!-- ACTIONS TRIBUNAL -->
+          <div id="tribunal-actions" class="fr-mb-3w hidden no-print">
+            <p class="fr-text--sm fr-text--bold">Décision du Tribunal :</p>
+            <button class="fr-btn fr-btn--sm fr-btn--secondary status-btn" data-status="En cours">En cours</button>
+            <button class="fr-btn fr-btn--sm fr-btn--secondary status-btn" data-status="Traité">Traité</button>
+            <button class="fr-btn fr-btn--sm fr-btn--secondary status-btn" data-status="Classé sans suite">Classer sans suite</button>
+          </div>
+
+          <hr>
+          <h3 class="fr-h5">Échanges & Suivi</h3>
+          <div id="detail-messages" class="fr-mb-3w"></div>
+
+          <form id="reply-form" class="no-print">
             <div class="fr-input-group">
-              <label class="fr-label" for="dossier-texte">Exposé des faits / Texte</label>
-              <textarea class="fr-input" id="dossier-texte" rows="5" required></textarea>
+              <label class="fr-label" for="reply-text">Ajouter une réponse / note</label>
+              <textarea class="fr-input" id="reply-text" rows="3" required></textarea>
             </div>
-            <div class="fr-upload-group fr-mb-3w">
-              <label class="fr-label" for="dossier-files">Pièces jointes (PDF, images, documents...)</label>
-              <input class="fr-upload" type="file" id="dossier-files" multiple>
+            <div class="fr-upload-group">
+              <input class="fr-upload" type="file" id="reply-files" multiple>
             </div>
-            <div class="fr-btns-group fr-btns-group--inline">
-              <button type="submit" class="fr-btn">Envoyer au Tribunal</button>
-              <button type="button" id="btn-cancel-create" class="fr-btn fr-btn--secondary">Annuler</button>
-            </div>
+            <button type="submit" class="fr-btn fr-btn--sm fr-mt-2w">Envoyer</button>
           </form>
-        </div>
-
-        <!-- Liste des dossiers -->
-        <div id="list-view">
-          <div class="portal-card fr-mb-3w">
-            <div class="fr-grid-row fr-grid-row--gutters">
-              <div class="fr-col-12 fr-col-md-5">
-                <input class="fr-input" type="search" id="filter-search" placeholder="Rechercher par objet ou référence...">
-              </div>
-              <div class="fr-col-12 fr-col-md-4">
-                <select class="fr-select" id="filter-status">
-                  <option value="">Tous les statuts</option>
-                  <option value="En attente">En attente</option>
-                  <option value="En cours d'instruction">En cours d'instruction</option>
-                  <option value="Complément demandé">Complément demandé</option>
-                  <option value="Validé">Validé</option>
-                  <option value="Clôturé">Clôturé</option>
-                </select>
-              </div>
-              <div class="fr-col-12 fr-col-md-3">
-                <select class="fr-select" id="filter-service">
-                  <option value="">Tous les services</option>
-                  <option value="Gendarmerie Nationale">Gendarmerie Nationale</option>
-                  <option value="Police Nationale">Police Nationale</option>
-                  <option value="Police Municipale">Police Municipale</option>
-                  <option value="Préfecture">Préfecture</option>
-                </select>
-              </div>
-            </div>
-          </div>
-          <div id="dossiers-list">Chargement...</div>
-        </div>
-
-        <!-- Détail d'un dossier -->
-        <div id="detail-view" class="hidden">
-          <button id="btn-back-list" class="fr-btn fr-btn--tertiary-no-outline fr-icon-arrow-left-line fr-btn--icon-left fr-mb-2w">Retour à la liste</button>
-          <div class="portal-card fr-mb-3w">
-            <div class="fr-grid-row fr-grid-row--middle fr-mb-2w">
-              <div class="fr-col">
-                <span class="fr-badge fr-badge--info fr-mr-1w" id="detail-ref"></span>
-                <span class="fr-badge" id="detail-status-badge"></span>
-              </div>
-              <div class="fr-col-auto fr-text--sm" id="detail-meta"></div>
-            </div>
-            <h2 class="fr-h4 fr-mb-2w" id="detail-objet"></h2>
-            <p id="detail-texte" style="white-space: pre-wrap;"></p>
-            <div id="detail-attachments" class="fr-mt-3w"></div>
-
-            <!-- Actions Tribunal -->
-            <div id="tribunal-actions" class="fr-mt-4w fr-pt-3w hidden" style="border-top: 1px solid var(--border-default-grey);">
-              <p class="fr-text--bold fr-mb-2w">Décision / Statut du Tribunal :</p>
-              <div class="fr-btns-group fr-btns-group--inline">
-                <button class="fr-btn fr-btn--sm fr-btn--secondary status-btn" data-status="En cours d'instruction">En instruction</button>
-                <button class="fr-btn fr-btn--sm fr-btn--secondary status-btn" data-status="Complément demandé">Demander un complément</button>
-                <button class="fr-btn fr-btn--sm status-btn" data-status="Validé">Valider</button>
-                <button class="fr-btn fr-btn--sm fr-btn--tertiary status-btn" data-status="Clôturé">Clôturer</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Messagerie -->
-          <div class="portal-card">
-            <h3 class="fr-h5 fr-mb-3w">Échanges et réponses</h3>
-            <div id="messages-list" class="fr-mb-3w"></div>
-            <form id="reply-form">
-              <div class="fr-input-group">
-                <label class="fr-label" for="reply-text">Votre réponse</label>
-                <textarea class="fr-input" id="reply-text" rows="3" required></textarea>
-              </div>
-              <div class="fr-upload-group fr-mb-3w">
-                <label class="fr-label" for="reply-files">Joindre des fichiers</label>
-                <input class="fr-upload" type="file" id="reply-files" multiple>
-              </div>
-              <button type="submit" class="fr-btn fr-icon-send-plane-line fr-btn--icon-left">Envoyer la réponse</button>
-            </form>
-          </div>
         </div>
       </div>
     </div>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js"></script>
   <script>
-    (async function () {
-      const user = JSON.parse(localStorage.getItem('tj_session_user') || 'null');
+    const GRADES_PAR_SERVICE = {
+      "Gendarmerie Nationale": ["Gendarme Adjoint Volontaire (GAV)", "Gendarme", "Maréchal des logis-chef", "Adjudant", "Adjudant-chef", "Major", "Sous-lieutenant", "Lieutenant", "Capitaine", "Commandant", "Lieutenant-colonel", "Colonel"],
+      "Police Nationale": ["Gardien de la paix", "Brigadier-chef", "Major de police", "Lieutenant de police", "Capitaine de police", "Commandant de police", "Commissaire de police", "Commissaire divisionnaire"],
+      "Police Municipale": ["Gardien-brigadier", "Brigadier-chef principal", "Chef de service de police municipale", "Directeur de police municipale"],
+      "Sapeurs-Pompiers": ["Sapeur", "Caporal", "Caporal-chef", "Sergent", "Sergent-chef", "Adjudant", "Adjudant-chef", "Lieutenant", "Capitaine", "Commandant", "Colonel"],
+      "SAMU": ["Ambulancier SMUR", "Infirmier(ère) DE", "Médecin urgentiste", "Médecin régulateur", "Chef de service SAMU"],
+      "Préfecture": ["Agent administratif", "Attaché de préfecture", "Chef de bureau", "Directeur de cabinet", "Secrétaire général", "Sous-préfet", "Préfet"],
+      "Tribunal judiciaire": ["Greffier", "Greffier en chef", "Substitut du procureur", "Procureur de la République", "Juge d'instruction", "Magistrat du siège", "Président du Tribunal"]
+    };
+
+    (async function() {
+      let user = JSON.parse(localStorage.getItem('currentUser'));
       if (!user) {
-        document.getElementById('access-denied').classList.remove('hidden');
+        window.location.href = 'connexion.html';
         return;
       }
 
       const isTribunal = user.service === 'Tribunal judiciaire';
-      document.getElementById('portal-content').classList.remove('hidden');
-      document.getElementById('portal-subtitle').textContent = `${user.first_name} ${user.last_name} — ${user.service}`;
-      if (!isTribunal) document.getElementById('btn-new-dossier').classList.remove('hidden');
-
       let allDossiers = [];
       let currentDossierId = null;
 
-      function readFilesAsBase64(fileList) {
-        return Promise.all(Array.from(fileList).map(file => new Promise((resolve) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve({ name: file.name, type: file.type, data: reader.result });
-          reader.readAsDataURL(file);
-        })));
+      function updateBanner() {
+        document.getElementById('user-banner').textContent = `${user.grade || ''} ${user.first_name} ${user.last_name} — ${user.service} (Mat. ${user.matricule || 'N/A'})`;
+      }
+      updateBanner();
+
+      // Déconnexion
+      document.getElementById('btn-logout').addEventListener('click', () => {
+        localStorage.removeItem('currentUser');
+        window.location.href = 'connexion.html';
+      });
+
+      // Gestion Profil
+      const profModal = document.getElementById('profile-modal');
+      document.getElementById('btn-open-profile').addEventListener('click', () => {
+        document.getElementById('prof-firstname').value = user.first_name;
+        document.getElementById('prof-lastname').value = user.last_name;
+        document.getElementById('prof-matricule').value = user.matricule || '';
+        const gradeSel = document.getElementById('prof-grade');
+        const grades = GRADES_PAR_SERVICE[user.service] || ['Agent'];
+        gradeSel.innerHTML = '';
+        grades.forEach(g => {
+          const opt = document.createElement('option');
+          opt.value = g;
+          opt.textContent = g;
+          if (g === user.grade) opt.selected = true;
+          gradeSel.appendChild(opt);
+        });
+        profModal.classList.remove('hidden');
+      });
+
+      document.getElementById('btn-close-profile').addEventListener('click', () => profModal.classList.add('hidden'));
+
+      document.getElementById('profile-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const updates = {
+          first_name: document.getElementById('prof-firstname').value.trim(),
+          last_name: document.getElementById('prof-lastname').value.trim(),
+          grade: document.getElementById('prof-grade').value,
+          matricule: document.getElementById('prof-matricule').value.trim()
+        };
+
+        const { data, error } = await supabaseClient
+          .from('accounts')
+          .update(updates)
+          .eq('id', user.id)
+          .select()
+          .single();
+
+        if (!error && data) {
+          user = data;
+          localStorage.setItem('currentUser', JSON.stringify(user));
+          updateBanner();
+          profModal.classList.add('hidden');
+          alert('Profil mis à jour avec succès !');
+        }
+      });
+
+      // Utilitaires fichiers
+      async function readFilesAsBase64(fileList) {
+        const files = [];
+        for (const file of fileList) {
+          const base64 = await new Promise((res) => {
+            const reader = new FileReader();
+            reader.onload = () => res(reader.result);
+            reader.readAsDataURL(file);
+          });
+          files.push({ name: file.name, data: base64 });
+        }
+        return files;
       }
 
-      function renderAttachments(files) {
-        if (!files || !files.length) return '';
-        return '<div class="fr-mt-2w"><strong>Pièces jointes :</strong><ul class="fr-mt-1w">' +
-          files.map(f => `<li><a class="fr-link fr-icon-file-download-line fr-link--icon-left" href="${f.data}" download="${f.name}">${f.name}</a></li>`).join('') +
-          '</ul></div>';
+      function renderAttachments(container, files) {
+        container.innerHTML = '';
+        if (!files || !files.length) return;
+        files.forEach(f => {
+          const a = document.createElement('a');
+          a.href = f.data;
+          a.download = f.name;
+          a.className = 'fr-link fr-icon-download-line fr-link--icon-left fr-mr-2w';
+          a.textContent = f.name;
+          container.appendChild(a);
+        });
       }
 
+      // Chargement Dossiers
       async function loadDossiers() {
-        let query = supabaseClient.from('dossiers').select('*').order('created_at', { ascending: false });
-        if (!isTribunal) query = query.eq('service', user.service);
-        const { data } = await query;
-        allDossiers = data || [];
-        renderList();
+        const { data, error } = await supabaseClient
+          .from('dossiers')
+          .select('*')
+          .order('created_at', { ascending: false });
+
+        if (!error) {
+          allDossiers = data || [];
+          updateStats();
+          renderList();
+        }
+      }
+
+      function updateStats() {
+        document.getElementById('stat-total').textContent = allDossiers.length;
+        document.getElementById('stat-attente').textContent = allDossiers.filter(d => d.status === 'En attente').length;
+        document.getElementById('stat-encours').textContent = allDossiers.filter(d => d.status === 'En cours').length;
+        document.getElementById('stat-traite').textContent = allDossiers.filter(d => d.status === 'Traité' || d.status === 'Classé sans suite').length;
       }
 
       function renderList() {
@@ -210,47 +349,48 @@
         const status = document.getElementById('filter-status').value;
         const service = document.getElementById('filter-service').value;
 
-        const filtered = allDossiers.filter(d =>
-          (!search || d.objet.toLowerCase().includes(search) || d.reference.toLowerCase().includes(search)) &&
-          (!status || d.status === status) &&
-          (!service || d.service === service)
-        );
+        const filtered = allDossiers.filter(d => {
+          const matchSearch = !search || d.objet.toLowerCase().includes(search) || d.reference.toLowerCase().includes(search) || d.author_name.toLowerCase().includes(search);
+          const matchStatus = !status || d.status === status;
+          const matchService = !service || d.service === service;
+          return matchSearch && matchStatus && matchService;
+        });
 
-        const container = document.getElementById('dossiers-list');
-        if (!filtered.length) {
-          container.innerHTML = '<div class="portal-card"><p class="fr-mb-0">Aucun dossier trouvé.</p></div>';
-          return;
-        }
+        const listEl = document.getElementById('dossiers-list');
+        listEl.innerHTML = filtered.length ? '' : '<p class="fr-text--mention-grey">Aucun dossier trouvé.</p>';
 
-        container.innerHTML = filtered.map(d => `
-          <div class="dossier-item" onclick="window.openDossier('${d.id}')">
-            <div class="fr-grid-row fr-grid-row--middle">
-              <div class="fr-col">
-                <span class="fr-badge fr-badge--sm fr-badge--info fr-mr-1w">${d.reference}</span>
-                <span class="fr-badge fr-badge--sm">${d.status}</span>
-                <h3 class="fr-h6 fr-mt-1w fr-mb-0">${d.objet}</h3>
-              </div>
-              <div class="fr-col-auto fr-text--sm">
-                <strong>${d.service}</strong><br>${new Date(d.created_at).toLocaleString('fr-FR')}
-              </div>
+        filtered.forEach(d => {
+          const urgBadge = d.urgence === 'Urgent' ? 'fr-badge--error' : (d.urgence === 'Prioritaire' ? 'fr-badge--warning' : 'fr-badge--new');
+          const div = document.createElement('div');
+          div.className = 'fr-card fr-p-2w fr-mb-2w dossier-card';
+          div.innerHTML = `
+            <div class="fr-mb-1w">
+              <span class="fr-badge fr-badge--sm fr-badge--info">${d.reference}</span>
+              <span class="fr-badge fr-badge--sm">${d.status}</span>
+              <span class="fr-badge fr-badge--sm ${urgBadge}">${d.urgence || 'Normal'}</span>
             </div>
-          </div>
-        `).join('');
+            <h3 class="fr-h6 fr-mb-1v">${d.objet}</h3>
+            <p class="fr-text--xs fr-text--mention-grey fr-mb-0">${d.service} • ${d.author_grade || ''} ${d.author_name}</p>
+          `;
+          div.addEventListener('click', () => window.openDossier(d.id));
+          listEl.appendChild(div);
+        });
       }
 
-      window.openDossier = async function (id) {
+      window.openDossier = async function(id) {
         currentDossierId = id;
         const d = allDossiers.find(x => x.id === id);
         if (!d) return;
 
-        document.getElementById('list-view').classList.add('hidden');
-        document.getElementById('detail-view').classList.remove('hidden');
+        document.getElementById('dossier-detail').classList.remove('hidden');
         document.getElementById('detail-ref').textContent = d.reference;
-        document.getElementById('detail-status-badge').textContent = d.status;
-        document.getElementById('detail-meta').textContent = `${d.service} — ${d.author_name} — ${new Date(d.created_at).toLocaleString('fr-FR')}`;
+        document.getElementById('detail-status').textContent = d.status;
+        document.getElementById('detail-urgence').textContent = d.urgence || 'Normal';
         document.getElementById('detail-objet').textContent = d.objet;
+        document.getElementById('detail-meta').textContent = `Par ${d.author_grade || ''} ${d.author_name} (${d.service}) le ${new Date(d.created_at).toLocaleString('fr-FR')}`;
         document.getElementById('detail-texte').textContent = d.texte;
-        document.getElementById('detail-attachments').innerHTML = renderAttachments(d.attachments);
+
+        renderAttachments(document.getElementById('detail-attachments'), d.attachments);
         document.getElementById('tribunal-actions').classList.toggle('hidden', !isTribunal);
 
         const { data: msgs } = await supabaseClient
@@ -259,22 +399,28 @@
           .eq('dossier_id', id)
           .order('created_at', { ascending: true });
 
-        const msgBox = document.getElementById('messages-list');
-        msgBox.innerHTML = (msgs && msgs.length) ? msgs.map(m => `
-          <div class="msg-bubble ${m.is_tribunal ? 'msg-bubble--tribunal' : ''}">
-            <div class="fr-text--sm fr-mb-1w"><strong>${m.author_name}</strong> (${m.service}) — ${new Date(m.created_at).toLocaleString('fr-FR')}</div>
-            <p class="fr-mb-1w" style="white-space: pre-wrap;">${m.text}</p>
-            ${renderAttachments(m.attachments)}
-          </div>
-        `).join('') : '<p class="fr-text--sm">Aucun échange pour le moment.</p>';
+        const msgContainer = document.getElementById('detail-messages');
+        msgContainer.innerHTML = (msgs && msgs.length) ? '' : '<p class="fr-text--sm fr-text--mention-grey">Aucun message pour le moment.</p>';
+
+        (msgs || []).forEach(m => {
+          const mDiv = document.createElement('div');
+          mDiv.className = `msg-box ${m.is_tribunal ? 'msg-box--tribunal' : ''}`;
+          mDiv.innerHTML = `
+            <p class="fr-text--xs fr-text--bold fr-mb-1v">${m.author_grade || ''} ${m.author_name} (${m.service}) • ${new Date(m.created_at).toLocaleString('fr-FR')}</p>
+            <p class="fr-text--sm fr-mb-1v" style="white-space: pre-wrap;">${m.text}</p>
+            <div class="msg-files"></div>
+          `;
+          renderAttachments(mDiv.querySelector('.msg-files'), m.attachments);
+          msgContainer.appendChild(mDiv);
+        });
       };
 
-      document.getElementById('btn-new-dossier').addEventListener('click', () => document.getElementById('create-dossier-card').classList.toggle('hidden'));
-      document.getElementById('btn-cancel-create').addEventListener('click', () => document.getElementById('create-dossier-card').classList.add('hidden'));
-      document.getElementById('btn-back-list').addEventListener('click', () => {
-        document.getElementById('detail-view').classList.add('hidden');
-        document.getElementById('list-view').classList.remove('hidden');
-        loadDossiers();
+      // Boutons création dossier
+      document.getElementById('btn-new-dossier').addEventListener('click', () => {
+        document.getElementById('create-dossier-card').classList.remove('hidden');
+      });
+      document.getElementById('btn-cancel-dossier').addEventListener('click', () => {
+        document.getElementById('create-dossier-card').classList.add('hidden');
       });
 
       document.getElementById('create-dossier-form').addEventListener('submit', async (e) => {
@@ -286,8 +432,10 @@
           reference: ref,
           objet: document.getElementById('dossier-objet').value.trim(),
           texte: document.getElementById('dossier-texte').value.trim(),
+          urgence: document.getElementById('dossier-urgence').value,
           service: user.service,
           author_name: `${user.first_name} ${user.last_name}`,
+          author_grade: user.grade || '',
           author_email: user.email,
           status: 'En attente',
           attachments: files
@@ -316,6 +464,7 @@
         await supabaseClient.from('dossier_messages').insert([{
           dossier_id: currentDossierId,
           author_name: `${user.first_name} ${user.last_name}`,
+          author_grade: user.grade || '',
           service: user.service,
           is_tribunal: isTribunal,
           text: document.getElementById('reply-text').value.trim(),
@@ -326,6 +475,7 @@
         window.openDossier(currentDossierId);
       });
 
+      document.getElementById('btn-refresh').addEventListener('click', loadDossiers);
       document.getElementById('filter-search').addEventListener('input', renderList);
       document.getElementById('filter-status').addEventListener('change', renderList);
       document.getElementById('filter-service').addEventListener('change', renderList);
