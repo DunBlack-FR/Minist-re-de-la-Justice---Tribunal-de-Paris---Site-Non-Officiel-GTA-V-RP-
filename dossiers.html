@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>Dossiers - Tribunal de Paris | Ministère de la Justice</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.min.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js"></script>
+  <script src="supabase-config.js?v=2"></script>
   <style>
     .message-item {
       border-left: 3px solid var(--border-action-high-blue-france);
@@ -117,10 +120,10 @@
             <div class="fr-col-12">
               <div class="fr-upload-group">
                 <label class="fr-label" for="dossier-file">
-                  Pièce jointe (PDF, Image, Word...)
-                  <span class="fr-hint-text">Format accepté : .pdf, .jpg, .png, .doc, .docx</span>
+                  Pièce jointe (optionnel)
+                  <span class="fr-hint-text">Formats acceptés : PDF, JPG, PNG, DOC, DOCX.</span>
                 </label>
-                <input class="fr-upload" type="file" id="dossier-file" accept=".pdf,image/*,.doc,.docx">
+                <input class="fr-upload" type="file" id="dossier-file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
               </div>
             </div>
           </div>
@@ -141,7 +144,6 @@
                 <th scope="col">Objet</th>
                 <th scope="col">Catégorie</th>
                 <th scope="col">Déposant</th>
-                <th scope="col">Pièce jointe</th>
                 <th scope="col">Statut</th>
                 <th scope="col">Date</th>
                 <th scope="col">Actions</th>
@@ -149,7 +151,7 @@
             </thead>
             <tbody id="dossiers-tbody">
               <tr>
-                <td colspan="8">Chargement des dossiers...</td>
+                <td colspan="7">Chargement des dossiers...</td>
               </tr>
             </tbody>
           </table>
@@ -158,17 +160,17 @@
     </div>
   </main>
 
-  <!-- Modale de consultation et réponse -->
-  <dialog id="modal-dossier" class="fr-modal" aria-labelledby="modal-dossier-title">
+  <!-- Modale de consultation et réponses -->
+  <dialog id="dossier-modal" class="fr-modal" role="dialog" aria-labelledby="modal-dossier-title">
     <div class="fr-container fr-container--fluid fr-container-md">
       <div class="fr-grid-row fr-grid-row--center">
         <div class="fr-col-12 fr-col-md-10 fr-col-lg-8">
           <div class="fr-modal__body">
             <div class="fr-modal__header">
-              <button class="fr-btn--close fr-btn" aria-controls="modal-dossier" title="Fermer">Fermer</button>
+              <button class="fr-btn--close fr-btn" aria-controls="dossier-modal" title="Fermer">Fermer</button>
             </div>
             <div class="fr-modal__content">
-              <h1 id="modal-dossier-title" class="fr-modal__title">Détail du dossier</h1>
+              <h1 id="modal-dossier-title" class="fr-modal__title">Dossier</h1>
               <p class="fr-text--sm fr-text--mention-grey" id="modal-dossier-meta"></p>
 
               <div class="fr-callout fr-mb-3w">
@@ -176,41 +178,41 @@
                 <div id="modal-dossier-file" class="fr-mt-2w"></div>
               </div>
 
-              <!-- Changement de statut (réservé au Tribunal ou Services) -->
-              <div id="tribunal-actions" class="fr-mb-4w fr-p-2w" style="background: var(--background-alt-grey);" hidden>
-                <label class="fr-label" for="modal-status-select">Mettre à jour le statut du dossier</label>
-                <div class="fr-grid-row fr-grid-row--gutters fr-grid-row--middle fr-mt-1w">
+              <!-- Gestion du statut (Tribunal) -->
+              <div id="tribunal-status-box" class="fr-mb-4w" hidden>
+                <div class="fr-grid-row fr-grid-row--gutters fr-grid-row--bottom">
                   <div class="fr-col-8">
+                    <label class="fr-label" for="modal-status-select">Mettre à jour le statut</label>
                     <select class="fr-select" id="modal-status-select">
                       <option value="En cours">En cours</option>
-                      <option value="En instruction">En instruction</option>
+                      <option value="En cours d'instruction">En cours d'instruction</option>
                       <option value="Validé">Validé</option>
                       <option value="Clôturé">Clôturé</option>
                     </select>
                   </div>
                   <div class="fr-col-4">
-                    <button class="fr-btn fr-btn--sm" type="button" id="save-status-btn">Valider</button>
+                    <button class="fr-btn fr-btn--secondary" type="button" id="save-status-btn">Enregistrer</button>
                   </div>
                 </div>
               </div>
 
               <hr class="fr-hr">
-              <h2 class="fr-h5 fr-mb-2w">Échanges et réponses</h2>
+              <h2 class="fr-h5 fr-mb-2w">Échanges & Pièces complémentaires</h2>
               <div id="modal-messages-list" class="fr-mb-3w">
-                <p class="fr-text--sm fr-text--mention-grey">Aucun message pour le moment.</p>
+                <p class="fr-text--sm">Chargement des échanges...</p>
               </div>
 
-              <!-- Formulaire de réponse avec pièce jointe -->
+              <!-- Formulaire de réponse -->
               <form id="reply-form">
                 <div class="fr-input-group">
-                  <label class="fr-label" for="reply-text">Ajouter une réponse / observation</label>
+                  <label class="fr-label" for="reply-text">Ajouter une réponse</label>
                   <textarea class="fr-input" id="reply-text" rows="3" required placeholder="Votre message..."></textarea>
                 </div>
-                <div class="fr-upload-group fr-mt-2w">
-                  <label class="fr-label" for="reply-file">Joindre un fichier à la réponse (optionnel)</label>
-                  <input class="fr-upload" type="file" id="reply-file" accept=".pdf,image/*,.doc,.docx">
+                <div class="fr-upload-group fr-mb-2w">
+                  <label class="fr-label" for="reply-file">Joindre un fichier (optionnel)</label>
+                  <input class="fr-upload" type="file" id="reply-file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
                 </div>
-                <button type="submit" class="fr-btn fr-mt-2w" id="submit-reply-btn">Envoyer la réponse</button>
+                <button class="fr-btn" type="submit" id="submit-reply-btn">Envoyer la réponse</button>
               </form>
             </div>
           </div>
@@ -248,6 +250,8 @@
 
     const fullName = [currentUser?.first_name || currentUser?.firstName, currentUser?.last_name || currentUser?.lastName].filter(Boolean).join(' ') || currentUser?.name || currentUser?.email || 'Utilisateur';
     const userService = currentUser?.service || 'Civil';
+    const isTribunal = userService.toLowerCase().includes('tribunal');
+
     $('header-name').textContent = `Connecté en tant que : ${fullName}`;
     $('header-role').textContent = (currentUser?.type === 'state' || currentUser?.type === 'etat')
       ? `Agent · ${userService}`
@@ -282,31 +286,26 @@
 
     // Upload d'un fichier vers Supabase Storage (bucket "dossiers")
     async function uploadFile(file) {
-      if (!file || !supabaseClient) return { url: null, name: null };
-      const ext = file.name.split('.').pop();
-      const uniqueName = `${Date.now()}_${Math.random().toString(36).substring(2, 8)}.${ext}`;
-      const filePath = `pieces-jointes/${uniqueName}`;
-
+      if (!file || !supabaseClient) return null;
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+      const filePath = `${Date.now()}_${safeName}`;
       const { error } = await supabaseClient.storage
         .from('dossiers')
         .upload(filePath, file);
 
       if (error) {
-        throw new Error("Erreur d'envoi du fichier : " + error.message);
+        throw new Error("Erreur upload fichier : " + error.message);
       }
 
-      const { data } = supabaseClient.storage
-        .from('dossiers')
-        .getPublicUrl(filePath);
-
+      const { data } = supabaseClient.storage.from('dossiers').getPublicUrl(filePath);
       return { url: data.publicUrl, name: file.name };
     }
 
     function renderDossiers(list) {
       allDossiers = list || [];
       const tbody = $('dossiers-tbody');
-      if (allDossiers.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8">Aucun dossier enregistré pour le moment.</td></tr>';
+      if (!allDossiers.length) {
+        tbody.innerHTML = '<tr><td colspan="7">Aucun dossier enregistré pour le moment.</td></tr>';
         return;
       }
       tbody.innerHTML = allDossiers.map(d => `
@@ -315,15 +314,10 @@
           <td>${d.title || d.objet || 'Sans titre'}</td>
           <td>${d.category || d.categorie || '—'}</td>
           <td>${d.author_name || d.deposant || fullName}</td>
-          <td>
-            ${d.file_url
-              ? `<a href="${d.file_url}" target="_blank" rel="noopener noreferrer" class="fr-link fr-text--sm">📄 ${d.file_name || 'Fichier'}</a>`
-              : '<span class="fr-text--mention-grey fr-text--sm">Aucune</span>'}
-          </td>
-          <td><span class="fr-badge fr-badge--sm fr-badge--info">${d.status || d.statut || 'En attente'}</span></td>
+          <td><span class="fr-badge fr-badge--sm fr-badge--info">${d.status || d.statut || 'En cours'}</span></td>
           <td>${d.created_at ? new Date(d.created_at).toLocaleDateString('fr-FR') : 'Aujourd’hui'}</td>
           <td>
-            <button class="fr-btn fr-btn--sm fr-btn--secondary" data-fr-opened="false" aria-controls="modal-dossier" onclick="openDossierModal('${d.reference}')">
+            <button type="button" class="fr-btn fr-btn--sm fr-btn--secondary" data-fr-opened="false" aria-controls="dossier-modal" onclick="openDossier('${d.reference}')">
               Consulter
             </button>
           </td>
@@ -332,20 +326,20 @@
     }
 
     async function loadDossiers() {
-      if (supabaseClient) {
-        try {
-          const { data, error } = await supabaseClient
-            .from('dossiers')
-            .select('*')
-            .order('created_at', { ascending: false });
-          if (!error && data) {
-            localStorage.setItem('dossiers_cache', JSON.stringify(data));
-            return renderDossiers(data);
-          }
-        } catch (e) {}
+      if (!supabaseClient) {
+        return showAlert("Impossible de se connecter à la base de données.", "error");
       }
-      const local = JSON.parse(localStorage.getItem('dossiers_cache') || '[]');
-      renderDossiers(local);
+
+      const { data, error } = await supabaseClient
+        .from('dossiers')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        showAlert("Erreur lors du chargement des dossiers : " + error.message, "error");
+      } else {
+        renderDossiers(data || []);
+      }
     }
 
     // Création d'un dossier avec pièce jointe
@@ -357,8 +351,7 @@
       btn.textContent = 'Enregistrement...';
 
       try {
-        const fileInput = $('dossier-file');
-        const file = fileInput.files[0];
+        const file = $('dossier-file').files[0];
         let fileUrl = null;
         let fileName = null;
 
@@ -375,27 +368,26 @@
           description: $('dossier-desc').value.trim(),
           author_name: fullName,
           author_email: currentUser?.email || '',
+          status: 'En cours',
           file_url: fileUrl,
           file_name: fileName,
-          attachments: fileUrl ? [{ name: fileName, url: fileUrl }] : [],
-          status: 'En cours',
           created_at: new Date().toISOString()
         };
 
-        if (supabaseClient) {
-          const { error } = await supabaseClient.from('dossiers').insert([newDossier]);
-          if (error) showAlert('Enregistrement local effectué (Supabase : ' + error.message + ')', 'warning');
+        if (!supabaseClient) {
+          throw new Error("Connexion à Supabase indisponible.");
         }
 
-        const local = JSON.parse(localStorage.getItem('dossiers_cache') || '[]');
-        local.unshift(newDossier);
-        localStorage.setItem('dossiers_cache', JSON.stringify(local));
+        const { error } = await supabaseClient.from('dossiers').insert([newDossier]);
+        if (error) {
+          throw new Error(error.message);
+        }
 
         $('dossier-form').reset();
         $('create-section').hidden = true;
-        loadDossiers();
+        await loadDossiers();
       } catch (err) {
-        showAlert(err.message, 'error');
+        showAlert("Erreur lors de l'enregistrement : " + err.message, 'error');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Enregistrer le dossier';
@@ -403,53 +395,53 @@
     });
 
     // Ouvrir la modale d'un dossier
-    window.openDossierModal = async function(reference) {
-      const dossier = allDossiers.find(d => d.reference === reference);
-      if (!dossier) return;
-      currentDossierRef = reference;
+    window.openDossier = async function(ref) {
+      const d = allDossiers.find(item => item.reference === ref);
+      if (!d) return;
+      currentDossierRef = ref;
 
-      $('modal-dossier-title').textContent = `${dossier.reference} — ${dossier.title}`;
-      $('modal-dossier-meta').textContent = `Catégorie : ${dossier.category} | Déposé par : ${dossier.author_name} | Statut : ${dossier.status}`;
-      $('modal-dossier-desc').textContent = dossier.description || 'Aucune description.';
+      $('modal-dossier-title').textContent = `${d.reference} — ${d.title || 'Sans titre'}`;
+      $('modal-dossier-meta').textContent = `Déposé par ${d.author_name || 'Inconnu'} • Catégorie : ${d.category || '—'} • Statut : ${d.status || 'En cours'}`;
+      $('modal-dossier-desc').textContent = d.description || 'Aucune description.';
 
-      if (dossier.file_url) {
-        $('modal-dossier-file').innerHTML = `<a href="${dossier.file_url}" target="_blank" rel="noopener noreferrer" class="fr-btn fr-btn--sm fr-btn--secondary fr-icon-download-line">Télécharger : ${dossier.file_name || 'Pièce jointe'}</a>`;
+      if (d.file_url) {
+        $('modal-dossier-file').innerHTML = `<a href="${d.file_url}" target="_blank" rel="noopener noreferrer" class="fr-btn fr-btn--sm fr-btn--tertiary fr-icon-file-download-line">Télécharger : ${d.file_name || 'Pièce jointe'}</a>`;
       } else {
         $('modal-dossier-file').innerHTML = '';
       }
 
-      // Afficher le changement de statut pour le Tribunal
-      const isTribunal = userService.toLowerCase().includes('tribunal');
-      $('tribunal-actions').hidden = !isTribunal;
-      $('modal-status-select').value = dossier.status || 'En cours';
-
-      await loadMessages(reference);
-    };
-
-    // Charger les messages d'un dossier
-    async function loadMessages(reference) {
-      const container = $('modal-messages-list');
-      container.innerHTML = '<p class="fr-text--sm">Chargement des échanges...</p>';
-
-      let messages = [];
-      if (supabaseClient) {
-        const { data, error } = await supabaseClient
-          .from('dossier_messages')
-          .select('*')
-          .eq('dossier_reference', reference)
-          .order('created_at', { ascending: true });
-        if (!error && data) messages = data;
+      if (isTribunal) {
+        $('tribunal-status-box').hidden = false;
+        $('modal-status-select').value = d.status || 'En cours';
+      } else {
+        $('tribunal-status-box').hidden = true;
       }
 
-      if (messages.length === 0) {
-        container.innerHTML = '<p class="fr-text--sm fr-text--mention-grey">Aucun message pour le moment.</p>';
+      await loadMessages(ref);
+    };
+
+    async function loadMessages(ref) {
+      const listEl = $('modal-messages-list');
+      if (!supabaseClient) {
+        listEl.innerHTML = '<p class="fr-text--sm">Base de données indisponible.</p>';
         return;
       }
 
-      container.innerHTML = messages.map(m => `
+      const { data, error } = await supabaseClient
+        .from('dossier_messages')
+        .select('*')
+        .eq('dossier_reference', ref)
+        .order('created_at', { ascending: true });
+
+      if (error || !data || data.length === 0) {
+        listEl.innerHTML = '<p class="fr-text--sm fr-text--mention-grey">Aucun échange pour le moment.</p>';
+        return;
+      }
+
+      listEl.innerHTML = data.map(m => `
         <div class="message-item">
           <p class="fr-text--xs fr-text--mention-grey fr-mb-1v">
-            <strong>${m.author_name}</strong> (${m.author_service || 'Utilisateur'}) — ${new Date(m.created_at).toLocaleString('fr-FR')}
+            <strong>${m.author_name}</strong> (${m.author_service || 'Utilisateur'}) • ${new Date(m.created_at).toLocaleString('fr-FR')}
           </p>
           <p class="fr-text--sm fr-mb-1v">${m.message}</p>
           ${m.file_url ? `<a href="${m.file_url}" target="_blank" rel="noopener noreferrer" class="fr-link fr-text--xs">📄 ${m.file_name || 'Pièce jointe'}</a>` : ''}
