@@ -42,11 +42,11 @@
           <div class="fr-header__tools">
             <div class="fr-header__tools-links">
               <ul class="fr-btns-group">
-                <li id="header-admin-item" style="display: none;">
-                  <a class="fr-btn fr-btn--secondary fr-icon-settings-5-line" href="admin.html">Administration / RH</a>
-                </li>
                 <li>
                   <span class="fr-badge fr-badge--info fr-badge--no-icon" id="header-role">Espace personnel</span>
+                </li>
+                <li id="nav-admin-li" style="display: none;">
+                  <a class="fr-btn fr-btn--tertiary fr-icon-settings-5-line" href="admin.html">Administration / RH</a>
                 </li>
                 <li>
                   <button class="fr-btn fr-btn--secondary fr-icon-logout-box-r-line" id="logout-btn" type="button">Déconnexion</button>
@@ -253,18 +253,23 @@
 
     const fullName = [currentUser?.first_name || currentUser?.firstName, currentUser?.last_name || currentUser?.lastName].filter(Boolean).join(' ') || currentUser?.name || currentUser?.email || 'Utilisateur';
     const userService = currentUser?.service || 'Civil';
-    const userGrade = currentUser?.grade || '';
+    const userGrade = currentUser?.grade || currentUser?.qualite || '';
     const isTribunal = userService.toLowerCase().includes('tribunal');
 
-    const isProcureur = userGrade === 'Procureur' || userGrade === 'Procureur de la République';
-    if (isProcureur || currentUser?.is_rh === true) {
-      $('header-admin-item').style.display = 'block';
-    }
-
-    $('header-name').textContent = `Connecté en tant que : ${fullName}${userGrade ? ' — ' + userGrade : ''}`;
+    $('header-name').textContent = `Connecté en tant que : ${fullName}`;
     $('header-role').textContent = (currentUser?.type === 'state' || currentUser?.type === 'etat')
-      ? `Agent · ${userService}`
+      ? `Agent · ${userService}${userGrade ? ' (' + userGrade + ')' : ''}`
       : 'Civil / Particulier';
+
+    // Afficher le bouton Administration / RH si Procureur ou RH
+    if (
+      userGrade.toLowerCase().includes('procureur') ||
+      userGrade.toLowerCase().includes('rh') ||
+      userService.toLowerCase().includes('rh')
+    ) {
+      const adminLi = $('nav-admin-li');
+      if (adminLi) adminLi.style.display = 'inline-flex';
+    }
 
     let allDossiers = [];
     let currentDossierRef = null;
@@ -447,20 +452,17 @@
         return;
       }
 
-      listEl.innerHTML = data.map(m => {
-        const gradeBadge = m.author_grade
-          ? `<span class="fr-badge fr-badge--sm fr-badge--blue-ecume fr-mr-1v">${m.author_grade}</span>`
-          : '';
-        return `
-          <div class="message-item">
-            <p class="fr-text--xs fr-text--mention-grey fr-mb-1v">
-              ${gradeBadge}<strong>${m.author_name}</strong> (${m.author_service || 'Utilisateur'}) • ${new Date(m.created_at).toLocaleString('fr-FR')}
-            </p>
-            <p class="fr-text--sm fr-mb-1v">${m.message}</p>
-            ${m.file_url ? `<a href="${m.file_url}" target="_blank" rel="noopener noreferrer" class="fr-link fr-text--xs">📄 ${m.file_name || 'Pièce jointe'}</a>` : ''}
-          </div>
-        `;
-      }).join('');
+      listEl.innerHTML = data.map(m => `
+        <div class="message-item">
+          <p class="fr-text--xs fr-text--mention-grey fr-mb-1v">
+            <strong>${m.author_name}</strong>
+            ${m.author_grade ? `<span class="fr-badge fr-badge--sm fr-badge--blue-ecume fr-ml-1v">${m.author_grade}</span>` : ''}
+            (${m.author_service || 'Utilisateur'}) • ${new Date(m.created_at).toLocaleString('fr-FR')}
+          </p>
+          <p class="fr-text--sm fr-mb-1v">${m.message}</p>
+          ${m.file_url ? `<a href="${m.file_url}" target="_blank" rel="noopener noreferrer" class="fr-link fr-text--xs">📄 ${m.file_name || 'Pièce jointe'}</a>` : ''}
+        </div>
+      `).join('');
     }
 
     // Envoyer une réponse avec pièce jointe
