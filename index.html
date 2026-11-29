@@ -200,11 +200,6 @@
                   <input class="fr-input" type="text" id="prof-service" disabled>
                 </div>
 
-                <div class="fr-select-group fr-mt-2w">
-                  <label class="fr-label" for="prof-grade">Grade / Qualité</label>
-                  <select class="fr-select" id="prof-grade" required></select>
-                </div>
-
                 <div class="fr-grid-row fr-grid-row--gutters fr-mt-2w">
                   <div class="fr-col-12 fr-col-md-6">
                     <div class="fr-input-group">
@@ -272,20 +267,6 @@
   </footer>
 
   <script>
-
-    const GRADES_PAR_SERVICE = {
-      "Gendarmerie Nationale": ["Gendarme adjoint volontaire", "Élève-gendarme", "Gendarme", "Maréchal des logis-chef", "Adjudant", "Adjudant-chef", "Major", "Sous-lieutenant", "Lieutenant", "Capitaine", "Commandant", "Lieutenant-colonel", "Colonel", "Général"],
-      "Gendarmerie": ["Gendarme adjoint volontaire", "Élève-gendarme", "Gendarme", "Maréchal des logis-chef", "Adjudant", "Adjudant-chef", "Major", "Sous-lieutenant", "Lieutenant", "Capitaine", "Commandant", "Lieutenant-colonel", "Colonel", "Général"],
-      "Police Nationale": ["Gardien de la paix stagiaire", "Gardien de la paix", "Brigadier", "Brigadier-chef", "Major", "Lieutenant de police", "Capitaine de police", "Commandant de police", "Commissaire de police"],
-      "Police Municipale": ["Gardien-brigadier", "Brigadier-chef principal", "Chef de service de PM", "Directeur de PM"],
-      "Sapeurs-Pompiers": ["Sapeur", "Caporal", "Caporal-chef", "Sergent", "Sergent-chef", "Adjudant", "Adjudant-chef", "Lieutenant", "Capitaine", "Commandant"],
-      "SAMU": ["Ambulancier", "Infirmier(ère)", "Médecin urgentiste", "Médecin régulateur", "Chef de service"],
-      "Préfecture": ["Agent administratif", "Secrétaire administratif", "Attaché", "Sous-préfet", "Préfet", "RH"],
-      "Tribunal judiciaire": ["Greffier", "Greffier en chef", "Substitut du procureur", "Procureur de la République", "Juge d'instruction", "Juge / Magistrat", "Président du Tribunal"],
-      "Tribunal": ["Greffier", "Greffier en chef", "Substitut du procureur", "Procureur de la République", "Juge d'instruction", "Juge / Magistrat", "Président du Tribunal"],
-      "Civil": ["Citoyen", "Avocat", "Entreprise"]
-    };
-
     function getCurrentUser() {
       try {
         return JSON.parse(localStorage.getItem('currentUser') || 'null');
@@ -332,10 +313,6 @@
       document.getElementById('prof-matricule').value = user.matricule || user.nigend || '';
       document.getElementById('prof-dob').value = user.date_naissance || '';
       document.getElementById('prof-phone').value = user.telephone || '';
-
-      const gradeSelect = document.getElementById('prof-grade');
-      const grades = GRADES_PAR_SERVICE[service] || ["Agent", "Responsable", "Direction"];
-      gradeSelect.innerHTML = grades.map(g => `<option value="${g}" ${g === user.grade ? 'selected' : ''}>${g}</option>`).join('');
     }
 
     async function saveProfile(e) {
@@ -350,7 +327,6 @@
         first_name: firstName,
         last_name: lastName,
         name: `${firstName} ${lastName}`.trim(),
-        grade: document.getElementById('prof-grade').value,
         matricule: document.getElementById('prof-matricule').value.trim(),
         date_naissance: document.getElementById('prof-dob').value || null,
         telephone: document.getElementById('prof-phone').value.trim()
@@ -386,6 +362,5 @@
     refreshUI();
   </script>
   <script type="module" src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.module.min.js"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
