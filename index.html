@@ -34,6 +34,11 @@
           <div class="fr-header__tools">
             <div class="fr-header__tools-links">
               <ul class="fr-btns-group">
+                <li id="header-admin-item" style="display: none;">
+                  <a class="fr-btn fr-btn--secondary fr-icon-settings-5-line" href="admin.html">
+                    Administration / RH
+                  </a>
+                </li>
                 <li id="header-profile-item" style="display: none;">
                   <button type="button" class="fr-btn fr-icon-user-setting-line" data-fr-opened="false" aria-controls="modal-profile" onclick="loadProfileModal()">
                     Mon compte
@@ -190,7 +195,7 @@
                 </div>
 
                 <div class="fr-input-group fr-mt-2w">
-                  <label class="fr-label" for="prof-service">Service d'appartenance</label>
+                  <label class="fr-label" for="prof-service">Service / Affectation</label>
                   <input class="fr-input" type="text" id="prof-service" disabled>
                 </div>
 
@@ -199,7 +204,7 @@
                   <select class="fr-select" id="prof-grade" required></select>
                 </div>
 
-                <div class="fr-grid-row fr-grid-row--gutters fr-mt-1w">
+                <div class="fr-grid-row fr-grid-row--gutters fr-mt-2w">
                   <div class="fr-col-12 fr-col-md-6">
                     <div class="fr-input-group">
                       <label class="fr-label" for="prof-matricule">Matricule / NIGEND</label>
@@ -219,9 +224,15 @@
                   <input class="fr-input" type="tel" id="prof-phone" placeholder="06 00 00 00 00">
                 </div>
 
-                <div class="fr-mt-4w" style="display: flex; justify-content: space-between; gap: 1rem;">
-                  <button type="button" class="fr-btn fr-btn--secondary" onclick="logout()">Se déconnecter</button>
-                  <button type="submit" class="fr-btn">Enregistrer les modifications</button>
+                <div class="fr-modal__footer fr-mt-4w" style="padding: 0;">
+                  <ul class="fr-btns-group fr-btns-group--right fr-btns-group--inline-reverse fr-btns-group--inline-lg">
+                    <li>
+                      <button type="submit" class="fr-btn">Enregistrer les modifications</button>
+                    </li>
+                    <li>
+                      <button type="button" class="fr-btn fr-btn--secondary" onclick="logout()">Se déconnecter</button>
+                    </li>
+                  </ul>
                 </div>
               </form>
             </div>
@@ -260,10 +271,9 @@
   </footer>
 
   <script>
-    // ⚠️ Renseignez vos clés Supabase pour sauvegarder en base de données
     const SUPABASE_URL = "VOTRE_URL_SUPABASE";
     const SUPABASE_KEY = "VOTRE_CLE_ANON";
-    const supabaseClient = (SUPABASE_URL !== "VOTRE_URL_SUPABASE")
+    const supabaseClient = (SUPABASE_URL !== "VOTRE_URL_SUPABASE" && window.supabase)
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
       : null;
 
@@ -274,7 +284,7 @@
       "Sapeurs-Pompiers": ["Sapeur", "Caporal", "Caporal-Chef", "Sergent", "Adjudant", "Lieutenant", "Capitaine", "Commandant"],
       "SAMU": ["Ambulancier", "Infirmier", "Médecin Urgentiste", "Chef de Service"],
       "Préfecture": ["Agent Administratif", "Secrétaire Administratif", "Attaché Préfectoral", "Sous-Préfet", "Préfet", "RH"],
-      "Tribunal": ["Greffier", "Substitut du Procureur", "Procureur", "Juge d'Instruction", "Magistrat"],
+      "Tribunal": ["Greffier", "Substitut du Procureur", "Procureur", "Procureur de la République", "Juge d'Instruction", "Magistrat"],
       "Civil": ["Citoyen", "Avocat", "Entreprise"]
     };
 
@@ -288,22 +298,27 @@
 
     function refreshUI() {
       const user = getCurrentUser();
-      if (user) {
-        const label = [user.first_name || user.firstName, user.last_name || user.lastName].filter(Boolean).join(' ') || user.name || 'Mon espace';
-        const headerBtn = document.getElementById('header-auth-btn');
-        headerBtn.textContent = `${label} (Mon espace)`;
-        headerBtn.href = 'dossiers.html';
+      if (!user) return;
 
-        document.getElementById('header-profile-item').style.display = 'block';
+      const label = [user.first_name || user.firstName, user.last_name || user.lastName].filter(Boolean).join(' ') || user.name || 'Mon espace';
+      const headerBtn = document.getElementById('header-auth-btn');
+      headerBtn.textContent = `${label} (Dossiers)`;
+      headerBtn.href = 'dossiers.html';
 
-        const navLink = document.getElementById('nav-auth-link');
-        navLink.textContent = 'Mes dossiers';
-        navLink.href = 'dossiers.html';
+      document.getElementById('header-profile-item').style.display = 'block';
 
-        const heroBtn = document.getElementById('hero-cta-btn');
-        heroBtn.textContent = 'Accéder à mes dossiers';
-        heroBtn.href = 'dossiers.html';
+      const isProcureur = user.grade === 'Procureur' || user.grade === 'Procureur de la République';
+      if (isProcureur || user.is_rh === true) {
+        document.getElementById('header-admin-item').style.display = 'block';
       }
+
+      const navLink = document.getElementById('nav-auth-link');
+      navLink.textContent = 'Mes dossiers';
+      navLink.href = 'dossiers.html';
+
+      const heroBtn = document.getElementById('hero-cta-btn');
+      heroBtn.textContent = 'Accéder à mes dossiers';
+      heroBtn.href = 'dossiers.html';
     }
 
     function loadProfileModal() {
@@ -313,7 +328,7 @@
       document.getElementById('profile-alert').style.display = 'none';
       document.getElementById('prof-firstname').value = user.first_name || user.firstName || (user.name ? user.name.split(' ')[0] : '');
       document.getElementById('prof-lastname').value = user.last_name || user.lastName || (user.name ? user.name.split(' ').slice(1).join(' ') : '');
-      
+
       const service = user.service || 'Civil';
       document.getElementById('prof-service').value = service;
       document.getElementById('prof-matricule').value = user.matricule || user.nigend || '';
