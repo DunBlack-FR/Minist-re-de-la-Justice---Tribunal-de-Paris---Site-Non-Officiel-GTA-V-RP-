@@ -154,9 +154,11 @@
                     <option value="">Sélectionnez un service</option>
                     <option value="Gendarmerie">Gendarmerie</option>
                     <option value="Police Nationale">Police Nationale</option>
+                    <option value="Police Municipale">Police Municipale</option>
                     <option value="Sapeurs-Pompiers">Sapeurs-Pompiers</option>
                     <option value="SAMU">SAMU</option>
                     <option value="Tribunal Judiciaire">Tribunal Judiciaire</option>
+                    <option value="Préfecture">Préfecture</option>
                   </select>
                 </div>
 
@@ -238,12 +240,14 @@
     const supabaseClient = window.appSupabase || null;
     const ACCOUNTS_KEY = 'essonneDemoAccounts';
 
-    const gradeCatalog = {
-      'Gendarmerie': ['Gendarme Adjoint Volontaire', 'Gendarme', 'Maréchal des logis-chef', 'Adjudant'],
-      'Police Nationale': ['Gardien de la paix', 'Brigadier', 'Brigadier-chef', 'Major'],
-      'Sapeurs-Pompiers': ['Sapeur', 'Caporal', 'Sergent', 'Adjudant'],
-      'SAMU': ['Assistant de régulation médicale', 'Ambulancier', 'Infirmier', 'Médecin régulateur'],
-      'Tribunal Judiciaire': ['Agent d’accueil', 'Greffier', 'Directeur des services de greffe', 'Magistrat']
+        const gradeCatalog = {
+      'Gendarmerie': ['Gendarme Adjoint Volontaire', 'Gendarme', 'Maréchal des logis-chef', 'Adjudant', 'Major', 'Lieutenant', 'Capitaine', 'Commandant'],
+      'Police Nationale': ['Gardien de la paix stagiaire', 'Gardien de la paix', 'Brigadier', 'Brigadier-chef', 'Major', 'Lieutenant', 'Capitaine', 'Commissaire'],
+      'Police Municipale': ['Gardien-brigadier', 'Brigadier-chef principal', 'Chef de service', 'Directeur de police municipale'],
+      'Sapeurs-Pompiers': ['Sapeur', 'Caporal', 'Caporal-chef', 'Sergent', 'Adjudant', 'Lieutenant', 'Capitaine', 'Commandant'],
+      'SAMU': ['Assistant de régulation médicale', 'Ambulancier', 'Infirmier', 'Médecin régulateur', 'Chef de service'],
+      'Tribunal Judiciaire': ['Agent d’accueil', 'Greffier', 'Directeur des services de greffe', 'Magistrat', 'Procureur', 'Président'],
+      'Préfecture': ['Agent administratif', 'Attaché de préfecture', 'Sous-préfet', 'Préfet']
     };
 
     const $ = id => document.getElementById(id);
