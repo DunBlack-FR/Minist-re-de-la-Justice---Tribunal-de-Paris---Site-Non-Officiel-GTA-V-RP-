@@ -1,457 +1,51 @@
-<!DOCTYPE html>
-<html lang="fr" data-fr-scheme="system">
+<!doctype html>
+<html lang="fr" data-fr-scheme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dossiers & Procédures - Portail État</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js"></script>
-  <style>
-    .hidden { display: none !important; }
-    .dossier-card { cursor: pointer; transition: background 0.15s; border: 1px solid #ddd; border-radius: 4px; padding: 1rem; margin-bottom: 0.75rem; background: #fff; }
-    .dossier-card:hover { background: #f6f6f6; }
-    .dossier-card.active { border-left: 4px solid #000091; background: #f0f0ff; }
-    .msg-box { border-left: 3px solid #000091; padding: 0.75rem 1rem; margin-bottom: 1rem; background: #f9f9f9; }
-    .msg-box.tribunal { border-left-color: #ce0500; background: #fff5f5; }
-    .stat-card { padding: 1rem; border-radius: 4px; background: #f6f6f6; text-align: center; border: 1px solid #e5e5e5; }
-    .stat-num { font-size: 1.5rem; font-weight: bold; color: #000091; }
-  </style>
-</head>
-<body>
-  <header role="banner" class="fr-header">
-    <div class="fr-header__body">
-      <div class="fr-container">
-        <div class="fr-header__body-row">
-          <div class="fr-header__brand fr-enlarge-link">
-            <div class="fr-header__brand-top">
-              <div class="fr-header__logo">
-                <p class="fr-logo">République<br>Française</p>
-              </div>
-            </div>
-            <div class="fr-header__service">
-              <p class="fr-header__service-title">Portail Interservices & Justice</p>
-              <p class="fr-header__service-tagline" id="user-banner">Chargement...</p>
-            </div>
-          </div>
-          <div class="fr-header__tools">
-            <div class="fr-header__tools-links">
-              <ul class="fr-btns-group">
-                <li><button id="btn-open-profile" class="fr-btn fr-btn--secondary fr-btn--sm">Mon Profil</button></li>
-                <li><button id="btn-logout" class="fr-btn fr-btn--tertiary fr-btn--sm">Déconnexion</button></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </header>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f5fe">
+<meta name="description" content="Gestion et suivi des dossiers du Portail Interservices & Justice.">
+<title>Mes dossiers — Portail Interservices &amp; Justice</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
+<style>
+:root{--navy:#142b4a;--blue:#000091;--red:#e1000f;--ink:#202832;--muted:#667383;--line:#d9e0e7;--paper:#fff;--wash:#f2f5f7;--green:#18753c;--amber:#8a4b08;--serif:Georgia,'Times New Roman',serif}*{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink)}.topline{height:6px;background:linear-gradient(90deg,var(--blue) 0 58%,#fff 58% 67%,var(--red) 67%)}.page{max-width:1180px;margin:auto;padding:2.2rem 1.2rem 5rem}.header{background:white;border-bottom:1px solid var(--line)}.brandrow{max-width:1180px;margin:auto;min-height:76px;padding:.8rem 1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{display:flex;align-items:center;gap:.85rem;text-decoration:none;color:var(--navy)}.seal{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--blue);color:var(--blue);font-weight:900;font-size:.8rem;letter-spacing:-.05em}.brand b{font:700 1.02rem var(--serif);display:block}.brand small{display:block;color:var(--muted);font-size:.75rem}.head-actions{display:flex;align-items:center;gap:.75rem}.user-chip{border-left:1px solid var(--line);padding-left:.8rem;font-size:.86rem}.user-chip strong,.user-chip small{display:block}.user-chip small{color:var(--muted)}.eyebrow{color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;margin:0 0 .55rem}.title-row{display:flex;align-items:end;justify-content:space-between;gap:1.5rem;margin:1.2rem 0 1.7rem}.title-row h1{font:500 clamp(2.2rem,5vw,3.5rem)/1.05 var(--serif);letter-spacing:-.035em;color:var(--navy);margin:.2rem 0 .65rem}.title-row p{margin:0;color:var(--muted);max-width:660px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin:1.3rem 0 1.5rem}.stat{background:white;border:1px solid var(--line);padding:1rem 1.1rem;position:relative;overflow:hidden}.stat:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--blue)}.stat span{display:block;color:var(--muted);font-size:.82rem}.stat strong{display:block;font:600 1.85rem var(--serif);color:var(--navy);margin-top:.15rem}.toolbar{background:white;border:1px solid var(--line);padding:1rem;display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap}.filters{display:grid;grid-template-columns:minmax(190px,1.5fr) repeat(2,minmax(150px,1fr));gap:.75rem;flex:1;max-width:760px}.filters .fr-input-group{margin:0}.filters label{font-size:.8rem}.list-card{background:white;border:1px solid var(--line);border-top:0}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:.85rem 1rem;border-bottom:1px solid var(--line);vertical-align:middle}th{background:#f7f8fa;color:#475568;text-transform:uppercase;font-size:.7rem;letter-spacing:.07em}td{font-size:.88rem}tbody tr:hover{background:#fafbff}.dossier-id{font-weight:750;color:var(--blue)}.subline{display:block;color:var(--muted);font-size:.78rem;margin-top:.2rem}.badge{display:inline-flex;align-items:center;border-radius:2px;background:#e3e3fd;color:#000091;padding:.2rem .5rem;font-size:.73rem;font-weight:750}.badge.urgent{background:#fff0e8;color:#b34000}.badge.wait{background:#fff4cc;color:#6a4b00}.badge.ok{background:#b8fec9;color:#18753c}.badge.done{background:#e5e5e5;color:#3a3a3a}.empty{padding:3rem 1rem;text-align:center;color:var(--muted)}.notice{padding:.8rem 1rem;background:#e8edff;border-left:3px solid var(--blue);font-size:.84rem;margin:0}.modal-backdrop{position:fixed;inset:0;background:rgba(16,31,49,.52);z-index:20;display:grid;place-items:center;padding:1rem}.modal-backdrop[hidden]{display:none}.modal{background:#fff;width:min(760px,100%);max-height:min(92vh,900px);overflow:auto;box-shadow:0 20px 60px #11223b4d}.modal-head{display:flex;justify-content:space-between;align-items:start;padding:1.25rem 1.4rem;border-bottom:1px solid var(--line);position:sticky;top:0;background:white;z-index:1}.modal-head h2{font:500 1.65rem var(--serif);margin:0;color:var(--navy)}.modal-body{padding:1.3rem 1.4rem}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.15rem 1rem}.form-grid .wide{grid-column:1/-1}.modal-actions{display:flex;gap:.65rem;justify-content:flex-end;margin-top:1rem;flex-wrap:wrap}.detail-summary{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;background:#f7f8fa;padding:1rem;margin-bottom:1rem}.detail-summary dt{color:var(--muted);font-size:.75rem}.detail-summary dd{margin:.15rem 0 0;font-weight:650}.message-list{display:grid;gap:.7rem;margin:1rem 0}.message{border:1px solid var(--line);padding:.85rem 1rem;background:white}.message.mine{border-left:3px solid var(--blue)}.message-meta{display:flex;justify-content:space-between;gap:1rem;color:var(--muted);font-size:.76rem;margin-bottom:.45rem}.message p{white-space:pre-wrap;margin:.3rem 0}.attachment-list{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.55rem}.attachment{font-size:.78rem;color:var(--blue);overflow-wrap:anywhere}.detail-tools{border-top:1px solid var(--line);margin-top:1.2rem;padding-top:1rem}.detail-tools h3{font:600 1.16rem var(--serif);margin:0 0 .7rem}.status-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.65rem}.banner{margin-bottom:1rem;padding:.85rem 1rem;background:#fff8e5;border-left:3px solid #b34000;font-size:.86rem}.banner[hidden]{display:none}.foot{max-width:1180px;margin:auto;padding:1.4rem 1.2rem 2rem;border-top:1px solid var(--line);color:var(--muted);font-size:.78rem;display:flex;justify-content:space-between;gap:1rem}.civil-only[hidden]{display:none}@media(max-width:760px){.page{padding:1.5rem .8rem 3rem}.brandrow{padding:.7rem .8rem}.title-row{align-items:start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr}.toolbar{align-items:stretch}.toolbar>.fr-btn{width:100%}.form-grid,.detail-summary{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.user-chip{display:none}.foot{flex-direction:column}}
+</style></head>
+<body><div class="topline" aria-hidden="true"></div>
+<header class="header"><div class="brandrow"><a class="brand" href="index.html"><span class="seal" aria-hidden="true">IJ</span><span><b>Portail Interservices &amp; Justice</b><small>Suivi partagé des dossiers</small></span></a><div class="head-actions"><div class="user-chip"><strong id="header-name">Espace connecté</strong><small id="header-role">Profil</small></div><a class="fr-btn fr-btn--tertiary" href="index.html">Accueil</a><button class="fr-btn fr-btn--tertiary" id="logout" type="button">Déconnexion</button></div></div></header>
+<main class="page"><div class="title-row"><div><p class="eyebrow">Espace interservices · Accès sécurisé à configurer</p><h1>Mes dossiers</h1><p id="intro">Un suivi commun pour les échanges entre les services, le tribunal et les personnes concernées.</p></div><button class="fr-btn civil-only" id="new-dossier" type="button">Créer un dossier</button></div>
+<div class="banner" id="demo-warning" hidden><strong>Mode démonstration.</strong> Aucune session n’a été trouvée. Connectez-vous pour retrouver votre profil. Les dossiers de démonstration restent stockés dans ce navigateur.</div>
+<section class="stats" aria-label="Statistiques des dossiers"><article class="stat"><span>Total des dossiers</span><strong id="stat-total">0</strong></article><article class="stat"><span>À traiter</span><strong id="stat-open">0</strong></article><article class="stat"><span>En cours</span><strong id="stat-progress">0</strong></article><article class="stat"><span>Clôturés</span><strong id="stat-closed">0</strong></article></section>
+<section class="toolbar" aria-label="Filtres des dossiers"><div class="filters"><div class="fr-input-group"><label class="fr-label" for="search">Rechercher</label><input class="fr-input" id="search" type="search" placeholder="Référence, objet, demandeur…"></div><div class="fr-input-group"><label class="fr-label" for="filter-status">Statut</label><select class="fr-select" id="filter-status"><option value="">Tous les statuts</option><option value="nouveau">Nouveau</option><option value="en_cours">En cours</option><option value="en_attente">En attente</option><option value="cloture">Clôturé</option><option value="refuse">Refusé</option></select></div><div class="fr-input-group"><label class="fr-label" for="filter-type">Profil</label><select class="fr-select" id="filter-type"><option value="">Tous les profils</option><option value="civil">Civils</option><option value="agent">Services de l’État</option><option value="tribunal">Tribunal judiciaire</option></select></div></div><button class="fr-btn fr-btn--secondary" id="refresh" type="button">Actualiser</button></section>
+<section class="list-card" aria-label="Liste des dossiers"><p class="notice" id="visibility-note">Les dossiers visibles dépendent des droits d’accès configurés par l’administration.</p><div class="table-wrap"><table><thead><tr><th>Référence / objet</th><th>Demandeur</th><th>Origine</th><th>Urgence</th><th>Statut</th><th>Dernière activité</th><th><span class="fr-sr-only">Action</span></th></tr></thead><tbody id="dossier-rows"></tbody></table></div><div id="empty-state" class="empty" hidden><strong>Aucun dossier à afficher.</strong><br><span>Modifiez vos filtres ou créez une nouvelle demande.</span></div></section>
+</main><footer class="foot"><span>Portail Interservices &amp; Justice · Espace de démonstration</span><span>Ne transmettez aucune donnée sensible dans un environnement non homologué.</span></footer>
 
-  <main class="fr-container fr-my-4w">
-    <!-- STATISTIQUES -->
-    <div class="fr-grid-row fr-grid-row--gutters fr-mb-3w">
-      <div class="fr-col-3"><div class="stat-card"><div class="stat-num" id="stat-total">0</div><div>Total dossiers</div></div></div>
-      <div class="fr-col-3"><div class="stat-card"><div class="stat-num" id="stat-attente">0</div><div>En attente</div></div></div>
-      <div class="fr-col-3"><div class="stat-card"><div class="stat-num" id="stat-instruction">0</div><div>En instruction</div></div></div>
-      <div class="fr-col-3"><div class="stat-card"><div class="stat-num" id="stat-cloture">0</div><div>Clôturés / Validés</div></div></div>
-    </div>
-
-    <!-- PROFIL (MODIFICATION GRADE / MATRICULE) -->
-    <div id="profile-card" class="fr-card fr-p-3w fr-mb-4w hidden">
-      <h2 class="fr-h5">Modifier mon profil</h2>
-      <form id="profile-form" class="fr-grid-row fr-grid-row--gutters">
-        <div class="fr-col-5" id="prof-grade-group">
-          <label class="fr-label" for="prof-grade">Grade / Fonction</label>
-          <select class="fr-select" id="prof-grade"></select>
-        </div>
-        <div class="fr-col-4" id="prof-mat-group">
-          <label class="fr-label" for="prof-matricule">Matricule / NIGEND</label>
-          <input class="fr-input" type="text" id="prof-matricule">
-        </div>
-        <div class="fr-col-3 fr-mt-4w">
-          <button type="submit" class="fr-btn">Enregistrer</button>
-          <button type="button" id="btn-close-profile" class="fr-btn fr-btn--tertiary">Fermer</button>
-        </div>
-      </form>
-    </div>
-
-    <!-- BARRE D'ACTIONS & FILTRES -->
-    <div class="fr-grid-row fr-grid-row--gutters fr-mb-3w fr-grid-row--middle">
-      <div class="fr-col-3">
-        <button id="btn-new-dossier" class="fr-btn">+ Nouveau dossier</button>
-      </div>
-      <div class="fr-col-3">
-        <input class="fr-input" type="search" id="filter-search" placeholder="Rechercher réf, objet, auteur...">
-      </div>
-      <div class="fr-col-2">
-        <select class="fr-select" id="filter-status">
-          <option value="">Tous les statuts</option>
-          <option value="En attente">En attente</option>
-          <option value="En instruction">En instruction</option>
-          <option value="Validé">Validé</option>
-          <option value="Clôturé">Clôturé</option>
-        </select>
-      </div>
-      <div class="fr-col-2">
-        <select class="fr-select" id="filter-service">
-          <option value="">Tous services</option>
-          <option value="Gendarmerie Nationale">Gendarmerie Nationale</option>
-          <option value="Police Nationale">Police Nationale</option>
-          <option value="Police Municipale">Police Municipale</option>
-          <option value="Sapeurs-Pompiers">Sapeurs-Pompiers</option>
-          <option value="SAMU">SAMU</option>
-          <option value="Préfecture">Préfecture</option>
-          <option value="Civil">Civils / Citoyens</option>
-        </select>
-      </div>
-      <div class="fr-col-2">
-        <button id="btn-refresh" class="fr-btn fr-btn--secondary">Actualiser</button>
-      </div>
-    </div>
-
-    <!-- CRÉER UN DOSSIER -->
-    <div id="create-dossier-card" class="fr-card fr-p-3w fr-mb-4w hidden">
-      <h2 class="fr-h5">Transmettre un nouveau dossier</h2>
-      <form id="create-dossier-form">
-        <div class="fr-grid-row fr-grid-row--gutters">
-          <div class="fr-col-8">
-            <div class="fr-input-group">
-              <label class="fr-label" for="dossier-objet">Objet du dossier</label>
-              <input class="fr-input" type="text" id="dossier-objet" required>
-            </div>
-          </div>
-          <div class="fr-col-4">
-            <div class="fr-select-group">
-              <label class="fr-label" for="dossier-urgence">Niveau d'urgence</label>
-              <select class="fr-select" id="dossier-urgence">
-                <option value="Normal" selected>Normal</option>
-                <option value="Urgent">Urgent</option>
-                <option value="Très urgent">Très urgent</option>
-              </select>
-            </div>
-          </div>
-        </div>
-        <div class="fr-input-group">
-          <label class="fr-label" for="dossier-texte">Exposé des faits / Procédure</label>
-          <textarea class="fr-input" id="dossier-texte" rows="4" required></textarea>
-        </div>
-        <div class="fr-input-group">
-          <label class="fr-label" for="dossier-files">Pièces jointes (PDF, images...)</label>
-          <input class="fr-upload" type="file" id="dossier-files" multiple>
-        </div>
-        <button type="submit" class="fr-btn">Envoyer le dossier</button>
-        <button type="button" id="btn-cancel-create" class="fr-btn fr-btn--tertiary">Annuler</button>
-      </form>
-    </div>
-
-    <!-- LISTE & DÉTAIL -->
-    <div class="fr-grid-row fr-grid-row--gutters">
-      <div class="fr-col-5">
-        <h2 class="fr-h6">Liste des dossiers</h2>
-        <div id="dossiers-list"></div>
-      </div>
-
-      <div class="fr-col-7">
-        <div id="dossier-detail" class="fr-card fr-p-3w hidden">
-          <div class="fr-grid-row fr-grid-row--middle fr-mb-2w">
-            <div class="fr-col">
-              <span class="fr-badge fr-badge--info" id="det-ref"></span>
-              <span class="fr-badge fr-badge--purple-glycine" id="det-status"></span>
-              <span class="fr-badge fr-badge--warning" id="det-urgence"></span>
-            </div>
-          </div>
-          <h2 class="fr-h4" id="det-objet"></h2>
-          <p class="fr-text--sm fr-text--mention-grey" id="det-meta"></p>
-          <p id="det-texte" style="white-space: pre-wrap;"></p>
-          <div id="det-files" class="fr-mb-3w"></div>
-
-          <!-- ACTIONS TRIBUNAL -->
-          <div id="tribunal-actions" class="fr-mb-3w hidden">
-            <hr>
-            <p class="fr-text--bold fr-mb-1w">Décision / Statut (Tribunal) :</p>
-            <button class="fr-btn fr-btn--sm status-btn" data-status="En instruction">En instruction</button>
-            <button class="fr-btn fr-btn--sm fr-btn--secondary status-btn" data-status="Validé">Valider</button>
-            <button class="fr-btn fr-btn--sm fr-btn--tertiary status-btn" data-status="Clôturé">Clôturer</button>
-          </div>
-
-          <hr>
-          <h3 class="fr-h6">Échanges & Réponses</h3>
-          <div id="det-messages" class="fr-mb-3w"></div>
-
-          <form id="reply-form">
-            <div class="fr-input-group">
-              <label class="fr-label" for="reply-text">Ajouter une réponse / pièce complémentaire</label>
-              <textarea class="fr-input" id="reply-text" rows="3" required></textarea>
-            </div>
-            <div class="fr-input-group">
-              <input class="fr-upload" type="file" id="reply-files" multiple>
-            </div>
-            <button type="submit" class="fr-btn fr-btn--sm">Envoyer la réponse</button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <script>
-    const GRADES_BY_SERVICE = {
-      "Gendarmerie Nationale": ["Gendarme adjoint volontaire", "Élève-gendarme", "Gendarme", "Maréchal des logis-chef", "Adjudant", "Adjudant-chef", "Major", "Lieutenant", "Capitaine", "Commandant", "Lieutenant-colonel", "Colonel"],
-      "Police Nationale": ["Gardien de la paix stagiaire", "Gardien de la paix", "Brigadier", "Brigadier-chef", "Major", "Lieutenant de police", "Capitaine de police", "Commandant de police", "Commissaire de police"],
-      "Police Municipale": ["Gardien-brigadier", "Brigadier-chef principal", "Chef de service de PM", "Directeur de PM"],
-      "Sapeurs-Pompiers": ["Sapeur", "Caporal", "Caporal-chef", "Sergent", "Sergent-chef", "Adjudant", "Adjudant-chef", "Lieutenant", "Capitaine", "Commandant"],
-      "SAMU": ["Ambulancier", "Infirmier(ère)", "Médecin urgentiste", "Médecin régulateur", "Chef de service"],
-      "Préfecture": ["Agent administratif", "Secrétaire administratif", "Attaché", "Sous-préfet", "Préfet"],
-      "Tribunal judiciaire": ["Greffier", "Greffier en chef", "Substitut du procureur", "Procureur de la République", "Juge d'instruction", "Juge / Magistrat", "Président du Tribunal"]
-    };
-
-    const user = JSON.parse(localStorage.getItem('currentUser'));
-    if (!user) window.location.href = 'connexion.html';
-
-    const isTribunal = user.service === 'Tribunal judiciaire';
-    const isCivil = user.type === 'particulier' || user.service === 'Civil';
-    let allDossiers = [];
-    let currentDossierId = null;
-
-    function updateBanner() {
-      if (isCivil) {
-        document.getElementById('user-banner').textContent = `${user.first_name} ${user.last_name} — Espace Citoyen`;
-      } else {
-        document.getElementById('user-banner').textContent = `${user.grade || ''} ${user.first_name} ${user.last_name} — ${user.service} (Mat. ${user.matricule || 'N/A'})`;
-      }
-    }
-    updateBanner();
-
-    document.getElementById('btn-logout').addEventListener('click', () => {
-      localStorage.removeItem('currentUser');
-      window.location.href = 'connexion.html';
-    });
-
-    // Gestion Profil
-    document.getElementById('btn-open-profile').addEventListener('click', () => {
-      if (isCivil) {
-        alert("Compte Citoyen : vous n'avez pas de grade ou de matricule à modifier.");
-        return;
-      }
-      const grades = GRADES_BY_SERVICE[user.service] || ["Agent"];
-      const sel = document.getElementById('prof-grade');
-      sel.innerHTML = '';
-      grades.forEach(g => {
-        const opt = document.createElement('option');
-        opt.value = g;
-        opt.textContent = g;
-        if (g === user.grade) opt.selected = true;
-        sel.appendChild(opt);
-      });
-      document.getElementById('prof-matricule').value = user.matricule || '';
-      document.getElementById('profile-card').classList.remove('hidden');
-    });
-
-    document.getElementById('btn-close-profile').addEventListener('click', () => {
-      document.getElementById('profile-card').classList.add('hidden');
-    });
-
-    document.getElementById('profile-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const newGrade = document.getElementById('prof-grade').value;
-      const newMat = document.getElementById('prof-matricule').value.trim();
-
-      const { data, error } = await supabaseClient
-        .from('accounts')
-        .update({ grade: newGrade, matricule: newMat })
-        .eq('id', user.id)
-        .select()
-        .single();
-
-      if (!error && data) {
-        Object.assign(user, data);
-        localStorage.setItem('currentUser', JSON.stringify(user));
-        updateBanner();
-        document.getElementById('profile-card').classList.add('hidden');
-      }
-    });
-
-    // Création dossier
-    document.getElementById('btn-new-dossier').addEventListener('click', () => {
-      document.getElementById('create-dossier-card').classList.remove('hidden');
-    });
-    document.getElementById('btn-cancel-create').addEventListener('click', () => {
-      document.getElementById('create-dossier-card').classList.add('hidden');
-    });
-
-    async function readFilesAsBase64(fileList) {
-      const files = [];
-      for (const file of fileList) {
-        const base64 = await new Promise((resolve) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(reader.result);
-          reader.readAsDataURL(file);
-        });
-        files.push({ name: file.name, type: file.type, data: base64 });
-      }
-      return files;
-    }
-
-    document.getElementById('create-dossier-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const files = await readFilesAsBase64(document.getElementById('dossier-files').files);
-      const ref = 'DOS-' + Date.now().toString().slice(-6);
-
-      await supabaseClient.from('dossiers').insert([{
-        reference: ref,
-        objet: document.getElementById('dossier-objet').value.trim(),
-        texte: document.getElementById('dossier-texte').value.trim(),
-        urgence: document.getElementById('dossier-urgence').value,
-        service: user.service,
-        author_name: `${user.first_name} ${user.last_name}`,
-        author_grade: user.grade || '',
-        author_email: user.email,
-        status: 'En attente',
-        attachments: files
-      }]);
-
-      e.target.reset();
-      document.getElementById('create-dossier-card').classList.add('hidden');
-      loadDossiers();
-    });
-
-    // Chargement & Filtres
-    async function loadDossiers() {
-      let query = supabaseClient
-        .from('dossiers')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (isCivil) {
-        query = query.eq('author_email', user.email);
-      }
-
-      const { data, error } = await query;
-      if (!error) {
-        allDossiers = data || [];
-        updateStats();
-        renderList();
-      }
-    }
-
-    function updateStats() {
-      document.getElementById('stat-total').textContent = allDossiers.length;
-      document.getElementById('stat-attente').textContent = allDossiers.filter(d => d.status === 'En attente').length;
-      document.getElementById('stat-instruction').textContent = allDossiers.filter(d => d.status === 'En instruction').length;
-      document.getElementById('stat-cloture').textContent = allDossiers.filter(d => d.status === 'Clôturé' || d.status === 'Validé').length;
-    }
-
-    function renderList() {
-      const search = document.getElementById('filter-search').value.toLowerCase();
-      const status = document.getElementById('filter-status').value;
-      const service = document.getElementById('filter-service').value;
-
-      const filtered = allDossiers.filter(d => {
-        const matchSearch = !search || d.objet.toLowerCase().includes(search) || d.reference.toLowerCase().includes(search) || d.author_name.toLowerCase().includes(search);
-        const matchStatus = !status || d.status === status;
-        const matchService = !service || d.service === service;
-        return matchSearch && matchStatus && matchService;
-      });
-
-      const container = document.getElementById('dossiers-list');
-      container.innerHTML = filtered.length ? '' : '<p class="fr-text--sm">Aucun dossier trouvé.</p>';
-
-      filtered.forEach(d => {
-        const div = document.createElement('div');
-        div.className = `dossier-card ${d.id === currentDossierId ? 'active' : ''}`;
-        div.innerHTML = `
-          <div class="fr-text--xs fr-text--mention-grey">${d.reference} • ${d.service} • <strong>${d.urgence || 'Normal'}</strong></div>
-          <div class="fr-text--bold">${d.objet}</div>
-          <div class="fr-text--xs">Par ${d.author_grade ? d.author_grade + ' ' : ''}${d.author_name} — <span class="fr-badge fr-badge--sm">${d.status}</span></div>
-        `;
-        div.addEventListener('click', () => openDossier(d.id));
-        container.appendChild(div);
-      });
-    }
-
-    async function openDossier(id) {
-      currentDossierId = id;
-      renderList();
-      const d = allDossiers.find(x => x.id === id);
-      if (!d) return;
-
-      document.getElementById('dossier-detail').classList.remove('hidden');
-      document.getElementById('det-ref').textContent = d.reference;
-      document.getElementById('det-status').textContent = d.status;
-      document.getElementById('det-urgence').textContent = d.urgence || 'Normal';
-      document.getElementById('det-objet').textContent = d.objet;
-      document.getElementById('det-meta').textContent = `Transmis par ${d.author_grade ? d.author_grade + ' ' : ''}${d.author_name} (${d.service}) le ${new Date(d.created_at).toLocaleString('fr-FR')}`;
-      document.getElementById('det-texte').textContent = d.texte;
-
-      const filesDiv = document.getElementById('det-files');
-      filesDiv.innerHTML = '';
-      (d.attachments || []).forEach(f => {
-        const a = document.createElement('a');
-        a.href = f.data;
-        a.download = f.name;
-        a.className = 'fr-link fr-mr-2w';
-        a.textContent = `📎 ${f.name}`;
-        filesDiv.appendChild(a);
-      });
-
-      document.getElementById('tribunal-actions').classList.toggle('hidden', !isTribunal);
-
-      const { data: msgs } = await supabaseClient
-        .from('dossier_messages')
-        .select('*')
-        .eq('dossier_id', id)
-        .order('created_at', { ascending: true });
-
-      const msgDiv = document.getElementById('det-messages');
-      msgDiv.innerHTML = (msgs && msgs.length) ? '' : '<p class="fr-text--sm">Aucun échange pour le moment.</p>';
-      (msgs || []).forEach(m => {
-        const box = document.createElement('div');
-        box.className = `msg-box ${m.is_tribunal ? 'tribunal' : ''}`;
-        let filesHtml = (m.attachments || []).map(f => `<br><a href="${f.data}" download="${f.name}" class="fr-link fr-text--xs">📎 ${f.name}</a>`).join('');
-        box.innerHTML = `
-          <div class="fr-text--xs fr-text--bold">${m.author_grade ? m.author_grade + ' ' : ''}${m.author_name} (${m.service}) — ${new Date(m.created_at).toLocaleString('fr-FR')}</div>
-          <div class="fr-text--sm" style="white-space: pre-wrap;">${m.text}</div>
-          ${filesHtml}
-        `;
-        msgDiv.appendChild(box);
-      });
-    }
-
-    document.querySelectorAll('.status-btn').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        if (!currentDossierId || !isTribunal) return;
-        const newStatus = btn.getAttribute('data-status');
-        await supabaseClient.from('dossiers').update({ status: newStatus }).eq('id', currentDossierId);
-        await loadDossiers();
-        openDossier(currentDossierId);
-      });
-    });
-
-    document.getElementById('reply-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!currentDossierId) return;
-      const files = await readFilesAsBase64(document.getElementById('reply-files').files);
-
-      await supabaseClient.from('dossier_messages').insert([{
-        dossier_id: currentDossierId,
-        author_name: `${user.first_name} ${user.last_name}`,
-        author_grade: user.grade || '',
-        service: user.service,
-        is_tribunal: isTribunal,
-        text: document.getElementById('reply-text').value.trim(),
-        attachments: files
-      }]);
-
-      e.target.reset();
-      openDossier(currentDossierId);
-    });
-
-    document.getElementById('btn-refresh').addEventListener('click', loadDossiers);
-    document.getElementById('filter-search').addEventListener('input', renderList);
-    document.getElementById('filter-status').addEventListener('change', renderList);
-    document.getElementById('filter-service').addEventListener('change', renderList);
-
-    loadDossiers();
-  </script>
-  <script type="module" src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.module.min.js"></script>
-</body>
-</html>
+<div class="modal-backdrop" id="profile-modal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="profile-title"><header class="modal-head"><div><p class="eyebrow">Mon espace</p><h2 id="profile-title">Compléter mon profil</h2></div><button class="fr-btn fr-btn--tertiary-no-outline" data-close="profile-modal" aria-label="Fermer" type="button">✕</button></header><form id="profile-form" class="modal-body"><p>Précisez vos informations professionnelles pour faciliter le traitement de vos dossiers.</p><div class="form-grid"><div class="fr-input-group"><label class="fr-label" for="profile-grade">Grade</label><input class="fr-input" id="profile-grade" autocomplete="organization-title"></div><div class="fr-input-group"><label class="fr-label" for="profile-matricule">Matricule / identifiant professionnel</label><input class="fr-input" id="profile-matricule" autocomplete="off"></div></div><div class="modal-actions"><button class="fr-btn fr-btn--secondary" data-close="profile-modal" type="button">Annuler</button><button class="fr-btn" type="submit">Enregistrer le profil</button></div><p class="account-message" id="profile-message" role="status" aria-live="polite"></p></form></section></div>
+<div class="modal-backdrop" id="create-modal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="create-title"><header class="modal-head"><div><p class="eyebrow">Nouvelle demande</p><h2 id="create-title">Créer un dossier</h2></div><button class="fr-btn fr-btn--tertiary-no-outline" data-close="create-modal" aria-label="Fermer" type="button">✕</button></header><form id="create-form" class="modal-body"><div class="form-grid"><div class="fr-input-group wide"><label class="fr-label" for="case-subject">Objet du dossier</label><input class="fr-input" id="case-subject" maxlength="180" required></div><div class="fr-input-group"><label class="fr-label" for="case-category">Catégorie</label><select class="fr-select" id="case-category" required><option value="">Sélectionnez une catégorie</option><option>Affaires familiales</option><option>État civil</option><option>Demande de document</option><option>Signalement / information</option><option>Autre démarche</option></select></div><div class="fr-input-group"><label class="fr-label" for="case-urgency">Niveau d’urgence</label><select class="fr-select" id="case-urgency"><option value="normale">Normale</option><option value="prioritaire">Prioritaire</option><option value="urgente">Urgente</option></select><p class="fr-hint-text">Une urgence déclarée ne vaut pas décision de traitement prioritaire.</p></div><div class="fr-input-group wide"><label class="fr-label" for="case-description">Description</label><textarea class="fr-input" id="case-description" rows="5" maxlength="5000" required></textarea></div><div class="fr-input-group wide"><label class="fr-label" for="case-files">Pièces jointes</label><input class="fr-input" id="case-files" type="file" multiple><p class="fr-hint-text">Pièces converties en base64 et stockées localement dans cette démo. Maximum 1,5 Mo par fichier.</p></div></div><div class="modal-actions"><button class="fr-btn fr-btn--secondary" data-close="create-modal" type="button">Annuler</button><button class="fr-btn" type="submit">Transmettre le dossier</button></div><p class="account-message" id="create-message" role="status" aria-live="polite"></p></form></section></div>
+<div class="modal-backdrop" id="detail-modal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="detail-title"><header class="modal-head"><div><p class="eyebrow" id="detail-ref">Dossier</p><h2 id="detail-title">Détail du dossier</h2></div><button class="fr-btn fr-btn--tertiary-no-outline" data-close="detail-modal" aria-label="Fermer" type="button">✕</button></header><div class="modal-body" id="detail-body"></div></section></div>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), KEY='interservicesDossiers', esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), iso=()=>new Date().toISOString(), id=()=>crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2,9)}`;
+let user=null,activeId=null;try{user=JSON.parse(localStorage.getItem('currentUser')||'null')}catch{}if(!user){try{const mail=localStorage.getItem('essonneDemoSession'),accounts=JSON.parse(localStorage.getItem('essonneDemoAccounts')||'[]');user=accounts.find(a=>a.email===mail)||null}catch{}}
+function roleOf(u){if(!u)return'civil';const t=(u.type||u.accountType||'').toLowerCase();if(t==='tribunal'||(u.service||'').toLowerCase().includes('tribunal'))return'tribunal';if(t==='state'||t==='agent'||t.includes('état'))return'agent';return'civil'}
+const role=roleOf(user),name=()=>user?([user.firstName,user.lastName].filter(Boolean).join(' ')||user.name||user.email||'Compte'): 'Visiteur';
+$('header-name').textContent=name();$('header-role').textContent=role==='civil'?'Civil / Particulier':role==='agent'?`Agent · ${user?.service||'Service de l’État'}`:'Tribunal judiciaire';$('demo-warning').hidden=!!user;
+if(role==='civil'){$('new-dossier').hidden=!user;$('intro').textContent='Déposez et suivez vos demandes, échangez avec les services concernés et gardez vos pièces au même endroit.'}else if(role==='agent'){$('new-dossier').hidden=true;$('intro').textContent=`Vue professionnelle des dossiers partagés avec votre service${user?.service?` (${user.service})`:''}.`;$('visibility-note').textContent='En production, la visibilité doit être limitée par service et selon les habilitations.'}else{$('new-dossier').hidden=true;$('intro').textContent='Espace d’instruction : consultez les demandes et mettez à jour leur état de traitement.'}
+function getCases(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[]}catch{return[]}}function saveCases(a){localStorage.setItem(KEY,JSON.stringify(a));if(window.appSupabase){window.appSupabase.from('dossiers').upsert(a.map(toRow),{onConflict:'id'}).then(({error})=>{if(error)console.info('Synchronisation Supabase des dossiers indisponible; copie locale conservée.',error.message)})}}
+function toRow(d){return{id:d.id,reference:d.reference,subject:d.subject,category:d.category,description:d.description,urgency:d.urgency,status:d.status,profile_type:d.profileType,requester:d.requester,requester_email:d.requesterEmail,service:d.service,attachments:d.attachments,messages:d.messages,created_at:d.createdAt,updated_at:d.updatedAt}}
+async function syncRemote(){if(!window.appSupabase)return;try{const {data,error}=await window.appSupabase.from('dossiers').select('*').order('created_at',{ascending:false});if(error)throw error;if(Array.isArray(data)&&data.length){const local=getCases(),map=new Map(local.map(x=>[x.id,x]));for(const r of data){map.set(r.id,{id:r.id,reference:r.reference,subject:r.subject,category:r.category,description:r.description,urgency:r.urgency,status:r.status,profileType:r.profile_type,requester:r.requester,requesterEmail:r.requester_email,service:r.service,attachments:r.attachments||[],messages:r.messages||[],createdAt:r.created_at,updatedAt:r.updated_at})}localStorage.setItem(KEY,JSON.stringify([...map.values()]))}render()}catch(e){console.info('Lecture Supabase indisponible; données locales affichées.',e.message)}}
+function statusLabel(s){return({nouveau:'Nouveau',en_cours:'En cours',en_attente:'En attente',cloture:'Clôturé',refuse:'Refusé'})[s]||s}function statusClass(s){return({nouveau:'',en_cours:'ok',en_attente:'wait',cloture:'done',refuse:'done'})[s]||''}function fmt(v){try{return new Date(v).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'})}catch{return'—'}}function visibleCases(){let all=getCases();if(role==='civil'&&user)all=all.filter(d=>d.requesterEmail===user.email);if(role==='agent'&&user?.service)all=all.filter(d=>!d.service||d.service===user.service);const q=$('search').value.toLocaleLowerCase('fr').trim(),st=$('filter-status').value,ft=$('filter-type').value;return all.filter(d=>(!q||[d.reference,d.subject,d.requester,d.category].join(' ').toLocaleLowerCase('fr').includes(q))&&(!st||d.status===st)&&(!ft||d.profileType===ft)).sort((a,b)=>new Date(b.updatedAt)-new Date(a.updatedAt))}
+function render(){const all=role==='civil'&&user?getCases().filter(d=>d.requesterEmail===user.email):role==='agent'&&user?.service?getCases().filter(d=>!d.service||d.service===user.service):getCases();$('stat-total').textContent=all.length;$('stat-open').textContent=all.filter(x=>['nouveau','en_attente'].includes(x.status)).length;$('stat-progress').textContent=all.filter(x=>x.status==='en_cours').length;$('stat-closed').textContent=all.filter(x=>['cloture','refuse'].includes(x.status)).length;const rows=visibleCases();$('empty-state').hidden=rows.length>0;$('dossier-rows').innerHTML=rows.map(d=>`<tr><td><span class="dossier-id">${esc(d.reference)}</span><span class="subline">${esc(d.subject)}</span></td><td>${esc(d.requester||'—')}</td><td>${esc(d.profileType==='civil'?'Civil / Particulier':d.profileType==='agent'?'Services de l’État':'Tribunal judiciaire')}</td><td><span class="badge ${d.urgency==='urgente'?'urgent':''}">${esc(d.urgency==='urgente'?'Urgente':d.urgency==='prioritaire'?'Prioritaire':'Normale')}</span></td><td><span class="badge ${statusClass(d.status)}">${esc(statusLabel(d.status))}</span></td><td>${esc(fmt(d.updatedAt))}</td><td><button class="fr-btn fr-btn--sm fr-btn--secondary" data-open="${esc(d.id)}" type="button">Ouvrir</button></td></tr>`).join('')}
+function openModal(id){$(id).hidden=false;document.body.style.overflow='hidden';$(id).querySelector('button, input, select, textarea')?.focus()}function closeModal(el){el.hidden=true;if(!document.querySelector('.modal-backdrop:not([hidden])'))document.body.style.overflow=''}document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal($(b.dataset.close))));document.querySelectorAll('.modal-backdrop').forEach(b=>b.addEventListener('click',e=>{if(e.target===b)closeModal(b)}));document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-backdrop:not([hidden])').forEach(closeModal)});
+$('logout').addEventListener('click',async()=>{localStorage.removeItem('currentUser');localStorage.removeItem('essonneDemoSession');if(window.appSupabase)await window.appSupabase.auth.signOut();location.href='connexion.html'});
+if(role==='agent'||role==='tribunal'){$('profile-grade').value=user?.grade||'';$('profile-matricule').value=user?.stateIdentifier||user?.matricule||'';openModal('profile-modal')}
+$('profile-form').addEventListener('submit',e=>{e.preventDefault();user=user||{};user.grade=$('profile-grade').value.trim();user.stateIdentifier=$('profile-matricule').value.trim();user.matricule=user.stateIdentifier;localStorage.setItem('currentUser',JSON.stringify(user));$('header-name').textContent=name();closeModal($('profile-modal'));$('profile-message').textContent='Profil enregistré.'});
+$('new-dossier').addEventListener('click',()=>openModal('create-modal'));
+function filesAsBase64(fileList){return Promise.all([...fileList].map(file=>new Promise((resolve,reject)=>{if(file.size>1.5*1024*1024)return reject(Error(`${file.name} dépasse la limite de 1,5 Mo.`));const r=new FileReader();r.onload=()=>resolve({name:file.name,type:file.type,size:file.size,data:r.result});r.onerror=()=>reject(Error(`Lecture impossible : ${file.name}`));r.readAsDataURL(file)})))}
+$('create-form').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,btn=f.querySelector('[type=submit]');$('create-message').textContent='';if(!f.reportValidity())return;btn.disabled=true;try{const attachments=await filesAsBase64($('case-files').files),now=iso(),all=getCases(),ref=`IJ-${new Date().getFullYear()}-${String(Date.now()).slice(-6)}`,d={id:id(),reference:ref,subject:$('case-subject').value.trim(),category:$('case-category').value,description:$('case-description').value.trim(),urgency:$('case-urgency').value,status:'nouveau',profileType:role,requester:name(),requesterEmail:user?.email||'',service:user?.service||null,attachments,messages:[{id:id(),author:name(),role,body:$('case-description').value.trim(),attachments,createdAt:now}],createdAt:now,updatedAt:now};all.push(d);saveCases(all);f.reset();closeModal($('create-modal'));render();openDetail(d.id)}catch(err){$('create-message').textContent=err.message||'Impossible de créer le dossier.'}finally{btn.disabled=false}});
+function attachmentHtml(a){return`<a class="attachment" href="${esc(a.data)}" download="${esc(a.name)}" target="_blank" rel="noopener">📎 ${esc(a.name)} (${(a.size/1024).toFixed(0)} Ko)</a>`}
+function openDetail(caseId){const d=getCases().find(x=>x.id===caseId);if(!d)return;activeId=caseId;$('detail-ref').textContent=d.reference;$('detail-title').textContent=d.subject;const messages=(d.messages||[]).map(m=>`<article class="message ${m.role===role?'mine':''}"><div class="message-meta"><strong>${esc(m.author)} · ${esc(m.role==='tribunal'?'Tribunal judiciaire':m.role==='agent'?'Service de l’État':'Civil / Particulier')}</strong><time>${esc(fmt(m.createdAt))}</time></div><p>${esc(m.body)}</p>${m.attachments?.length?`<div class="attachment-list">${m.attachments.map(attachmentHtml).join('')}</div>`:''}</article>`).join('');const canStatus=role==='tribunal';$('detail-body').innerHTML=`<dl class="detail-summary"><div><dt>Statut</dt><dd><span class="badge ${statusClass(d.status)}">${esc(statusLabel(d.status))}</span></dd></div><div><dt>Urgence</dt><dd>${esc(d.urgency)}</dd></div><div><dt>Catégorie</dt><dd>${esc(d.category)}</dd></div><div><dt>Demandeur</dt><dd>${esc(d.requester)}${d.service?` · ${esc(d.service)}`:''}</dd></div><div><dt>Créé le</dt><dd>${esc(fmt(d.createdAt))}</dd></div><div><dt>Pièces initiales</dt><dd>${d.attachments?.length||0}</dd></div></dl><div><strong>Description</strong><p style="white-space:pre-wrap">${esc(d.description)}</p>${d.attachments?.length?`<div class="attachment-list">${d.attachments.map(attachmentHtml).join('')}</div>`:''}</div><section class="detail-tools"><h3>Échanges internes</h3><div class="message-list">${messages||'<p class="subline">Aucun message.</p>'}</div><form id="reply-form"><div class="fr-input-group"><label class="fr-label" for="reply-text">Votre réponse</label><textarea class="fr-input" id="reply-text" rows="3" maxlength="5000" required></textarea></div><div class="fr-input-group"><label class="fr-label" for="reply-files">Pièces jointes à la réponse</label><input class="fr-input" id="reply-files" type="file" multiple><p class="fr-hint-text">Maximum 1,5 Mo par pièce jointe.</p></div><button class="fr-btn" type="submit">Envoyer la réponse</button><p id="reply-message" class="account-message" role="status"></p></form>${canStatus?`<div class="detail-tools"><h3>Décision du Tribunal</h3><p>Mettre à jour l’état du dossier :</p><div class="status-actions"><button class="fr-btn fr-btn--sm" data-status="en_cours" type="button">Prendre en charge</button><button class="fr-btn fr-btn--sm fr-btn--secondary" data-status="en_attente" type="button">Mettre en attente</button><button class="fr-btn fr-btn--sm fr-btn--secondary" data-status="cloture" type="button">Clôturer</button><button class="fr-btn fr-btn--sm fr-btn--tertiary" data-status="refuse" type="button">Refuser</button></div></div>`:''}</section>`;openModal('detail-modal');$('reply-form').addEventListener('submit',sendReply);$('detail-body').querySelectorAll('[data-status]').forEach(b=>b.addEventListener('click',()=>setStatus(caseId,b.dataset.status)))}
+async function sendReply(e){e.preventDefault();const f=e.currentTarget,btn=f.querySelector('[type=submit]'),message=$('reply-message');message.textContent='';if(!f.reportValidity())return;btn.disabled=true;try{const attachments=await filesAsBase64($('reply-files').files),all=getCases(),d=all.find(x=>x.id===activeId);if(!d)return;d.messages=d.messages||[];d.messages.push({id:id(),author:name(),role,body:$('reply-text').value.trim(),attachments,createdAt:iso()});d.updatedAt=iso();saveCases(all);render();openDetail(activeId)}catch(err){message.textContent=err.message||'Impossible d’envoyer la réponse.'}finally{btn.disabled=false}}
+function setStatus(caseId,status){const all=getCases(),d=all.find(x=>x.id===caseId);if(!d)return;d.status=status;d.updatedAt=iso();d.messages=d.messages||[];d.messages.push({id:id(),author:name(),role:'tribunal',body:`Statut mis à jour : ${statusLabel(status)}.`,attachments:[],createdAt:iso()});saveCases(all);render();openDetail(caseId)}
+$('dossier-rows').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openDetail(b.dataset.open)});['search','filter-status','filter-type'].forEach(k=>$(k).addEventListener(k==='search'?'input':'change',render));$('refresh').addEventListener('click',()=>{render();syncRemote()});render();syncRemote();
+})();
+</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
+</body></html>
