@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr" data-fr-scheme="system">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avis de rétention du permis de conduire - Portail Interservices</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.min.css">
+  <style>
+    .print-only { display: none; }
+    @media print {
+      .no-print, header, footer { display: none !important; }
+      .print-only { display: block !important; }
+      body { background: #fff !important; color: #000 !important; font-size: 11pt; }
+      .doc-box { border: 1px solid #000; padding: 8px; margin-bottom: 8px; }
+      .doc-title { text-align: center; font-weight: bold; font-size: 13pt; border: 2px solid #000; padding: 6px; margin-bottom: 10px; }
+      .doc-section-title { background: #e5e5e5; font-weight: bold; padding: 4px 6px; border-bottom: 1px solid #000; margin: -8px -8px 6px -8px; }
+      .doc-grid { display: flex; justify-content: space-between; gap: 12px; }
+      .doc-col { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header role="banner" class="fr-header no-print">
+    <div class="fr-header__body">
+      <div class="fr-container">
+        <div class="fr-header__body-row">
+          <div class="fr-header__brand fr-enlarge-link">
+            <div class="fr-header__brand-top">
+              <div class="fr-header__logo">
+                <p class="fr-logo">République<br>Française</p>
+              </div>
+              <div class="fr-header__navbar">
+                <button class="fr-btn--menu fr-btn" data-fr-opened="false" aria-controls="modal-menu" aria-haspopup="menu" title="Menu">Menu</button>
+              </div>
+            </div>
+            <div class="fr-header__service">
+              <a href="index.html" title="Accueil">
+                <p class="fr-header__service-title">Tribunal judiciaire de Paris</p>
+              </a>
+              <p class="fr-header__service-tagline">Ministère de la Justice — Portail Interservices</p>
+            </div>
+          </div>
+          <div class="fr-header__tools">
+            <ul class="fr-btns-group">
+              <li><span class="fr-badge fr-badge--info fr-badge--no-icon" id="header-role">Agent</span></li>
+              <li><a class="fr-btn fr-btn--secondary" href="dossiers.html">Retour aux dossiers</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fr-header__menu fr-modal" id="modal-menu" aria-labelledby="button-menu">
+      <div class="fr-container">
+        <button class="fr-btn--close fr-btn" aria-controls="modal-menu" title="Fermer">Fermer</button>
+        <nav class="fr-nav" role="navigation" aria-label="Menu principal">
+          <ul class="fr-nav__list">
+            <li class="fr-nav__item"><a class="fr-nav__link" href="index.html">Accueil</a></li>
+            <li class="fr-nav__item"><a class="fr-nav__link" href="dossiers.html">Dossiers</a></li>
+            <li class="fr-nav__item"><a class="fr-nav__link" href="retention-permis.html" aria-current="page">Avis de rétention PC</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main role="main" class="fr-py-4w no-print">
+    <div class="fr-container">
+      <div class="fr-grid-row fr-grid-row--gutters fr-mb-3w fr-grid-row--middle">
+        <div class="fr-col-12 fr-col-md-8">
+          <h1 class="fr-h2 fr-mb-1v">Avis de rétention d'un permis de conduire</h1>
+          <p class="fr-text--sm fr-text--mention-grey">Articles L.224-1 à L.224-3 et R.224-1 à R.224-19 du code de la route</p>
+        </div>
+        <div class="fr-col-12 fr-col-md-4 fr-grid-row fr-grid-row--right">
+          <button type="button" class="fr-btn fr-icon-printer-line fr-btn--icon-left" onclick="genererPDF()">Générer / Enregistrer PDF</button>
+        </div>
+      </div>
+
+      <form id="retention-form">
+        <!-- 1. Autorité -->
+        <section class="fr-card fr-card--no-border fr-p-3w fr-mb-3w" style="background: var(--background-alt-grey);">
+          <h2 class="fr-h5 fr-mb-2w">1. Autorité décidant de la mesure de rétention</h2>
+          <div class="fr-grid-row fr-grid-row--gutters">
+            <div class="fr-col-12 fr-col-md-6">
+              <div class="fr-select-group">
+                <label class="fr-label" for="service-unite">Service / Unité</label>
+                <select class="fr-select" id="service-unite">
+                  <option value="GENDARMERIE NATIONALE">Gendarmerie Nationale</option>
+                  <option value="POLICE NATIONALE">Police Nationale</option>
+                  <option value="POLICE MUNICIPALE">Police Municipale</option>
+                </select>
+              </div>
+            </div>
+            <div class="fr-col-12 fr-col-md-6">
+              <div class="fr-input-group">
+                <label class="fr-label" for="agent-identite">Grade, Prénom, Nom, Qualité</label>
+                <input class="fr-input" type="text" id="agent-identite" placeholder="Ex : Maréchal des logis-chef Jean Dupont, OPJ">
+              </div>
+            </div>
+            <div class="fr-col-12 fr-col-md-6">
+              <div class="fr-input-group">
+                <label class="fr-label" for="num-pv">Numéro du procès-verbal</label>
+                <input class="fr-input" type="text" id="num-pv" placeholder="Ex : 2026/00145">
+              </div>
+            </div>
+            <div class="fr-col-12 fr-col-md-6">
+              <div class="fr-input-group">
+                <label class="fr-label" for="num-piece">Pièce n°</label>
+                <input class="fr-input" type="text" id="num-piece" placeholder="Ex : 1">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Date, heure et lieu -->
+        <section class="fr-card fr-card--no-border fr-p-3w fr-mb-3w" style="background: var(--background-alt-grey);">
+          <h2 class="fr-h5 fr-mb-2w">2. Date, heure et lieu de l'infraction</h2>
+          <div class="fr-grid-row fr-grid-row--gutters">
+            <div class="fr-col-12 fr-col-md-4">
+              <div class="fr-input-group">
+                <label class="fr-label" for="inf-date">Date</label>
+                <input class="fr-input" type="date" id="inf-date">
+              </div>
+            </div>
+            <div class="fr-col-12 fr-col-md-4">
+              <div class="fr-input-group">
+                <label class="fr-label" for="inf-heure">Heure</label>
+                <input class="fr-input" type="time" id="inf-heure">
+              </div>
+            </div>
+            <div class="fr-col-12 fr-col-md-4">
+              <div class="fr-input-group">
+                <label class="fr-label" for="inf-lieu">Lieu</label>
+                <input class="fr-input" type="text" id="inf-lieu" placeholder="Commune, voie, PR...">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Motif -->
+        <section class="fr-card fr-card--no-border fr-p-3w fr-mb-3w" style="background: var(--background-alt-grey);">
+          <h2 class="fr-h5 fr-mb-2w">3. Motif de la décision de rétention immédiate</h2>
+
+          <!-- Alcool -->
+          <div class="fr-checkbox-group fr-mb-2w">
+            <input type="checkbox" id="motif-alcool">
+            <label class="fr-label" for="motif-alcool"><strong>Conduite sous l'emprise de l'alcool</strong></label>
+          </div>
+          <div class="fr-grid-row fr-grid-row--gutters fr-mb-3w fr-pl-3w">
+            <div class="fr-col-12 fr-col-md-3">
+              <label class="fr-label" for="alcool-taux1">1er contrôle (mg/l air)</label>
+              <input class="fr-input" type="text" id="alcool-taux1" placeholder="Ex : 0.48">
+            </div>
+            <div class="fr-col-12 fr-col-md-3">
+              <label class="fr-label" for="alcool-retenu1">Taux retenu 1</label>
+              <input class="fr-input" type="text" id="alcool-retenu1" placeholder="Ex : 0.44">
+            </div>
+            <div class="fr-col-12 fr-col-md-3">
+              <label class="fr-label" for="alcool-taux2">2ème contrôle (mg/l air)</label>
+              <input class="fr-input" type="text" id="alcool-taux2" placeholder="Ex : 0.46">
+            </div>
+            <div class="fr-col-12 fr-col-md-3">
+              <label class="fr-label" for="alcool-retenu2">Taux retenu 2</label>
+              <input class="fr-input" type="text" id="alcool-retenu2" placeholder="Ex : 0.42">
+            </div>
+            <div class="fr-col-12 fr-mt-1w">
+              <div class="fr-checkbox-group">
+                <input type="checkbox" id="alcool-refus">
+                <label class="fr-label" for="alcool-refus">Refuse de se soumettre aux épreuves de dépistage / vérifications</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stupéfiants -->
+          <div class="fr-checkbox-group fr-mb-2w">
+            <input type="checkbox" id="motif-stup">
+            <label class="fr-label" for="motif-stup"><strong>Conduite après usage de substances ou plantes classées comme stupéfiants</strong></label>
+          </div>
+          <div class="fr-grid-row fr-grid-row--gutters fr-mb-3w fr-pl-3w">
+            <div class="fr-col-12 fr-col-md-4">
+              <label class="fr-label" for="stup-type">Type de prélèvement</label>
+              <select class="fr-select" id="stup-type">
+                <option value="">-- Aucun --</option>
+                <option value="Salivaire">Prélèvement salivaire</option>
+                <option value="Sanguin">Prélèvement sanguin</option>
+              </select>
+            </div>
+            <div class="fr-col-12 fr-col-md-4">
+              <label class="fr-label" for="stup-date">Date du prélèvement</label>
+              <input class="fr-input" type="date" id="stup-date">
+            </div>
+            <div class="fr-col-12 fr-col-md-4 fr-grid-row fr-grid-row--bottom">
+              <div class="fr-checkbox-group">
+                <input type="checkbox" id="stup-refus">
+                <label class="fr-label" for="stup-refus">Refus de dépistage / vérification</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vitesse -->
+          <div class="fr-checkbox-group fr-mb-2w">
+            <input type="checkbox" id="motif-vitesse">
+            <label class="fr-label" for="motif-vitesse"><strong>Dépassement de la vitesse maximale autorisée de 40 km/h ou plus</strong></label>
+          </div>
+          <div class="fr-grid-row fr-grid-row--gutters fr-mb-3w fr-pl-3w">
+            <div class="fr-col-12 fr-col-md-4">
+              <label class="fr-label" for="vit-limitee">Limitée à (km/h)</label>
+              <input class="fr-input" type="number" id="vit-limitee" placeholder="Ex : 80">
+            </div>
+            <div class="fr-col-12 fr-col-md-4">
+              <label class="fr-label" for="vit-enreg">Enregistrée à (km/h)</label>
+              <input class="fr-input" type="number" id="vit-enreg" placeholder="Ex : 132">
+            </div>
+            <div class="fr-col-12 fr-col-md-4">
+              <label class="fr-label" for="vit-retenue">Retenue (km/h)</label>
+              <input class="fr-input" type="number" id="vit-retenue" placeholder="Ex : 125">
+            </div>
+          </div>
+
+          <!-- Accident mortel -->
+          <div class="fr-checkbox-group">
+            <input type="checkbox" id="motif-accident">
+            <label class="fr-label" for="motif-accident"><strong>Accident mortel</strong> (raisons plausibles de soupçonner une infraction : vitesse, croisement, dépassement, intersection, priorité)</label>
+          </div>
+        </section>
+
+        <!-- 4. Conducteur -->
+        <section class="fr-card fr-card--no-border fr-p-3w fr-mb-3w" style="background: var(--background-alt-grey);">
+          <h2 class="fr-h5 fr-mb-2w">4. Renseignements sur le conducteur ou l'accompagnateur</h2>
+          <div class="fr-grid-row fr-grid-row--gutters">
+            <div class="fr-col-12 fr-col-md-6">
+              <label class="fr-label" for="cond-nom">Nom</label>
+              <input class="fr-input" type="text" id="cond-nom">
+            </div>
+            <div class="fr-col-12 fr-col-md-6">
+              <label class="fr-label" for="cond-prenom">Prénom</label>
+              <input class="fr-input" type="text" id="cond-prenom">
+            </div>
+            <div class="fr-col-12 fr-col-md-4">
+              <label class="fr-label" for="cond-dob">Date de naissance</label>
+              <input class="fr-input" type="date" id="cond-dob">
+            </div>
+            <div class="fr-col-12 fr-col-md-4">
+              <label class="fr-label" for="cond-lieu-nais">Lieu de naissance</label>
+              <input class="fr-input" type="text" id="cond-lieu-nais">
+            </div>
+            <div class="fr-col-12 fr-col-md-4">
+              <label class="fr-label" for="cond-tel">Téléphone</label>
+              <input class="fr-input" type="text" id="cond-tel">
+            </div>
+            <div class="fr-col-12 fr-col-md-8">
+              <label class="fr-label" for="cond-domicile">Domicile</label>
+              <input class="fr-input" type="text" id="cond-domicile">
+            </div>
+            <div class="fr-col-12 fr-col-md-4">
+              <label class="fr-label" for="cond-prof">Profession</label>
+              <input class="fr-input" type="text" id="cond-prof">
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Permis de conduire -->
+        <section class="fr-card fr-card--no-border fr-p-3w fr-mb-3w" style="background: var(--background-alt-grey);">
+          <h2 class="fr-h5 fr-mb-2w">5. Renseignements sur le Permis de conduire</h2>
+          <div class="fr-grid-row fr-grid-row--gutters">
+            <div class="fr-col-12 fr-col-md-4">
+              <label class="fr-label" for="pc-statut">Situation du titre</label>
+              <select class="fr-select" id="pc-statut">
+                <option value="Retenu immédiatement">Retenu immédiatement</option>
+                <option value="Non présenté">Non présenté</option>
+              </select>
+            </div>
+            <div class="fr-col-12 fr-col-md-4">
+              <label class="fr-label" for="pc-num">Numéro de permis</label>
+              <input class="fr-input" type="text" id="pc-num">
+            </div>
+            <div class="fr-col-12 fr-col-md-4">
+              <label class="fr-label" for="pc-cat">Catégorie(s)</label>
+              <input class="fr-input" type="text" id="pc-cat" placeholder="Ex : B, A2">
+            </div>
+            <div class="fr-col-12 fr-col-md-4">
+              <label class="fr-label" for="pc-deliv-date">Date de délivrance</label>
+              <input class="fr-input" type="date" id="pc-deliv-date">
+            </div>
+            <div class="fr-col-12 fr-col-md-4">
+              <label class="fr-label" for="pc-deliv-par">Délivré par (Préfecture)</label>
+              <input class="fr-input" type="text" id="pc-deliv-par" placeholder="Ex : Préfecture de Paris (75)">
+            </div>
+            <div class="fr-col-12 fr-col-md-4">
+              <label class="fr-label" for="pc-nature">Nature du titre</label>
+              <select class="fr-select" id="pc-nature">
+                <option value="Original">Original</option>
+                <option value="Duplicata">Duplicata</option>
+                <option value="Permis étranger / Brevet militaire">Permis étranger / Brevet militaire</option>
+              </select>
+            </div>
+            <div class="fr-col-12">
+              <div class="fr-checkbox-group">
+                <input type="checkbox" id="pc-probatoire">
+                <label class="fr-label" for="pc-probatoire">Permis probatoire</label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6, 7, 8. Infractions connexes, Détenteur, Clôture -->
+        <section class="fr-card fr-card--no-border fr-p-3w fr-mb-3w" style="background: var(--background-alt-grey);">
+          <h2 class="fr-h5 fr-mb-2w">6, 7 & 8. Infractions connexes, Service détenteur & Clôture</h2>
+          <div class="fr-grid-row fr-grid-row--gutters">
+            <div class="fr-col-12 fr-col-md-6">
+              <label class="fr-label" for="inf-connexes">6. Infractions connexes</label>
+              <input class="fr-input" type="text" id="inf-connexes" value="Néant">
+            </div>
+            <div class="fr-col-12 fr-col-md-6">
+              <label class="fr-label" for="service-detenteur">7. Service détenteur du permis</label>
+              <select class="fr-select" id="service-detenteur">
+                <option value="Préfecture de Police de Paris (75)">Préfecture de Police de Paris (75)</option>
+                <option value="Préfecture du Bas-Rhin - STRASBOURG (67)">Préfecture du Bas-Rhin - STRASBOURG (67)</option>
+                <option value="Autre Préfecture">Autre Préfecture</option>
+              </select>
+            </div>
+            <div class="fr-col-12 fr-col-md-6">
+              <label class="fr-label" for="cloture-ead">Programme anti-démarrage (6 mois)</label>
+              <select class="fr-select" id="cloture-ead">
+                <option value="NON">NON</option>
+                <option value="OUI">OUI</option>
+              </select>
+            </div>
+            <div class="fr-col-12 fr-col-md-6 fr-grid-row fr-grid-row--bottom">
+              <div class="fr-checkbox-group">
+                <input type="checkbox" id="cloture-refus-signer">
+                <label class="fr-label" for="cloture-refus-signer">Le conducteur a refusé de signer</label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="fr-btns-group fr-btns-group--inline">
+          <button type="button" class="fr-btn fr-icon-printer-line fr-btn--icon-left" onclick="genererPDF()">Générer / Enregistrer en PDF</button>
+          <button type="reset" class="fr-btn fr-btn--secondary">Réinitialiser</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- Zone d'impression PDF -->
+  <div id="print-area" class="print-only"></div>
+
+  <script>
+    const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+    if (!currentUser) location.href = 'connexion.html';
+
+    const fullName = [currentUser?.first_name || currentUser?.firstName, currentUser?.last_name || currentUser?.lastName].filter(Boolean).join(' ') || currentUser?.name || '';
+    const grade = currentUser?.grade || currentUser?.qualite || '';
+    const service = currentUser?.service || 'Gendarmerie';
+
+    document.getElementById('header-role').textContent = `${service}${grade ? ' · ' + grade : ''}`;
+    document.getElementById('agent-identite').value = [grade, fullName].filter(Boolean).join(' ');
+
+    const now = new Date();
+    document.getElementById('inf-date').value = now.toISOString().slice(0, 10);
+    document.getElementById('inf-heure').value = now.toTimeString().slice(0, 5);
+
+    function v(id) { return document.getElementById(id).value || '—'; }
+    function chk(id) { return document.getElementById(id).checked ? '[X]' : '[ ]'; }
+
+    function genererPDF() {
+      const motifs = [];
+      if (document.getElementById('motif-alcool').checked) {
+        motifs.push(`<p><strong>${chk('motif-alcool')} Alcool :</strong> 1er contrôle : ${v('alcool-taux1')} mg/l (retenu : ${v('alcool-retenu1')}) | 2ème contrôle : ${v('alcool-taux2')} mg/l (retenu : ${v('alcool-retenu2')}) ${document.getElementById('alcool-refus').checked ? '| REFUS DE DÉPISTAGE' : ''}</p>`);
+      }
+      if (document.getElementById('motif-stup').checked) {
+        motifs.push(`<p><strong>${chk('motif-stup')} Stupéfiants :</strong> Prélèvement : ${v('stup-type')} le ${v('stup-date')} ${document.getElementById('stup-refus').checked ? '| REFUS DE DÉPISTAGE' : ''}</p>`);
+      }
+      if (document.getElementById('motif-vitesse').checked) {
+        motifs.push(`<p><strong>${chk('motif-vitesse')} Excès de vitesse &ge; 40 km/h :</strong> Limitée à ${v('vit-limitee')} km/h | Enregistrée : ${v('vit-enreg')} km/h | Retenue : ${v('vit-retenue')} km/h</p>`);
+      }
+      if (document.getElementById('motif-accident').checked) {
+        motifs.push(`<p><strong>${chk('motif-accident')} Accident mortel</strong> avec présomption d'infraction grave.</p>`);
+      }
+
+      document.getElementById('print-area').innerHTML = `
+        <div class="doc-title">
+          AVIS DE RÉTENTION D'UN PERMIS DE CONDUIRE<br>
+          <span style="font-size: 9pt; font-weight: normal;">(Articles L.224-1 à L.224-3 et R.224-1 à R.224-19 du code de la route)</span>
+        </div>
+
+        <div class="doc-box">
+          <div class="doc-section-title">1. Autorité décidant de la mesure de rétention</div>
+          <p><strong>Service :</strong> ${v('service-unite')} &nbsp;|&nbsp; <strong>Agent :</strong> ${v('agent-identite')}</p>
+          <p><strong>N° Procès-verbal :</strong> ${v('num-pv')} &nbsp;|&nbsp; <strong>Pièce n° :</strong> ${v('num-piece')}</p>
+        </div>
+
+        <div class="doc-box">
+          <div class="doc-section-title">2. Date, heure et lieu de l'infraction</div>
+          <p><strong>Date :</strong> ${v('inf-date')} à ${v('inf-heure')} &nbsp;|&nbsp; <strong>Lieu :</strong> ${v('inf-lieu')}</p>
+        </div>
+
+        <div class="doc-box">
+          <div class="doc-section-title">3. Motif de la décision de rétention immédiate</div>
+          ${motifs.length ? motifs.join('') : '<p>Aucun motif coché.</p>'}
+        </div>
+
+        <div class="doc-box">
+          <div class="doc-section-title">4. Renseignements sur le conducteur</div>
+          <p><strong>Nom / Prénom :</strong> ${v('cond-nom')} ${v('cond-prenom')} &nbsp;|&nbsp; <strong>Né(e) le :</strong> ${v('cond-dob')} à ${v('cond-lieu-nais')}</p>
+          <p><strong>Domicile :</strong> ${v('cond-domicile')} &nbsp;|&nbsp; <strong>Profession :</strong> ${v('cond-prof')} &nbsp;|&nbsp; <strong>Tél :</strong> ${v('cond-tel')}</p>
+        </div>
+
+        <div class="doc-box">
+          <div class="doc-section-title">5. Renseignements sur le Permis de conduire (${v('pc-statut')})</div>
+          <p><strong>N° Permis :</strong> ${v('pc-num')} &nbsp;|&nbsp; <strong>Catégorie(s) :</strong> ${v('pc-cat')} &nbsp;|&nbsp; <strong>Délivré le :</strong> ${v('pc-deliv-date')} par ${v('pc-deliv-par')}</p>
+          <p><strong>Nature :</strong> ${v('pc-nature')} &nbsp;|&nbsp; <strong>Probatoire :</strong> ${document.getElementById('pc-probatoire').checked ? 'OUI' : 'NON'}</p>
+        </div>
+
+        <div class="doc-box">
+          <div class="doc-section-title">6 & 7. Infractions connexes et Service détenteur</div>
+          <p><strong>Infractions connexes :</strong> ${v('inf-connexes')}</p>
+          <p><strong>Service détenteur du permis :</strong> ${v('service-detenteur')}</p>
+        </div>
+
+        <div class="doc-box">
+          <div class="doc-section-title">8. Clôture et notification</div>
+          <p>Le conducteur reconnaît avoir reçu notification de la rétention de son permis de conduire et de l'interdiction de conduire effective à compter du ${v('inf-date')} à ${v('inf-heure')}.</p>
+          <p><strong>Programme anti-démarrage (6 mois) :</strong> ${v('cloture-ead')}</p>
+          <div class="doc-grid" style="margin-top: 20px; padding-bottom: 30px;">
+            <div class="doc-col"><strong>Signature de l'auteur de l'infraction :</strong><br>${document.getElementById('cloture-refus-signer').checked ? '<em>« A refusé de signer »</em>' : ''}</div>
+            <div class="doc-col"><strong>Visa de l'agent verbalisateur :</strong></div>
+          </div>
+        </div>
+      `;
+
+      window.print();
+    }
+  </script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.module.min.js"></script>
+</body>
+</html>
