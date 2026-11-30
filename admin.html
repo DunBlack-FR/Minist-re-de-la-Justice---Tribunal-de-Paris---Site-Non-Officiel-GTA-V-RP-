@@ -43,6 +43,16 @@
         <h1 class="fr-h2 fr-mb-1v" id="admin-title">Gestion des comptes</h1>
         <p class="fr-text--sm fr-text--mention-grey" id="admin-subtitle">Chargement...</p>
       </div>
+      <div class="fr-col-auto">
+        <button type="button" class="fr-btn fr-btn--secondary fr-icon-download-line fr-btn--icon-left" onclick="exportUsersCSV()">
+          Exporter CSV
+        </button>
+      </div>
+    </div>
+
+    <!-- Notification de confirmation -->
+    <div id="admin-toast" class="fr-alert fr-alert--success fr-mb-3w" style="display: none;">
+      <p id="admin-toast-msg"></p>
     </div>
 
     <!-- Barre de recherche et filtres -->
@@ -152,6 +162,13 @@
     let isRh = false;
     let allUsers = [];
 
+    function showToast(msg) {
+      const toast = document.getElementById('admin-toast');
+      document.getElementById('admin-toast-msg').textContent = msg;
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 3000);
+    }
+
     async function init() {
       currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
       if (!currentUser) {
@@ -186,7 +203,6 @@
     async function loadUsers() {
       let query = supabaseClient.from('accounts').select('*').order('last_name', { ascending: true });
 
-      // Si simple RH, on ne charge que les comptes de son institution
       if (!isProcureur) {
         query = query.eq('service', currentUser.service);
       }
@@ -200,17 +216,20 @@
       renderTable();
     }
 
-    function renderTable() {
+    function getFilteredUsers() {
       const search = document.getElementById('search-input').value.toLowerCase();
       const serviceFilter = document.getElementById('service-filter').value;
 
-      const filtered = allUsers.filter(u => {
+      return allUsers.filter(u => {
         const fullName = `${u.first_name || ''} ${u.last_name || ''} ${u.name || ''} ${u.matricule || ''}`.toLowerCase();
         const matchSearch = fullName.includes(search);
         const matchService = !isProcureur || serviceFilter === 'ALL' || u.service === serviceFilter;
         return matchSearch && matchService;
       });
+    }
 
+    function renderTable() {
+      const filtered = getFilteredUsers();
       const tbody = document.getElementById('users-table-body');
       if (filtered.length === 0) {
         tbody.innerHTML = '<tr><td colspan="6">Aucun compte trouvé.</td></tr>';
@@ -257,7 +276,6 @@
         .update({ grade: newGrade })
         .eq('id', userId);
 
-      // Sécurité : un RH ne peut modifier que son propre service
       if (!isProcureur) {
         query = query.eq('service', currentUser.service);
       }
@@ -267,6 +285,7 @@
 
       const target = allUsers.find(u => u.id === userId);
       if (target) target.grade = newGrade;
+      showToast("Grade mis à jour avec succès.");
     }
 
     async function toggleRH(userId, isRhStatus) {
@@ -275,6 +294,7 @@
       if (error) return alert("Erreur : " + error.message);
       const target = allUsers.find(u => u.id === userId);
       if (target) target.is_rh = isRhStatus;
+      showToast("Statut RH mis à jour avec succès.");
     }
 
     async function deleteUser(userId, name) {
@@ -287,6 +307,29 @@
 
       allUsers = allUsers.filter(u => u.id !== userId);
       renderTable();
+      showToast(`Compte de ${name} supprimé.`);
+    }
+
+    function exportUsersCSV() {
+      const rows = getFilteredUsers();
+      if (!rows.length) return alert("Aucun compte à exporter.");
+      const headers = ["Nom", "Prenom", "Service", "Matricule", "Grade", "RH"];
+      const csv = [
+        headers.join(";"),
+        ...rows.map(u => [
+          `"${(u.last_name || '').replace(/"/g, '""')}"`,
+          `"${(u.first_name || '').replace(/"/g, '""')}"`,
+          `"${(u.service || 'Civil').replace(/"/g, '""')}"`,
+          `"${(u.matricule || '').replace(/"/g, '""')}"`,
+          `"${(u.grade || '').replace(/"/g, '""')}"`,
+          u.is_rh ? "Oui" : "Non"
+        ].join(";"))
+      ].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `effectifs_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
     }
 
     init();
