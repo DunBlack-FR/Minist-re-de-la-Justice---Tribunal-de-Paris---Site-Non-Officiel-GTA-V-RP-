@@ -199,7 +199,9 @@
     let activeDossierId = null;
 
     async function init() {
-      const saved = localStorage.getItem('user_account');
+      const saved = localStorage.getItem('user_account') 
+           || localStorage.getItem('currentUser') 
+           || localStorage.getItem('user');
       if (!saved) {
         document.getElementById('auth-warning').style.display = 'block';
         return;
