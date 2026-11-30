@@ -100,6 +100,42 @@
       </div>
     </section>
 
+    <!-- Statistiques en direct -->
+    <section class="fr-container fr-my-4w">
+      <div class="fr-grid-row fr-grid-row--gutters">
+        <div class="fr-col-12 fr-col-md-4">
+          <div class="fr-tile fr-tile--horizontal">
+            <div class="fr-tile__body">
+              <div class="fr-tile__content">
+                <h3 class="fr-tile__title" id="stat-total">—</h3>
+                <p class="fr-tile__desc">Dossiers enregistrés</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fr-col-12 fr-col-md-4">
+          <div class="fr-tile fr-tile--horizontal">
+            <div class="fr-tile__body">
+              <div class="fr-tile__content">
+                <h3 class="fr-tile__title" id="stat-active">—</h3>
+                <p class="fr-tile__desc">En cours / Instruction</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fr-col-12 fr-col-md-4">
+          <div class="fr-tile fr-tile--horizontal">
+            <div class="fr-tile__body">
+              <div class="fr-tile__content">
+                <h3 class="fr-tile__title" id="stat-closed">—</h3>
+                <p class="fr-tile__desc">Dossiers validés / clôturés</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Accès par profil -->
     <section class="fr-container fr-my-6w">
       <h2 class="fr-h2 fr-mb-3w">Accéder à votre espace</h2>
@@ -300,6 +336,18 @@
       heroBtn.href = 'dossiers.html';
     }
 
+    async function loadHomeStats() {
+      if (!supabaseClient) return;
+      const { data, error } = await supabaseClient.from('dossiers').select('status');
+      if (error || !data) return;
+      const total = data.length;
+      const closed = data.filter(d => d.status === 'Validé' || d.status === 'Clôturé').length;
+      const active = total - closed;
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-active').textContent = active;
+      document.getElementById('stat-closed').textContent = closed;
+    }
+
     function loadProfileModal() {
       const user = getCurrentUser();
       if (!user) return;
@@ -360,6 +408,7 @@
     }
 
     refreshUI();
+    loadHomeStats();
   </script>
   <script type="module" src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.module.min.js"></script>
 </body>
