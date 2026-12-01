@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
 
-  <title>Accueil — Portail indépendant d’information</title>
+  <title>Portail indépendant — Informations sur la justice à Paris</title>
 
   <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.min.css">
@@ -15,17 +15,52 @@
   <script src="supabase-config.js?v=2"></script>
 
   <style>
-    .external-link::after {
-      content: " ↗";
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 2rem;
     }
 
-    .quick-links li,
-    .sub-links li {
-      margin-bottom: 0.75rem;
+    .independent-banner {
+      border-left: 4px solid #6a6af4;
     }
 
     .section-intro {
-      max-width: 70rem;
+      max-width: 75rem;
+    }
+
+    .local-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .local-nav a {
+      display: inline-block;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--border-default-grey);
+      border-radius: 0.25rem;
+    }
+
+    .content-card {
+      height: 100%;
+    }
+
+    .content-card ul li {
+      margin-bottom: 0.5rem;
+    }
+
+    .local-note {
+      border-left: 4px solid #b34000;
+      padding: 1rem;
+      background: var(--background-alt-yellow-tournesol);
+    }
+
+    .subsection {
+      border-top: 1px solid var(--border-default-grey);
+      padding-top: 1.5rem;
+      margin-top: 1.5rem;
     }
   </style>
 </head>
@@ -38,7 +73,7 @@
           <div class="fr-header__brand fr-enlarge-link">
             <div class="fr-header__brand-top">
               <div class="fr-header__logo">
-                <p class="fr-logo">Projet<br>indépendant</p>
+                <p class="fr-logo">Portail<br>indépendant</p>
               </div>
 
               <div class="fr-header__navbar">
@@ -53,11 +88,13 @@
             </div>
 
             <div class="fr-header__service">
-              <a href="index.html" title="Accueil du portail">
-                <p class="fr-header__service-title">Portail d’information</p>
+              <a href="index.html" title="Accueil du portail indépendant">
+                <p class="fr-header__service-title">
+                  Informations sur la justice à Paris
+                </p>
               </a>
               <p class="fr-header__service-tagline">
-                Projet indépendant — liens vers les ressources officielles
+                Site indépendant — contenu informatif
               </p>
             </div>
           </div>
@@ -66,23 +103,25 @@
             <div class="fr-header__tools-links">
               <ul class="fr-btns-group">
                 <li id="header-admin-item" style="display:none;">
-                  <a class="fr-btn fr-btn--secondary fr-icon-settings-5-line"
+                  <a class="fr-btn fr-btn--secondary"
                      href="admin.html">
                     Administration / RH
                   </a>
                 </li>
+
                 <li id="header-profile-item" style="display:none;">
                   <button type="button"
-                          class="fr-btn fr-icon-user-setting-line"
+                          class="fr-btn"
                           data-fr-opened="false"
                           aria-controls="modal-profile"
                           onclick="loadProfileModal()">
                     Mon compte
                   </button>
                 </li>
+
                 <li>
                   <a id="header-auth-btn"
-                     class="fr-btn fr-icon-account-line"
+                     class="fr-btn"
                      href="connexion.html">
                     Connexion
                   </a>
@@ -102,10 +141,16 @@
           Fermer
         </button>
 
-        <nav class="fr-nav" role="navigation" aria-label="Menu principal">
+        <nav class="fr-nav" aria-label="Menu principal">
           <ul class="fr-nav__list">
             <li class="fr-nav__item">
-              <a class="fr-nav__link" href="#le-tribunal">Le Tribunal de Paris</a>
+              <a class="fr-nav__link" href="#le-tribunal">Le tribunal</a>
+            </li>
+            <li class="fr-nav__item">
+              <a class="fr-nav__link" href="#organisation">Organisation</a>
+            </li>
+            <li class="fr-nav__item">
+              <a class="fr-nav__link" href="#competences">Compétences</a>
             </li>
             <li class="fr-nav__item">
               <a class="fr-nav__link" href="#parquets">Parquets</a>
@@ -114,16 +159,16 @@
               <a class="fr-nav__link" href="#pole-civil">Pôle civil de proximité</a>
             </li>
             <li class="fr-nav__item">
-              <a class="fr-nav__link" href="#vos-droits">Vos droits</a>
-            </li>
-            <li class="fr-nav__item">
-              <a class="fr-nav__link" href="#actualites">Actualités et événements</a>
+              <a class="fr-nav__link" href="#demarches">Démarches et droits</a>
             </li>
             <li class="fr-nav__item">
               <a class="fr-nav__link" href="#infos-pratiques">Infos pratiques</a>
             </li>
             <li class="fr-nav__item">
-              <a class="fr-nav__link" href="#espace-personnel">Espace personnel</a>
+              <a class="fr-nav__link" href="#actualites">Actualités</a>
+            </li>
+            <li class="fr-nav__item">
+              <a class="fr-nav__link" href="#espace-personnel">Mon espace</a>
             </li>
           </ul>
         </nav>
@@ -131,416 +176,824 @@
     </div>
   </header>
 
-  <main role="main" id="content">
-    <section class="fr-container fr-my-3w" aria-label="Statut du portail">
-      <div class="fr-alert fr-alert--info">
+  <main id="content">
+    <section class="fr-container fr-my-3w">
+      <div class="fr-alert fr-alert--info independent-banner">
+        <h2 class="fr-alert__title">À propos de ce site</h2>
         <p>
-          <strong>Portail indépendant :</strong>
-          ce site n’est pas le site officiel du Tribunal judiciaire de Paris.
-          Pour une information officielle ou une démarche, consultez
-          <a class="external-link"
-             href="https://www.tribunal-de-paris.justice.fr/75"
-             target="_blank"
-             rel="noopener noreferrer">
-            le site du Tribunal de Paris
-          </a>.
+          Ce portail est indépendant et n’est pas le site officiel du Tribunal
+          judiciaire de Paris. Les informations présentées ici sont générales :
+          elles ne remplacent ni une décision de justice, ni un conseil juridique,
+          ni une vérification auprès d’un service compétent.
         </p>
       </div>
     </section>
 
-    <section class="fr-py-6w" style="background-color:var(--background-alt-blue-france);">
+    <section class="fr-py-6w"
+             style="background-color:var(--background-alt-blue-france);">
       <div class="fr-container">
         <div class="fr-grid-row fr-grid-row--gutters fr-grid-row--middle">
           <div class="fr-col-12 fr-col-md-9">
             <span class="fr-badge fr-badge--blue-ecume fr-mb-2w">
-              Informations et liens utiles
+              Guide indépendant
             </span>
-            <h1 class="fr-h1">Tribunal de Paris : informations pratiques</h1>
+            <h1 class="fr-h1">Comprendre les services de justice à Paris</h1>
             <p class="fr-text--lead">
-              Retrouvez les principales rubriques du site officiel, des ressources
-              utiles aux justiciables et, séparément, l’accès à votre espace sur
-              ce portail indépendant.
+              Retrouvez sur cette page des repères sur l’organisation judiciaire,
+              les principaux domaines de compétence, les démarches et les
+              informations pratiques.
             </p>
-            <a class="fr-btn fr-btn--lg"
-               href="https://www.tribunal-de-paris.justice.fr/75"
-               target="_blank"
-               rel="noopener noreferrer">
-              Visiter le site officiel
+            <a id="hero-cta-btn"
+               class="fr-btn fr-btn--lg"
+               href="connexion.html">
+              Se connecter / Créer un compte
             </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Accès rapides -->
-    <section class="fr-container fr-my-6w">
-      <h2 class="fr-h2">Je voudrais…</h2>
-      <div class="fr-grid-row fr-grid-row--gutters">
-        <div class="fr-col-12 fr-col-md-4">
-          <div class="fr-card fr-card--grey">
-            <div class="fr-card__body">
-              <div class="fr-card__content">
-                <h3 class="fr-card__title">
-                  <a href="https://www.annuaires.justice.gouv.fr/"
-                     target="_blank" rel="noopener noreferrer">
-                    Trouver un tribunal près de chez moi
-                  </a>
-                </h3>
-                <p class="fr-card__desc">
-                  Accéder à l’annuaire officiel des juridictions.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="fr-col-12 fr-col-md-4">
-          <div class="fr-card fr-card--grey">
-            <div class="fr-card__body">
-              <div class="fr-card__content">
-                <h3 class="fr-card__title">
-                  <a href="https://www.justice.fr/"
-                     target="_blank" rel="noopener noreferrer">
-                    Trouver un formulaire pour mes démarches
-                  </a>
-                </h3>
-                <p class="fr-card__desc">
-                  Consulter les démarches et formulaires sur Justice.fr.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="fr-col-12 fr-col-md-4">
-          <div class="fr-card fr-card--grey">
-            <div class="fr-card__body">
-              <div class="fr-card__content">
-                <h3 class="fr-card__title">
-                  <a href="https://www.service-public.fr/"
-                     target="_blank" rel="noopener noreferrer">
-                    Obtenir une réponse à une question
-                  </a>
-                </h3>
-                <p class="fr-card__desc">
-                  Accéder aux informations administratives officielles.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Rubriques du Tribunal -->
-    <section class="fr-container fr-my-6w" id="le-tribunal">
-      <h2 class="fr-h2">Le Tribunal de Paris</h2>
-      <p class="section-intro fr-text--lead">
-        Présentation, accueil, palais de Justice, compétences, organisation
-        et activité civile : consultez les rubriques officielles.
-      </p>
-
-      <div class="fr-grid-row fr-grid-row--gutters">
-        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
-          <div class="fr-card fr-card--grey">
-            <div class="fr-card__body">
-              <div class="fr-card__content">
-                <h3 class="fr-card__title">
-                  <a href="https://www.tribunal-de-paris.justice.fr/75/le-tribunal-de-paris"
-                     target="_blank" rel="noopener noreferrer">
-                    Présentation du Tribunal de Paris
-                  </a>
-                </h3>
-                <ul class="sub-links">
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/le-tribunal-de-paris" target="_blank" rel="noopener noreferrer">Le Tribunal de Paris</a></li>
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Accueil et plan des accueils</a></li>
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Accueil des avocats et des groupes scolaires</a></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
-          <div class="fr-card fr-card--grey">
-            <div class="fr-card__body">
-              <div class="fr-card__content">
-                <h3 class="fr-card__title">
-                  <a href="https://www.tribunal-de-paris.justice.fr/75/plan-site"
-                     target="_blank" rel="noopener noreferrer">
-                    Le palais de Justice
-                  </a>
-                </h3>
-                <ul class="sub-links">
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Histoire et projet du palais</a></li>
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Le bâtiment et son architecture</a></li>
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/infos-pratiques" target="_blank" rel="noopener noreferrer">Accès et coordonnées</a></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
-          <div class="fr-card fr-card--grey">
-            <div class="fr-card__body">
-              <div class="fr-card__content">
-                <h3 class="fr-card__title">
-                  <a href="https://www.tribunal-de-paris.justice.fr/75/les-competences"
-                     target="_blank" rel="noopener noreferrer">
-                    Compétences du tribunal
-                  </a>
-                </h3>
-                <p class="fr-card__desc">
-                  Consulter les compétences civiles, pénales et spécialisées
-                  présentées par le tribunal.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
-          <div class="fr-card fr-card--grey">
-            <div class="fr-card__body">
-              <div class="fr-card__content">
-                <h3 class="fr-card__title">
-                  <a href="https://www.tribunal-de-paris.justice.fr/75/lorganisation-du-tribunal-de-paris"
-                     target="_blank" rel="noopener noreferrer">
-                    Organisation du Tribunal de Paris
-                  </a>
-                </h3>
-                <ul class="sub-links">
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/les-services-civils" target="_blank" rel="noopener noreferrer">Les services civils</a></li>
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Les services pénaux</a></li>
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Les prestations de serments</a></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
-          <div class="fr-card fr-card--grey">
-            <div class="fr-card__body">
-              <div class="fr-card__content">
-                <h3 class="fr-card__title">Activité civile</h3>
-                <ul class="sub-links">
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Prise de date</a></li>
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Pôle de l’urgence civile</a></li>
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Pôle famille et état des personnes</a></li>
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Pôle de l’exécution</a></li>
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Activité économique et commerciale</a></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
-          <div class="fr-card fr-card--grey">
-            <div class="fr-card__body">
-              <div class="fr-card__content">
-                <h3 class="fr-card__title">Ressources du tribunal</h3>
-                <ul class="sub-links">
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/actualites-et-evenements" target="_blank" rel="noopener noreferrer">Actualités et événements</a></li>
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Chiffres clés</a></li>
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Espace presse et communiqués</a></li>
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Paris, fabrique du droit</a></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Parquets -->
-    <section class="fr-container fr-my-6w" id="parquets">
-      <h2 class="fr-h2">Parquets</h2>
-      <div class="fr-grid-row fr-grid-row--gutters">
-        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
-          <div class="fr-card fr-card--grey">
-            <div class="fr-card__body">
-              <div class="fr-card__content">
-                <h3 class="fr-card__title">
-                  <a href="https://www.tribunal-de-paris.justice.fr/75/parquet-de-paris"
-                     target="_blank" rel="noopener noreferrer">
-                    Parquet de Paris
-                  </a>
-                </h3>
-                <ul class="sub-links">
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Rôle du parquet</a></li>
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Organisation</a></li>
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Vous êtes victime d’une infraction</a></li>
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Communiqués et discours</a></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
-          <div class="fr-card fr-card--grey">
-            <div class="fr-card__body">
-              <div class="fr-card__content">
-                <h3 class="fr-card__title">
-                  <a href="https://www.tribunal-de-paris.justice.fr/75/actualites-mensuelles-parquet-national-financier"
-                     target="_blank" rel="noopener noreferrer">
-                    Parquet national financier
-                  </a>
-                </h3>
-                <ul class="sub-links">
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Présentation, missions et organisation</a></li>
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Publications et synthèses</a></li>
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Espace presse</a></li>
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Adresser une plainte ou un signalement</a></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
-          <div class="fr-card fr-card--grey">
-            <div class="fr-card__body">
-              <div class="fr-card__content">
-                <h3 class="fr-card__title">
-                  <a href="https://www.tribunal-de-paris.justice.fr/75/le-tribunal-de-paris/parquet-national-antiterroriste"
-                     target="_blank" rel="noopener noreferrer">
-                    Parquet national antiterroriste
-                  </a>
-                </h3>
-                <p class="fr-card__desc">
-                  Consulter la page officielle de présentation du PNAT.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Pôle civil -->
-    <section class="fr-container fr-my-6w" id="pole-civil">
-      <h2 class="fr-h2">Pôle civil de proximité</h2>
-      <p class="fr-text--lead">
-        Retrouvez les services civils et les informations relatives aux démarches
-        de proximité.
-      </p>
-      <ul class="quick-links">
-        <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/pole-civil-de-proximite" target="_blank" rel="noopener noreferrer">Présentation du pôle civil de proximité</a></li>
-        <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Service civil</a></li>
-        <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Protection des majeurs</a></li>
-        <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Surendettement et injonctions de payer</a></li>
-        <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Service de la nationalité française</a></li>
+    <section class="fr-container fr-my-4w" aria-label="Navigation rapide">
+      <h2 class="fr-h2">Accès rapide aux rubriques</h2>
+      <ul class="local-nav">
+        <li><a href="#le-tribunal">Présentation</a></li>
+        <li><a href="#organisation">Organisation</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#parquets">Parquets</a></li>
+        <li><a href="#pole-civil">Pôle civil</a></li>
+        <li><a href="#demarches">Démarches et droits</a></li>
+        <li><a href="#infos-pratiques">Informations pratiques</a></li>
+        <li><a href="#actualites">Actualités</a></li>
       </ul>
     </section>
 
-    <!-- Vos droits -->
-    <section class="fr-container fr-my-6w" id="vos-droits">
-      <h2 class="fr-h2">Vos droits</h2>
-      <p class="fr-text--lead">
-        Des ressources officielles pour vous orienter dans vos démarches.
+    <section class="fr-container fr-my-6w" id="le-tribunal">
+      <h2 class="fr-h2">Le Tribunal de Paris</h2>
+      <p class="fr-text--lead section-intro">
+        Le tribunal judiciaire traite des litiges et procédures qui relèvent
+        de l’ordre judiciaire, selon les règles de compétence et de procédure
+        applicables. Cette rubrique présente des repères généraux pour mieux
+        comprendre les services d’une juridiction.
       </p>
-      <div class="fr-grid-row fr-grid-row--gutters">
-        <div class="fr-col-12 fr-col-md-6">
-          <ul class="quick-links">
-            <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Accès au droit</a></li>
-            <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Aide aux victimes</a></li>
-            <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Violences conjugales : ressources officielles</a></li>
-            <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Aide juridictionnelle</a></li>
-          </ul>
-        </div>
-        <div class="fr-col-12 fr-col-md-6">
-          <ul class="quick-links">
-            <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Conciliation</a></li>
-            <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Surendettement</a></li>
-            <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Médiation familiale</a></li>
-            <li><a class="fr-link" href="https://www.justice.fr/" target="_blank" rel="noopener noreferrer">Démarches sur Justice.fr</a></li>
-          </ul>
-        </div>
-      </div>
-    </section>
 
-    <!-- Actualités -->
-    <section class="fr-container fr-my-6w" id="actualites">
-      <h2 class="fr-h2">Actualités et événements</h2>
-      <p>
-        Les actualités changent au fil du temps. Consultez la page officielle
-        pour lire les dernières publications et annonces.
-      </p>
-      <a class="fr-btn fr-btn--secondary"
-         href="https://www.tribunal-de-paris.justice.fr/75/actualites-et-evenements"
-         target="_blank" rel="noopener noreferrer">
-        Voir les actualités officielles
-      </a>
-    </section>
-
-    <!-- Infos pratiques -->
-    <section class="fr-container fr-my-6w" id="infos-pratiques">
-      <h2 class="fr-h2">Informations pratiques</h2>
       <div class="fr-grid-row fr-grid-row--gutters">
-        <div class="fr-col-12 fr-col-md-6">
-          <div class="fr-card fr-card--grey">
+        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+          <article class="fr-card fr-card--grey content-card">
             <div class="fr-card__body">
               <div class="fr-card__content">
-                <h3 class="fr-card__title">
-                  <a href="https://www.tribunal-de-paris.justice.fr/75/infos-pratiques"
-                     target="_blank" rel="noopener noreferrer">
-                    Accès et coordonnées
-                  </a>
-                </h3>
+                <h3 class="fr-card__title">Présentation générale</h3>
                 <p class="fr-card__desc">
-                  Adresse, accès et informations d’accueil publiés par le tribunal.
+                  Une juridiction regroupe plusieurs services et acteurs :
+                  magistrats, greffes et personnels chargés de contribuer au
+                  fonctionnement de la justice.
+                </p>
+                <p>
+                  Les modalités d’accueil, la compétence territoriale et les
+                  coordonnées exactes sont à vérifier auprès des sources
+                  institutionnelles avant tout déplacement ou envoi de document.
                 </p>
               </div>
             </div>
-          </div>
+          </article>
         </div>
 
-        <div class="fr-col-12 fr-col-md-6">
-          <div class="fr-card fr-card--grey">
+        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+          <article class="fr-card fr-card--grey content-card">
             <div class="fr-card__body">
               <div class="fr-card__content">
-                <h3 class="fr-card__title">
-                  <a href="https://www.tribunal-de-paris.justice.fr/75/plan-site"
-                     target="_blank" rel="noopener noreferrer">
-                    Contact et accessibilité
-                  </a>
-                </h3>
-                <ul class="sub-links">
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Nous contacter</a></li>
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Règles d’accès et objets non autorisés</a></li>
-                  <li><a class="fr-link" href="https://www.tribunal-de-paris.justice.fr/75/plan-site" target="_blank" rel="noopener noreferrer">Accessibilité des personnes en situation de handicap</a></li>
+                <h3 class="fr-card__title">Le palais de Justice</h3>
+                <p class="fr-card__desc">
+                  Un palais de Justice accueille des services judiciaires et
+                  des personnes convoquées, accompagnées ou venues pour une
+                  démarche autorisée.
+                </p>
+                <ul>
+                  <li>Prévoir le temps nécessaire pour les contrôles d’accès.</li>
+                  <li>Apporter la convocation et une pièce d’identité si cela est demandé.</li>
+                  <li>Vérifier les conditions d’accès avant de se déplacer.</li>
                 </ul>
               </div>
             </div>
-          </div>
+          </article>
+        </div>
+
+        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Accueil des publics</h3>
+                <p class="fr-card__desc">
+                  L’accueil peut orienter les visiteurs vers le service indiqué
+                  sur leur convocation ou dans les instructions reçues.
+                </p>
+                <p>
+                  Les modalités d’accueil des avocats, groupes, personnes
+                  handicapées et autres visiteurs peuvent varier selon le
+                  service et la situation.
+                </p>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Espace propre à l'application -->
-    <section class="fr-container fr-my-6w" id="espace-personnel">
-      <h2 class="fr-h2">Espace personnel de ce portail</h2>
-      <div class="fr-callout">
+    <section class="fr-container fr-my-6w" id="organisation">
+      <h2 class="fr-h2">Organisation de la juridiction</h2>
+      <p class="fr-text--lead section-intro">
+        Les services sont organisés selon la nature des affaires et les
+        fonctions exercées. L’intitulé d’un service ne permet pas à lui seul
+        de déterminer où adresser une demande : il faut suivre les indications
+        figurant sur les documents reçus ou obtenir une orientation adaptée.
+      </p>
+
+      <div class="fr-grid-row fr-grid-row--gutters">
+        <div class="fr-col-12 fr-col-md-6">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Services civils</h3>
+                <p class="fr-card__desc">
+                  Les services civils interviennent dans des affaires entre
+                  personnes, organismes ou entreprises, selon les règles
+                  applicables à chaque contentieux.
+                </p>
+                <ul>
+                  <li>Affaires familiales et état des personnes ;</li>
+                  <li>Litiges civils et demandes en urgence ;</li>
+                  <li>Exécution de décisions et mesures civiles ;</li>
+                  <li>Contentieux économiques ou spécialisés.</li>
+                </ul>
+                <p>
+                  Ces exemples sont généraux : tous les dossiers ne relèvent
+                  pas nécessairement du même service.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="fr-col-12 fr-col-md-6">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Services pénaux</h3>
+                <p class="fr-card__desc">
+                  Les services pénaux interviennent dans le traitement des
+                  infractions et des procédures pénales. Les étapes et les
+                  interlocuteurs dépendent notamment de la procédure concernée.
+                </p>
+                <ul>
+                  <li>Audience et convocations ;</li>
+                  <li>Instruction et actes de procédure ;</li>
+                  <li>Exécution ou aménagement des peines ;</li>
+                  <li>Accueil et orientation des victimes.</li>
+                </ul>
+                <p>
+                  Une personne convoquée doit se reporter aux indications
+                  figurant sur sa convocation.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="fr-col-12 fr-col-md-6">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Greffe et suivi des dossiers</h3>
+                <p class="fr-card__desc">
+                  Le greffe assure des fonctions essentielles au traitement
+                  des procédures et à la conservation de certains actes.
+                  Les modalités de communication d’un dossier dépendent de
+                  la procédure et de la qualité de la personne qui en fait
+                  la demande.
+                </p>
+                <p>
+                  N’envoyez pas de pièces sensibles à une adresse non vérifiée.
+                  Utilisez uniquement le canal indiqué par le service compétent.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="fr-col-12 fr-col-md-6">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Prestations de serment</h3>
+                <p class="fr-card__desc">
+                  Certaines fonctions ou professions peuvent être soumises à
+                  une prestation de serment. La procédure, les pièces requises
+                  et les modalités de prise de rendez-vous varient selon le
+                  statut concerné.
+                </p>
+                <p>
+                  Vérifiez les instructions propres à votre profession avant
+                  de constituer ou d’envoyer un dossier.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr-container fr-my-6w" id="competences">
+      <h2 class="fr-h2">Compétences : quel type de service peut être concerné ?</h2>
+      <p class="fr-text--lead section-intro">
+        Le choix de la juridiction ou du service dépend de plusieurs éléments :
+        la nature du litige, les personnes concernées, le lieu pertinent et les
+        règles de procédure. Les exemples ci-dessous servent uniquement de
+        repères et ne déterminent pas la juridiction compétente dans un cas précis.
+      </p>
+
+      <div class="fr-grid-row fr-grid-row--gutters">
+        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Litiges civils</h3>
+                <p>
+                  Différends entre personnes ou organisations, demandes
+                  d’indemnisation, obligations, responsabilité ou autres
+                  questions de droit civil.
+                </p>
+                <p>
+                  La procédure à suivre dépend de la demande, de son montant
+                  et des règles propres au dossier.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Affaires familiales</h3>
+                <p>
+                  Certaines questions liées à la famille ou à l’état des
+                  personnes peuvent relever de services spécialisés.
+                </p>
+                <p>
+                  Les démarches et pièces à fournir varient selon la demande.
+                  Une situation urgente ou présentant un danger nécessite
+                  une orientation appropriée sans attendre une information
+                  générale en ligne.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Affaires pénales</h3>
+                <p>
+                  Les procédures pénales concernent les infractions et les
+                  suites qui peuvent leur être données. Les droits et
+                  obligations dépendent de la situation de chacun dans la
+                  procédure.
+                </p>
+                <p>
+                  En cas de convocation, lisez attentivement les documents
+                  reçus et demandez conseil à un professionnel si nécessaire.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Urgence et mesures provisoires</h3>
+                <p>
+                  Certaines situations permettent de solliciter une procédure
+                  urgente ou une mesure provisoire, sous des conditions
+                  précises définies par les textes.
+                </p>
+                <p>
+                  L’urgence ne signifie pas que toute demande sera acceptée :
+                  les conditions et justificatifs sont propres à chaque cas.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Contentieux économiques</h3>
+                <p>
+                  Certains litiges économiques ou financiers peuvent relever
+                  de formations spécialisées. La qualification exacte dépend
+                  notamment des parties et de la nature du litige.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Vérifier avant d’agir</h3>
+                <p>
+                  Avant d’envoyer une demande, vérifiez la compétence du
+                  service, le mode de saisine, les délais applicables et
+                  les documents requis à partir d’une source institutionnelle
+                  à jour ou avec l’aide d’un professionnel du droit.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr-container fr-my-6w" id="parquets">
+      <h2 class="fr-h2">Parquets et action publique</h2>
+      <p class="fr-text--lead section-intro">
+        Le ministère public intervient dans les conditions prévues par la loi.
+        Son rôle et les modalités de contact dépendent du type d’affaire et
+        de la procédure. Cette présentation est informative et ne permet pas
+        de déposer une plainte ou un signalement sur ce portail.
+      </p>
+
+      <div class="fr-grid-row fr-grid-row--gutters">
+        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Parquet de Paris</h3>
+                <p>
+                  Le parquet représente le ministère public. Il reçoit et
+                  oriente les informations concernant les infractions dans
+                  le cadre défini par la loi, puis décide des suites relevant
+                  de ses attributions.
+                </p>
+                <p>
+                  Ce site ne reçoit aucune plainte et ne transmet aucun
+                  signalement aux autorités.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Parquet national financier</h3>
+                <p>
+                  Cette juridiction spécialisée traite, dans son champ de
+                  compétence légal, certaines affaires complexes relevant
+                  notamment de la délinquance économique et financière.
+                </p>
+                <p>
+                  La compétence dépend des faits et des critères prévus par
+                  les textes ; elle ne peut pas être déterminée par cette
+                  description générale.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Parquet national antiterroriste</h3>
+                <p>
+                  Cette autorité spécialisée intervient dans les procédures
+                  relevant de son champ de compétence légal en matière de
+                  terrorisme et de crimes contre l’humanité.
+                </p>
+                <p>
+                  En cas de danger immédiat, contactez les services d’urgence
+                  plutôt que d’utiliser un formulaire de ce portail.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="fr-callout fr-my-3w">
+        <h3 class="fr-callout__title">Victime ou témoin d’une infraction</h3>
         <p class="fr-callout__text">
-          Cette rubrique appartient à l’application indépendante et ne constitue
-          pas un service officiel du Tribunal de Paris.
-        </p>
-        <p class="fr-mt-2w">
-          <a class="fr-btn" href="connexion.html">Connexion / Créer un compte</a>
-          <a class="fr-btn fr-btn--secondary fr-ml-1w" href="dossiers.html">Accéder aux dossiers</a>
+          Ce portail indépendant ne remplace pas un dépôt de plainte, un
+          signalement officiel ou un accompagnement spécialisé. En situation
+          de danger immédiat, contactez les services d’urgence compétents.
+          Pour une démarche non urgente, recherchez le canal officiel adapté
+          à votre situation.
         </p>
       </div>
     </section>
 
-    <!-- Statistiques de l'application -->
+    <section class="fr-container fr-my-6w" id="pole-civil">
+      <h2 class="fr-h2">Pôle civil de proximité</h2>
+      <p class="fr-text--lead section-intro">
+        Les services de proximité peuvent traiter différents types de demandes
+        civiles selon les règles applicables. Le nom du service, ses conditions
+        de saisine et les documents demandés doivent être confirmés avant
+        toute démarche.
+      </p>
+
+      <div class="fr-grid-row fr-grid-row--gutters">
+        <div class="fr-col-12 fr-col-md-6">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Demandes civiles du quotidien</h3>
+                <p>
+                  Certains litiges de la vie courante peuvent être soumis à
+                  une juridiction civile. Selon le sujet, une tentative
+                  préalable de règlement amiable ou une formalité particulière
+                  peut être nécessaire.
+                </p>
+                <ul>
+                  <li>Identifier précisément la nature de la demande ;</li>
+                  <li>Conserver contrats, courriers et justificatifs ;</li>
+                  <li>Vérifier les délais et les règles de saisine.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="fr-col-12 fr-col-md-6">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Protection des majeurs</h3>
+                <p>
+                  Des mesures de protection peuvent être envisagées lorsqu’une
+                  personne ne peut plus protéger seule ses intérêts, dans
+                  les conditions prévues par la loi.
+                </p>
+                <p>
+                  La demande, les certificats et les justificatifs requis
+                  dépendent de la mesure sollicitée. Une évaluation médicale
+                  ou sociale peut être nécessaire.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="fr-col-12 fr-col-md-6">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Surendettement</h3>
+                <p>
+                  Les personnes confrontées à des difficultés importantes
+                  pour rembourser leurs dettes peuvent se renseigner sur la
+                  procédure de traitement du surendettement et ses conditions.
+                </p>
+                <p>
+                  Il est important de préparer un état complet de la situation
+                  financière et de vérifier auprès des organismes compétents
+                  les démarches actuellement applicables.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="fr-col-12 fr-col-md-6">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Nationalité et état des personnes</h3>
+                <p>
+                  Les demandes liées à la nationalité ou à l’état civil
+                  obéissent à des règles et à des pièces justificatives
+                  spécifiques. La compétence dépend de la nature de la
+                  demande et de la situation de la personne.
+                </p>
+                <p>
+                  Vérifiez le service compétent et la liste des documents
+                  avant tout envoi.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr-container fr-my-6w" id="demarches">
+      <h2 class="fr-h2">Démarches et droits des justiciables</h2>
+      <p class="fr-text--lead section-intro">
+        Préparer ses documents, comprendre la convocation et demander une
+        orientation adaptée peut faciliter une démarche. Les informations
+        de cette rubrique sont générales : elles ne constituent pas une
+        consultation juridique.
+      </p>
+
+      <div class="fr-grid-row fr-grid-row--gutters">
+        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Avant une démarche</h3>
+                <ul>
+                  <li>Définir clairement l’objet de la demande ;</li>
+                  <li>Rassembler les courriers et justificatifs utiles ;</li>
+                  <li>Vérifier l’identité du service destinataire ;</li>
+                  <li>Noter les dates et conserver une copie des envois.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Aide juridictionnelle</h3>
+                <p>
+                  Selon les ressources et la nature de la procédure, une
+                  personne peut éventuellement demander une prise en charge
+                  totale ou partielle des frais de justice.
+                </p>
+                <p>
+                  Les conditions, formulaires et justificatifs doivent être
+                  vérifiés selon les règles en vigueur au moment de la demande.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Aide aux victimes</h3>
+                <p>
+                  Une victime peut rechercher une information juridique,
+                  un accompagnement psychologique ou une aide dans ses
+                  démarches auprès de structures spécialisées.
+                </p>
+                <p>
+                  En cas de danger immédiat, utilisez les services d’urgence
+                  adaptés à la situation.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Règlement amiable</h3>
+                <p>
+                  Selon le litige, une discussion, une médiation, une
+                  conciliation ou un autre mode amiable peut aider à rechercher
+                  une solution sans audience.
+                </p>
+                <p>
+                  Le recours à un mode amiable n’est pas adapté à toutes les
+                  situations et ne doit pas faire perdre de vue les délais
+                  applicables.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Convocation et audience</h3>
+                <p>
+                  Lisez attentivement la convocation : elle indique
+                  généralement les informations nécessaires pour identifier
+                  l’affaire, la date, le lieu et les éventuelles consignes.
+                </p>
+                <p>
+                  En cas d’empêchement ou de question, utilisez les coordonnées
+                  ou instructions figurant sur le document reçu.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Confidentialité des documents</h3>
+                <p>
+                  Ne transmettez pas de pièces d’identité, données de santé,
+                  informations bancaires ou documents judiciaires via ce
+                  portail, sauf si son responsable a mis en place un dispositif
+                  sécurisé et vous a explicitement indiqué de le faire.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr-container fr-my-6w" id="infos-pratiques">
+      <h2 class="fr-h2">Informations pratiques</h2>
+
+      <div class="local-note fr-my-3w">
+        <strong>À compléter et à vérifier :</strong>
+        cette page ne publie volontairement pas d’adresse, d’horaires,
+        de numéro de téléphone ou de consignes d’accès non vérifiés.
+        Ajoutez ces renseignements uniquement après confirmation auprès
+        d’une source institutionnelle récente, et indiquez la date de
+        dernière vérification.
+      </div>
+
+      <div class="fr-grid-row fr-grid-row--gutters">
+        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Adresse et accès</h3>
+                <p>
+                  Avant un déplacement, vérifiez l’adresse exacte du service,
+                  l’entrée à utiliser, les transports disponibles et les
+                  éventuelles restrictions d’accès.
+                </p>
+                <p>
+                  Les coordonnées doivent être ajoutées ici par le responsable
+                  du site après vérification et être accompagnées d’une date
+                  de mise à jour.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Horaires et accueil</h3>
+                <p>
+                  Les horaires peuvent différer selon le service, les périodes
+                  de fermeture et les modalités d’accueil. Vérifiez-les avant
+                  de vous déplacer.
+                </p>
+                <p>
+                  Ne vous présentez pas à un guichet sur la seule base
+                  d’horaires recopiés ou non datés.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Accessibilité</h3>
+                <p>
+                  Les besoins d’accès peuvent concerner le cheminement,
+                  l’accueil, l’audition, la vision ou l’accompagnement.
+                  Contactez le service concerné en amont pour vérifier les
+                  solutions disponibles.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Sécurité et objets autorisés</h3>
+                <p>
+                  Des contrôles peuvent être effectués à l’entrée. Les objets
+                  autorisés, les consignes de sécurité et les conditions
+                  d’accès doivent être vérifiés avant la visite.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Contacter un service</h3>
+                <p>
+                  Utilisez uniquement les coordonnées d’un service que vous
+                  avez vérifiées. Évitez d’envoyer des données personnelles
+                  ou des pièces sensibles par un canal non sécurisé.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+          <article class="fr-card fr-card--grey content-card">
+            <div class="fr-card__body">
+              <div class="fr-card__content">
+                <h3 class="fr-card__title">Mise à jour des informations</h3>
+                <p>
+                  Ajoutez ici une date de vérification pour chaque
+                  renseignement pratique, par exemple :
+                  <em>« Informations vérifiées le JJ/MM/AAAA »</em>.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr-container fr-my-6w" id="actualites">
+      <h2 class="fr-h2">Actualités et événements</h2>
+      <p class="fr-text--lead">
+        Cette rubrique est réservée aux actualités publiées par le responsable
+        de ce portail. Ne présentez pas une annonce comme une communication
+        officielle du tribunal sans autorisation et vérification.
+      </p>
+
+      <div class="fr-callout">
+        <h3 class="fr-callout__title">Aucune actualité locale publiée</h3>
+        <p class="fr-callout__text">
+          Ajoutez ici vos propres informations, avec leur date, leur source
+          et une indication claire de leur caractère indépendant.
+        </p>
+      </div>
+    </section>
+
+    <section class="fr-container fr-my-6w" id="presse">
+      <h2 class="fr-h2">Presse et publications</h2>
+      <p>
+        Cette rubrique peut accueillir les communiqués et publications
+        produits par le responsable du portail. N’utilisez pas de logo,
+        d’en-tête ou de présentation laissant croire qu’un document est
+        publié par une autorité si ce n’est pas le cas.
+      </p>
+      <ul>
+        <li>Indiquer l’auteur et la date de publication ;</li>
+        <li>Préciser si le document est un résumé ou un texte original ;</li>
+        <li>Ne pas publier de données personnelles ou d’informations protégées.</li>
+      </ul>
+    </section>
+
+    <section class="fr-container fr-my-6w" id="espace-personnel">
+      <h2 class="fr-h2">Espace personnel de cette application</h2>
+      <div class="fr-callout">
+        <p class="fr-callout__text">
+          Cet espace appartient à l’application indépendante. Il ne constitue
+          pas un service de dépôt ou de suivi officiel du Tribunal de Paris.
+        </p>
+        <ul class="fr-btns-group fr-btns-group--inline">
+          <li>
+            <a class="fr-btn" href="connexion.html">
+              Connexion / Créer un compte
+            </a>
+          </li>
+          <li>
+            <a class="fr-btn fr-btn--secondary" href="dossiers.html">
+              Mes dossiers
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <section class="fr-container fr-my-6w" aria-labelledby="stats-title">
-      <h2 class="fr-h2" id="stats-title">Statistiques de l’application</h2>
+      <h2 class="fr-h2" id="stats-title">
+        Statistiques de cette application
+      </h2>
       <p class="fr-text--sm fr-text--mention-grey">
-        Ces chiffres concernent uniquement cette application, pas l’activité officielle du tribunal.
+        Ces chiffres concernent uniquement cette application ; ils ne
+        représentent pas l’activité officielle d’une juridiction.
       </p>
 
       <div class="fr-grid-row fr-grid-row--gutters">
@@ -554,6 +1007,7 @@
             </div>
           </div>
         </div>
+
         <div class="fr-col-12 fr-col-md-4">
           <div class="fr-tile fr-tile--horizontal">
             <div class="fr-tile__body">
@@ -564,6 +1018,7 @@
             </div>
           </div>
         </div>
+
         <div class="fr-col-12 fr-col-md-4">
           <div class="fr-tile fr-tile--horizontal">
             <div class="fr-tile__body">
@@ -578,7 +1033,6 @@
     </section>
   </main>
 
-  <!-- Fenêtre de profil -->
   <dialog id="modal-profile"
           class="fr-modal"
           role="dialog"
@@ -611,29 +1065,45 @@
                   <div class="fr-col-12 fr-col-md-6">
                     <div class="fr-input-group">
                       <label class="fr-label" for="prof-firstname">Prénom</label>
-                      <input class="fr-input" type="text" id="prof-firstname" required>
+                      <input class="fr-input"
+                             type="text"
+                             id="prof-firstname"
+                             required>
                     </div>
                   </div>
+
                   <div class="fr-col-12 fr-col-md-6">
                     <div class="fr-input-group">
                       <label class="fr-label" for="prof-lastname">Nom</label>
-                      <input class="fr-input" type="text" id="prof-lastname" required>
+                      <input class="fr-input"
+                             type="text"
+                             id="prof-lastname"
+                             required>
                     </div>
                   </div>
                 </div>
 
                 <div class="fr-input-group">
-                  <label class="fr-label" for="prof-service">Service / Affectation</label>
-                  <input class="fr-input" type="text" id="prof-service" disabled>
+                  <label class="fr-label" for="prof-service">
+                    Service / Affectation
+                  </label>
+                  <input class="fr-input"
+                         type="text"
+                         id="prof-service"
+                         disabled>
                 </div>
 
                 <div class="fr-input-group">
-                  <label class="fr-label" for="prof-matricule">Matricule</label>
+                  <label class="fr-label" for="prof-matricule">
+                    Matricule / NIGEND
+                  </label>
                   <input class="fr-input" type="text" id="prof-matricule">
                 </div>
 
                 <div class="fr-input-group">
-                  <label class="fr-label" for="prof-dob">Date de naissance</label>
+                  <label class="fr-label" for="prof-dob">
+                    Date de naissance
+                  </label>
                   <input class="fr-input" type="date" id="prof-dob">
                 </div>
 
@@ -642,14 +1112,20 @@
                   <input class="fr-input" type="tel" id="prof-phone">
                 </div>
 
-                <div class="fr-btns-group fr-btns-group--inline">
-                  <button type="submit" class="fr-btn">Enregistrer</button>
-                  <button type="button"
-                          class="fr-btn fr-btn--secondary"
-                          onclick="logout()">
-                    Se déconnecter
-                  </button>
-                </div>
+                <ul class="fr-btns-group fr-btns-group--inline">
+                  <li>
+                    <button type="submit" class="fr-btn">
+                      Enregistrer
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button"
+                            class="fr-btn fr-btn--secondary"
+                            onclick="logout()">
+                      Se déconnecter
+                    </button>
+                  </li>
+                </ul>
               </form>
             </div>
           </div>
@@ -662,29 +1138,27 @@
     <div class="fr-container">
       <div class="fr-footer__body">
         <div class="fr-footer__brand">
-          <p class="fr-logo">Projet<br>indépendant</p>
+          <p class="fr-logo">Portail<br>indépendant</p>
         </div>
         <div class="fr-footer__content">
           <p class="fr-footer__content-desc">
-            Portail indépendant. Les informations officielles et les démarches
-            sont accessibles sur les sites institutionnels liés depuis cette page.
+            Site indépendant à vocation informative. Il ne représente pas
+            le Tribunal judiciaire de Paris et ne reçoit pas de démarches
+            officielles.
           </p>
         </div>
       </div>
+
       <div class="fr-footer__bottom">
         <ul class="fr-footer__bottom-list">
           <li class="fr-footer__bottom-item">
-            <a class="fr-footer__bottom-link"
-               href="https://www.tribunal-de-paris.justice.fr/75"
-               target="_blank" rel="noopener noreferrer">
-              Site officiel du Tribunal de Paris
-            </a>
+            <a class="fr-footer__bottom-link" href="#content">Retour en haut</a>
           </li>
           <li class="fr-footer__bottom-item">
             <a class="fr-footer__bottom-link" href="connexion.html">Connexion</a>
           </li>
           <li class="fr-footer__bottom-item">
-            <a class="fr-footer__bottom-link" href="dossiers.html">Dossiers de l’application</a>
+            <a class="fr-footer__bottom-link" href="dossiers.html">Dossiers</a>
           </li>
         </ul>
       </div>
@@ -710,7 +1184,7 @@
       ].filter(Boolean).join(' ') || user.name || 'Mon espace';
 
       const authButton = document.getElementById('header-auth-btn');
-      authButton.textContent = `${name} — Mes dossiers`;
+      authButton.textContent = name + ' — Mes dossiers';
       authButton.href = 'dossiers.html';
 
       document.getElementById('header-profile-item').style.display = 'block';
@@ -723,6 +1197,10 @@
       if (isProcureur || user.is_rh === true || grade.includes('rh')) {
         document.getElementById('header-admin-item').style.display = 'block';
       }
+
+      const heroButton = document.getElementById('hero-cta-btn');
+      heroButton.textContent = 'Accéder à mes dossiers';
+      heroButton.href = 'dossiers.html';
     }
 
     async function loadHomeStats() {
@@ -734,12 +1212,13 @@
 
       if (error || !data) return;
 
-      const closed = data.filter(d =>
-        d.status === 'Validé' || d.status === 'Clôturé'
+      const closed = data.filter(item =>
+        item.status === 'Validé' || item.status === 'Clôturé'
       ).length;
 
       document.getElementById('stat-total').textContent = data.length;
-      document.getElementById('stat-active').textContent = data.length - closed;
+      document.getElementById('stat-active').textContent =
+        data.length - closed;
       document.getElementById('stat-closed').textContent = closed;
     }
 
@@ -749,10 +1228,13 @@
 
       document.getElementById('profile-alert').style.display = 'none';
       document.getElementById('prof-firstname').value =
-        user.first_name || user.firstName || '';
+        user.first_name || user.firstName ||
+        (user.name ? user.name.split(' ')[0] : '');
       document.getElementById('prof-lastname').value =
-        user.last_name || user.lastName || '';
-      document.getElementById('prof-service').value = user.service || 'Civil';
+        user.last_name || user.lastName ||
+        (user.name ? user.name.split(' ').slice(1).join(' ') : '');
+      document.getElementById('prof-service').value =
+        user.service || 'Non renseigné';
       document.getElementById('prof-matricule').value =
         user.matricule || user.nigend || '';
       document.getElementById('prof-dob').value =
@@ -775,9 +1257,10 @@
       const updates = {
         first_name: firstName,
         last_name: lastName,
-        name: `${firstName} ${lastName}`.trim(),
+        name: (firstName + ' ' + lastName).trim(),
         matricule: document.getElementById('prof-matricule').value.trim(),
-        date_naissance: document.getElementById('prof-dob').value || null,
+        date_naissance:
+          document.getElementById('prof-dob').value || null,
         telephone: document.getElementById('prof-phone').value.trim()
       };
 
