@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Accueil - Tribunal de Paris | Ministère de la Justice</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.min.css">
+<style>
+/* Présentation complémentaire limitée aux besoins éditoriaux ; couleurs et composants DSFR. */
+.institution-hero,
+.recruit-hero { background-color: var(--background-alt-blue-france); }
+.eyebrow { color: var(--text-title-blue-france); font-weight: 700; }
+.content-narrow { max-width: 52rem; }
+.offer-card { height: 100%; }
+.offer-card .fr-card__content { display: flex; flex-direction: column; height: 100%; }
+.offer-description { white-space: pre-line; }
+.table-wrap { max-width: 100%; overflow-x: auto; }
+.candidate-table { width: 100%; border-collapse: collapse; }
+.candidate-table th, .candidate-table td { padding: .75rem; border-bottom: 1px solid var(--border-default-grey); text-align: left; vertical-align: top; }
+.candidate-table td { min-width: 7.5rem; max-width: 22.5rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=2"></script>
 </head>
@@ -80,7 +94,7 @@
 
   <main role="main" id="content">
     <!-- Bandeau d'accueil -->
-    <section class="fr-py-6w" style="background-color: var(--background-alt-blue-france);">
+    <section class="institution-hero fr-py-6w">
       <div class="fr-container">
         <div class="fr-grid-row fr-grid-row--gutters fr-grid-row--middle">
           <div class="fr-col-12 fr-col-md-8">
