@@ -274,3 +274,297 @@ button { font: inherit; }
 .audience-card p { margin: 0 0 1.2rem; color: var(--muted); font-size: .92rem; }
 .audience-card .card-arrow { position: static; margin-top: auto; color: var(--blue); font-weight: 800; }
 @media (max-width: 760px) { .grid--3, .audience-grid { grid-template-columns: 1fr; } .audience-card { min-height: 12rem; } }
+
+
+/* Thème nuit transversal : l’attribut est posé sur <html> avant le premier rendu. */
+:root {
+  --focus-ring: #0a76f6;
+  --surface-soft: #f6f6f9;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e8edf3;
+  --muted: #bdc7d2;
+  --line: #3a4857;
+  --paper: #161f29;
+  --wash: #0d141c;
+  --surface-soft: #1d2935;
+  --blue: #b5bdff;
+  --navy: #dce6f2;
+  --red: #ff8991;
+  --green: #75d69a;
+  --amber: #ffd08b;
+  --shadow: 0 12px 36px rgb(0 0 0 / 32%);
+  --focus-ring: #8bbcff;
+  --background-default-grey: #161f29;
+  --background-alt-grey: #1d2935;
+  --background-alt-blue-france: #1a2c3e;
+  --background-alt-blue-france-hover: #253b50;
+  --background-contrast-grey: #25313e;
+  --background-contrast-blue-france: #1d3045;
+  --text-default-grey: #e8edf3;
+  --text-title-grey: #f3f6fa;
+  --text-title-blue-france: #d2d8ff;
+  --text-mention-grey: #bdc7d2;
+  --text-action-high-blue-france: #c3caff;
+  --border-default-grey: #465462;
+  --border-plain-grey: #465462;
+  --border-action-high-blue-france: #aeb8ff;
+  --background-action-high-blue-france: #4b51b8;
+  --background-action-high-blue-france-hover: #6269d4;
+  --background-action-high-blue-france-active: #777df0;
+  --background-default-grey-hover: #202c38;
+  --background-default-grey-active: #2a3744;
+  background: var(--wash);
+  color: var(--ink);
+}
+html[data-theme="dark"] body {
+  color: var(--ink);
+  background-color: var(--wash);
+}
+html[data-theme="dark"] a { color: #c3caff; }
+html[data-theme="dark"] a:hover { color: #fff; }
+html[data-theme="dark"] :focus-visible { outline-color: var(--focus-ring); }
+html[data-theme="dark"] .site-header,
+html[data-theme="dark"] .utility,
+html[data-theme="dark"] .steps-section,
+html[data-theme="dark"] .quick-card,
+html[data-theme="dark"] .news-feature,
+html[data-theme="dark"] .practical-card,
+html[data-theme="dark"] .site-footer,
+html[data-theme="dark"] .fr-header,
+html[data-theme="dark"] .fr-header__body,
+html[data-theme="dark"] .fr-header__menu,
+html[data-theme="dark"] .fr-nav,
+html[data-theme="dark"] .fr-modal,
+html[data-theme="dark"] .fr-card,
+html[data-theme="dark"] .fr-tile,
+html[data-theme="dark"] .fr-accordion__title,
+html[data-theme="dark"] .fr-accordion__btn,
+html[data-theme="dark"] .fr-table,
+html[data-theme="dark"] .fr-table table,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .surface {
+  color: var(--ink);
+  background-color: var(--paper);
+  border-color: var(--line);
+}
+html[data-theme="dark"] .hero,
+html[data-theme="dark"] .institution-hero,
+html[data-theme="dark"] .recruit-hero,
+html[data-theme="dark"] .fr-callout,
+html[data-theme="dark"] .fr-notice {
+  background-color: #1a2c3e;
+  color: var(--ink);
+}
+html[data-theme="dark"] .hero { background: #14283b; }
+html[data-theme="dark"] .hero h1,
+html[data-theme="dark"] .hero h2,
+html[data-theme="dark"] .quick-heading h2,
+html[data-theme="dark"] .section-intro h2,
+html[data-theme="dark"] .practical h2,
+html[data-theme="dark"] .section-top h2,
+html[data-theme="dark"] .news-content h3,
+html[data-theme="dark"] .quick-card strong,
+html[data-theme="dark"] .resource-list strong,
+html[data-theme="dark"] .practical-block h3,
+html[data-theme="dark"] .brand strong,
+html[data-theme="dark"] .brand-footer strong,
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] .fr-header__service-title,
+html[data-theme="dark"] .fr-card__title,
+html[data-theme="dark"] .fr-tile__title {
+  color: #e5edf7;
+}
+html[data-theme="dark"] .navigation,
+html[data-theme="dark"] .navigation a,
+html[data-theme="dark"] .footer-col,
+html[data-theme="dark"] .footer-bottom,
+html[data-theme="dark"] .news-content,
+html[data-theme="dark"] .practical-block p,
+html[data-theme="dark"] .fr-text--mention-grey,
+html[data-theme="dark"] .fr-header__service-tagline,
+html[data-theme="dark"] .fr-breadcrumb__link {
+  color: var(--ink);
+}
+html[data-theme="dark"] .menu-toggle,
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] .fr-input,
+html[data-theme="dark"] .fr-select,
+html[data-theme="dark"] .fr-fieldset,
+html[data-theme="dark"] .fr-fieldset__content,
+html[data-theme="dark"] .fr-search-bar {
+  color: var(--ink);
+  background-color: #111923;
+  border-color: var(--line);
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder { color: #aeb9c6; opacity: 1; }
+html[data-theme="dark"] th,
+html[data-theme="dark"] td,
+html[data-theme="dark"] .fr-table th,
+html[data-theme="dark"] .fr-table td { border-color: var(--line); }
+html[data-theme="dark"] .fr-tag,
+html[data-theme="dark"] .alert,
+html[data-theme="dark"] .notice { color: var(--ink); background-color: #25313e; }
+html[data-theme="dark"] .alert--success { background-color: #193528; }
+html[data-theme="dark"] .alert--warning { background-color: #3b2c19; }
+html[data-theme="dark"] .login-link:hover,
+html[data-theme="dark"] .menu-toggle:hover,
+html[data-theme="dark"] .resource-list > a:hover { background-color: #25313e; }
+html[data-theme="dark"] .theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .42rem;
+  min-height: 2.35rem;
+  margin: .25rem .35rem;
+  padding: .42rem .68rem;
+  border: 1px solid currentColor;
+  border-radius: .25rem;
+  color: #252f3a;
+  background: #fff;
+  font-family: inherit;
+  font-size: .8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .16s ease, color .16s ease, border-color .16s ease;
+}
+html[data-theme="dark"] .theme-toggle { color: #edf2f7; background: #202c38; border-color: #7f91a3; }
+.theme-toggle:hover { background: #edf0ff; }
+html[data-theme="dark"] .theme-toggle:hover { background: #344456; }
+.theme-toggle-icon { font-size: 1rem; line-height: 1; }
+@media (max-width: 680px) {
+  .theme-toggle { min-height: 2.15rem; margin: .2rem; padding: .35rem .52rem; font-size: .75rem; }
+}
+
+/* Équivalents des surfaces DSFR courantes pour garder les composants cohérents. */
+html[data-theme="dark"] {
+  --background-alt-blue-france: #1b2d40;
+  --background-alt-blue-france-hover: #253b50;
+  --background-alt-blue-france-active: #2e465c;
+  --background-alt-grey: #1d2935;
+  --background-alt-grey-hover: #273542;
+  --background-alt-grey-active: #313f4c;
+  --background-contrast-grey: #25313e;
+  --background-contrast-blue-france: #21364a;
+  --background-action-low-blue-france: #293447;
+  --background-action-low-blue-france-hover: #35435a;
+  --background-action-low-blue-france-active: #404f67;
+  --background-default-grey-hover: #202c38;
+  --background-default-grey-active: #2a3744;
+  --text-default-grey: #e8edf3;
+  --text-mention-grey: #bdc7d2;
+  --text-title-grey: #f3f6fa;
+  --text-label-grey: #d5dde6;
+  --text-disabled-grey: #9ba8b5;
+  --border-default-grey: #465462;
+  --border-plain-grey: #465462;
+  --border-contrast-grey: #8190a0;
+  --border-action-high-blue-france: #aeb8ff;
+  --background-default-success: #173626;
+  --background-default-warning: #3d2e1a;
+  --background-default-error: #3d2025;
+  --text-default-success: #8edba8;
+  --text-default-warning: #ffd08b;
+  --text-default-error: #ff9ba1;
+  --border-default-success: #43865b;
+  --border-default-warning: #9b6d31;
+  --border-default-error: #9e4c55;
+}
+html[data-theme="dark"] .fr-footer,
+html[data-theme="dark"] .fr-footer__top,
+html[data-theme="dark"] .fr-footer__content,
+html[data-theme="dark"] .fr-breadcrumb,
+html[data-theme="dark"] .fr-sidemenu,
+html[data-theme="dark"] .fr-tabs,
+html[data-theme="dark"] .fr-tabs__panel,
+html[data-theme="dark"] .fr-accordion,
+html[data-theme="dark"] .fr-accordion__title,
+html[data-theme="dark"] .fr-summary,
+html[data-theme="dark"] .fr-highlight,
+html[data-theme="dark"] .fr-callout,
+html[data-theme="dark"] .fr-notice,
+html[data-theme="dark"] .fr-table,
+html[data-theme="dark"] .fr-table table {
+  color: var(--ink);
+  background-color: var(--paper);
+  border-color: var(--line);
+}
+html[data-theme="dark"] .fr-breadcrumb__link,
+html[data-theme="dark"] .fr-footer a,
+html[data-theme="dark"] .fr-tabs__tab,
+html[data-theme="dark"] .fr-accordion__btn,
+html[data-theme="dark"] .fr-nav__link,
+html[data-theme="dark"] .fr-nav__btn,
+html[data-theme="dark"] .fr-menu__link {
+  color: #c3caff;
+}
+html[data-theme="dark"] .fr-btn--secondary,
+html[data-theme="dark"] .fr-btn--tertiary,
+html[data-theme="dark"] .fr-btn--tertiary-no-outline {
+  color: #dce3eb;
+  background-color: #263443;
+  border-color: #8090a0;
+}
+
+/* Surfaces éditoriales spécifiques présentes sur les pages indépendantes et RH. */
+html[data-theme="dark"] .portal-hero,
+html[data-theme="dark"] .fr-py-6w[style],
+html[data-theme="dark"] .workspace,
+html[data-theme="dark"] .metric,
+html[data-theme="dark"] .candidate-row,
+html[data-theme="dark"] .detail-shell,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .message.tribunal,
+html[data-theme="dark"] .message.civil,
+html[data-theme="dark"] .message.internal,
+html[data-theme="dark"] .internal-zone {
+  color: var(--ink);
+  background: #1a2530 !important;
+  border-color: var(--line);
+}
+html[data-theme="dark"] .portal-hero,
+html[data-theme="dark"] .fr-py-6w[style] {
+  background-image: linear-gradient(115deg, #1a2530 0%, #202c38 68%, #293541 100%) !important;
+}
+html[data-theme="dark"] .independent-notice,
+html[data-theme="dark"] .internal-label,
+html[data-theme="dark"] .pill.warn,
+html[data-theme="dark"] .status-pill.refused {
+  color: #ffe1a8 !important;
+  background: #3b301e !important;
+  border-color: #84683a !important;
+}
+html[data-theme="dark"] .pill,
+html[data-theme="dark"] .message-role,
+html[data-theme="dark"] .status-pill.accepted {
+  color: #a9e7bd !important;
+  background: #193729 !important;
+}
+html[data-theme="dark"] .internal-zone > h3,
+html[data-theme="dark"] .internal-label { color: #ffe1a8 !important; }
+html[data-theme="dark"] .metric span,
+html[data-theme="dark"] .muted,
+html[data-theme="dark"] .steps li,
+html[data-theme="dark"] .fr-text--lead,
+html[data-theme="dark"] .page-lead,
+html[data-theme="dark"] .eyebrow {
+  color: #c0ccd8 !important;
+}
+html[data-theme="dark"] .fr-btn--secondary { color: #dce3eb !important; }
+html[data-theme="dark"] .independent-notice strong { color: #fff0d0 !important; }
+html[data-theme="dark"] .fr-menu__link:hover,
+html[data-theme="dark"] .fr-menu__link:focus-visible {
+  color: #fff !important;
+  background-color: #414c9e !important;
+  box-shadow: inset 0 0 0 2px #8992ed;
+}

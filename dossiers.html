@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="fr" data-fr-scheme="system">
 <head>
+<script>/* Restaure le thème dès le head pour éviter un flash clair. */
+(function(){try{if(localStorage.getItem('tribunal-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}})();
+</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -20,6 +23,7 @@
     }
   </style>
 <style id="submenu-accessibility-styles">.fr-menu__list{padding:.5rem}.fr-menu__link{display:block;border-radius:.25rem;padding:.75rem 1rem;color:var(--text-title-blue-france);font-weight:500;transition:color .16s ease,background-color .16s ease,box-shadow .16s ease}.fr-menu__link:hover,.fr-menu__link:focus-visible{color:#fff!important;background-color:#000091!important;box-shadow:inset 0 0 0 2px #000091;text-decoration:underline;text-underline-offset:.2em}.fr-menu__link:focus-visible{outline:3px solid #f5c400;outline-offset:2px}@media(prefers-reduced-motion:reduce){.fr-menu__link{transition:none}}</style>
+  <link rel="stylesheet" href="tribunal.css">
 </head>
 <body>
    <header role="banner" class="fr-header">
@@ -43,6 +47,7 @@
             </div>
           </div>
           <div class="fr-header__tools">
+<button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Changer le thème d’affichage"><span class="theme-toggle-icon" aria-hidden="true">☾</span><span data-theme-label>Mode nuit</span></button>
             <ul class="fr-btns-group">
               <li>
                 <span class="fr-badge fr-badge--info fr-badge--no-icon" id="header-role">Espace personnel</span>
@@ -877,5 +882,27 @@
   </script>
   <script type="module" src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.module.min.js"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
+<script>/* Bascule persistante du thème, avec état accessible annoncé au bouton. */
+(function(){
+  var root=document.documentElement;
+  var button=document.querySelector('[data-theme-toggle]');
+  if(!button)return;
+  function update(){
+    var dark=root.getAttribute('data-theme')==='dark';
+    button.setAttribute('aria-pressed',String(dark));
+    var label=button.querySelector('[data-theme-label]');
+    if(label)label.textContent=dark?'Mode jour':'Mode nuit';
+    var icon=button.querySelector('.theme-toggle-icon');
+    if(icon)icon.textContent=dark?'☀':'☾';
+  }
+  button.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')!=='dark';
+    if(dark)root.setAttribute('data-theme','dark');else root.removeAttribute('data-theme');
+    try{localStorage.setItem('tribunal-theme',dark?'dark':'light')}catch(e){}
+    update();
+  });
+  update();
+})();
+</script>
 </body>
 </html>

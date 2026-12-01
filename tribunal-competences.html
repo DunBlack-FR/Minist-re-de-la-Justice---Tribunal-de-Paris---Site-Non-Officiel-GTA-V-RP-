@@ -1,4 +1,7 @@
-<!DOCTYPE html><html lang="fr" data-fr-scheme="system"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Présentation générale des compétences civiles et pénales du Tribunal judiciaire de Paris et de ses pôles spécialisés."><title>Les compétences du Tribunal judiciaire — Tribunal de Paris | Ministère de la Justice</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.min.css">
+<!DOCTYPE html><html lang="fr" data-fr-scheme="system"><head>
+<script>/* Restaure le thème dès le head pour éviter un flash clair. */
+(function(){try{if(localStorage.getItem('tribunal-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}})();
+</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Présentation générale des compétences civiles et pénales du Tribunal judiciaire de Paris et de ses pôles spécialisés."><title>Les compétences du Tribunal judiciaire — Tribunal de Paris | Ministère de la Justice</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.min.css">
 <style>
 /* Présentation complémentaire limitée aux besoins éditoriaux ; couleurs et composants DSFR. */
 .institution-hero,
@@ -23,7 +26,9 @@
 .fr-menu__link:focus-visible { outline: 3px solid #f5c400; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .fr-menu__link { transition: none; } }
 </style>
-</head><body><header role="banner" class="fr-header"><div class="fr-header__body"><div class="fr-container"><div class="fr-header__body-row"><div class="fr-header__brand fr-enlarge-link"><div class="fr-header__brand-top"><div class="fr-header__logo"><p class="fr-logo">République<br>Française</p></div><div class="fr-header__navbar"><button class="fr-btn--menu fr-btn" data-fr-opened="false" aria-controls="modal-menu" aria-haspopup="menu" title="Menu">Menu</button></div></div><div class="fr-header__service"><a href="index.html"><p class="fr-header__service-title">Tribunal judiciaire de Paris</p></a><p class="fr-header__service-tagline">Ministère de la Justice — Portail Interservices</p></div></div><div class="fr-header__tools"><div class="fr-header__tools-links"><ul class="fr-btns-group"><li id="header-profile-item" style="display:none"><button type="button" class="fr-btn fr-icon-user-setting-line" data-fr-opened="false" aria-controls="modal-profile" onclick="loadProfileModal()">Mon compte</button></li><li><a id="header-auth-btn" class="fr-btn fr-icon-account-line" href="connexion.html">Connexion</a></li></ul></div></div></div></div></div>
+  <link rel="stylesheet" href="tribunal.css">
+</head><body><header role="banner" class="fr-header"><div class="fr-header__body"><div class="fr-container"><div class="fr-header__body-row"><div class="fr-header__brand fr-enlarge-link"><div class="fr-header__brand-top"><div class="fr-header__logo"><p class="fr-logo">République<br>Française</p></div><div class="fr-header__navbar"><button class="fr-btn--menu fr-btn" data-fr-opened="false" aria-controls="modal-menu" aria-haspopup="menu" title="Menu">Menu</button></div></div><div class="fr-header__service"><a href="index.html"><p class="fr-header__service-title">Tribunal judiciaire de Paris</p></a><p class="fr-header__service-tagline">Ministère de la Justice — Portail Interservices</p></div></div><div class="fr-header__tools">
+<button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Changer le thème d’affichage"><span class="theme-toggle-icon" aria-hidden="true">☾</span><span data-theme-label>Mode nuit</span></button><div class="fr-header__tools-links"><ul class="fr-btns-group"><li id="header-profile-item" style="display:none"><button type="button" class="fr-btn fr-icon-user-setting-line" data-fr-opened="false" aria-controls="modal-profile" onclick="loadProfileModal()">Mon compte</button></li><li><a id="header-auth-btn" class="fr-btn fr-icon-account-line" href="connexion.html">Connexion</a></li></ul></div></div></div></div></div>
 <div class="fr-header__menu fr-modal" id="modal-menu"><div class="fr-container"><button class="fr-btn--close fr-btn" aria-controls="modal-menu" title="Fermer">Fermer</button><div class="fr-header__menu-links"></div><nav class="fr-nav" role="navigation" aria-label="Menu principal">
           <ul class="fr-nav__list">
             <li class="fr-nav__item"><a class="fr-nav__link" href="index.html">Accueil</a></li>
@@ -63,4 +68,26 @@ function loadProfileModal(){const u=getCurrentUser();if(!u)return;document.getEl
 function saveProfile(e){e.preventDefault();const u=getCurrentUser();if(!u)return;Object.assign(u,{first_name:document.getElementById('prof-firstname').value.trim(),last_name:document.getElementById('prof-lastname').value.trim(),telephone:document.getElementById('prof-phone').value.trim(),date_naissance:document.getElementById('prof-dob').value,matricule:document.getElementById('prof-matricule').value.trim(),grade:document.getElementById('prof-grade').value.trim()});u.name=u.first_name+' '+u.last_name;localStorage.setItem('currentUser',JSON.stringify(u));refreshUI();const a=document.getElementById('profile-alert');a.className='fr-alert fr-alert--success fr-mb-3w';document.getElementById('profile-alert-text').textContent='Votre profil a été mis à jour.';a.style.display='block'}
 function logout(){localStorage.removeItem('currentUser');location.href='index.html'}
 refreshUI();
-</script><script type="module" src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.module.min.js"></script></body></html>
+</script><script type="module" src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.module.min.js"></script><script>/* Bascule persistante du thème, avec état accessible annoncé au bouton. */
+(function(){
+  var root=document.documentElement;
+  var button=document.querySelector('[data-theme-toggle]');
+  if(!button)return;
+  function update(){
+    var dark=root.getAttribute('data-theme')==='dark';
+    button.setAttribute('aria-pressed',String(dark));
+    var label=button.querySelector('[data-theme-label]');
+    if(label)label.textContent=dark?'Mode jour':'Mode nuit';
+    var icon=button.querySelector('.theme-toggle-icon');
+    if(icon)icon.textContent=dark?'☀':'☾';
+  }
+  button.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')!=='dark';
+    if(dark)root.setAttribute('data-theme','dark');else root.removeAttribute('data-theme');
+    try{localStorage.setItem('tribunal-theme',dark?'dark':'light')}catch(e){}
+    update();
+  });
+  update();
+})();
+</script>
+</body></html>
