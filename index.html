@@ -3,9 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
   <title>Accueil - Tribunal de Paris | Ministère de la Justice</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.min.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -35,15 +32,8 @@
           <div class="fr-header__tools">
             <div class="fr-header__tools-links">
               <ul class="fr-btns-group">
-                <li id="header-admin-item" style="display: none;">
-                  <a class="fr-btn fr-btn--secondary fr-icon-settings-5-line" href="admin.html">
-                    Administration / RH
-                  </a>
-                </li>
                 <li id="header-profile-item" style="display: none;">
-                  <button type="button" class="fr-btn fr-icon-user-setting-line" data-fr-opened="false" aria-controls="modal-profile" onclick="loadProfileModal()">
-                    Mon compte
-                  </button>
+                  <button type="button" class="fr-btn fr-icon-user-setting-line" data-fr-opened="false" aria-controls="modal-profile" onclick="loadProfileModal()">Mon compte</button>
                 </li>
                 <li>
                   <a id="header-auth-btn" class="fr-btn fr-icon-account-line" href="connexion.html">Connexion</a>
@@ -61,27 +51,27 @@
         <div class="fr-header__menu-links"></div>
         <nav class="fr-nav" role="navigation" aria-label="Menu principal">
           <ul class="fr-nav__list">
+            <li class="fr-nav__item"><a class="fr-nav__link" href="index.html">Accueil</a></li>
             <li class="fr-nav__item">
-              <a class="fr-nav__link" href="index.html" aria-current="page">Accueil</a>
+              <button class="fr-nav__btn" aria-expanded="false" aria-controls="menu-tribunal">Le Tribunal de Paris</button>
+              <div class="fr-collapse fr-menu" id="menu-tribunal"><ul class="fr-menu__list">
+                <li><a class="fr-menu__link" href="tribunal-accueil.html">L'accueil</a></li>
+                <li><a class="fr-menu__link" href="tribunal-palais.html">Le Palais de Justice</a></li>
+                <li><a class="fr-menu__link" href="tribunal-competences.html">Les compétences</a></li>
+              </ul></div>
             </li>
             <li class="fr-nav__item">
-              <a class="fr-nav__link" href="#tribunal-paris">Le Tribunal de Paris</a>
+              <button class="fr-nav__btn" aria-expanded="false" aria-controls="menu-parquet">Parquet de Paris</button>
+              <div class="fr-collapse fr-menu" id="menu-parquet"><ul class="fr-menu__list">
+                <li><a class="fr-menu__link" href="parquet-role.html">Le rôle du parquet</a></li>
+                <li><a class="fr-menu__link" href="parquet-organisation.html">L'organisation</a></li>
+                <li><a class="fr-menu__link" href="parquet-demarches.html">Démarches et procédures civiles</a></li>
+                <li><a class="fr-menu__link" href="parquet-victimes.html">Vous êtes victime d'une infraction</a></li>
+                <li><a class="fr-menu__link" href="parquet-communiques.html">Communiqués de presse / Discours</a></li>
+              </ul></div>
             </li>
-            <li class="fr-nav__item">
-              <a class="fr-nav__link" href="#parquet-paris">Parquet de Paris</a>
-            </li>
-            <li class="fr-nav__item">
-              <a class="fr-nav__link" href="#rejoindre-justice">Rejoindre le Ministère de la Justice</a>
-            </li>
-            <li class="fr-nav__item">
-              <a class="fr-nav__link" href="#actualites">Actualités</a>
-            </li>
-            <li class="fr-nav__item">
-              <a class="fr-nav__link" href="#infos-pratiques">Informations pratiques</a>
-            </li>
-            <li class="fr-nav__item">
-              <a id="nav-auth-link" class="fr-nav__link" href="connexion.html">Connexion / Espace joueurs</a>
-            </li>
+            <li class="fr-nav__item"><a class="fr-nav__link" href="rejoindre.html">Rejoindre le Ministère de la Justice</a></li>
+            <li class="fr-nav__item"><a id="nav-auth-link" class="fr-nav__link" href="connexion.html">Connexion / Espace joueurs</a></li>
           </ul>
         </nav>
       </div>
@@ -104,42 +94,6 @@
                 <a id="hero-cta-btn" class="fr-btn fr-btn--lg" href="connexion.html">Se connecter / Créer un compte</a>
               </li>
             </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Statistiques en direct -->
-    <section class="fr-container fr-my-4w">
-      <div class="fr-grid-row fr-grid-row--gutters">
-        <div class="fr-col-12 fr-col-md-4">
-          <div class="fr-tile fr-tile--horizontal">
-            <div class="fr-tile__body">
-              <div class="fr-tile__content">
-                <h3 class="fr-tile__title" id="stat-total">—</h3>
-                <p class="fr-tile__desc">Dossiers enregistrés</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="fr-col-12 fr-col-md-4">
-          <div class="fr-tile fr-tile--horizontal">
-            <div class="fr-tile__body">
-              <div class="fr-tile__content">
-                <h3 class="fr-tile__title" id="stat-active">—</h3>
-                <p class="fr-tile__desc">En cours / Instruction</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="fr-col-12 fr-col-md-4">
-          <div class="fr-tile fr-tile--horizontal">
-            <div class="fr-tile__body">
-              <div class="fr-tile__content">
-                <h3 class="fr-tile__title" id="stat-closed">—</h3>
-                <p class="fr-tile__desc">Dossiers validés / clôturés</p>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -188,31 +142,7 @@
       </div>
     </section>
 
-    <!-- Section Le Tribunal de Paris -->
-    <section id="tribunal-paris" class="fr-container fr-my-6w">
-      <h2 class="fr-h2 fr-mb-2w">Le Tribunal de Paris</h2>
-      <div class="fr-callout">
-        <p class="fr-callout__text">Présentation, organisation et services du Tribunal judiciaire de Paris.</p>
-      </div>
-    </section>
-
-    <!-- Section Parquet de Paris -->
-    <section id="parquet-paris" class="fr-container fr-my-6w">
-      <h2 class="fr-h2 fr-mb-2w">Parquet de Paris</h2>
-      <div class="fr-callout">
-        <p class="fr-callout__text">Informations et missions du Parquet près le Tribunal judiciaire de Paris.</p>
-      </div>
-    </section>
-
-    <!-- Section Rejoindre le Ministère de la Justice -->
-    <section id="rejoindre-justice" class="fr-container fr-my-6w">
-      <h2 class="fr-h2 fr-mb-2w">Rejoindre le Ministère de la Justice</h2>
-      <div class="fr-callout">
-        <p class="fr-callout__text">Recrutement, concours et carrières au sein du Ministère de la Justice.</p>
-      </div>
-    </section>
-
-    <!-- Section Actualités -->
+    <!-- Section Actualités (vierge pour le moment) -->
     <section id="actualites" class="fr-container fr-my-6w">
       <h2 class="fr-h2 fr-mb-2w">Actualités</h2>
       <div class="fr-callout">
@@ -220,7 +150,7 @@
       </div>
     </section>
 
-    <!-- Section Informations Pratiques -->
+    <!-- Section Informations Pratiques (vierge pour le moment) -->
     <section id="infos-pratiques" class="fr-container fr-my-6w">
       <h2 class="fr-h2 fr-mb-2w">Informations pratiques</h2>
       <div class="fr-callout">
@@ -229,83 +159,15 @@
     </section>
   </main>
 
-  <!-- Modale DSFR : Gestion du compte -->
   <dialog id="modal-profile" class="fr-modal" role="dialog" aria-labelledby="modal-profile-title">
-    <div class="fr-container fr-container--fluid fr-container-md">
-      <div class="fr-grid-row fr-grid-row--center">
-        <div class="fr-col-12 fr-col-md-8 fr-col-lg-6">
-          <div class="fr-modal__body">
-            <div class="fr-modal__header">
-              <button class="fr-btn--close fr-btn" title="Fermer la fenêtre modale" aria-controls="modal-profile">Fermer</button>
-            </div>
-            <div class="fr-modal__content">
-              <h1 id="modal-profile-title" class="fr-modal__title">
-                <span class="fr-icon-user-setting-line fr-icon--lg" aria-hidden="true"></span>
-                Gestion de mon compte
-              </h1>
-
-              <div id="profile-alert" class="fr-alert fr-alert--success fr-mb-3w" style="display: none;">
-                <p id="profile-alert-text"></p>
-              </div>
-
-              <form id="profile-form" onsubmit="saveProfile(event)">
-                <div class="fr-grid-row fr-grid-row--gutters">
-                  <div class="fr-col-12 fr-col-md-6">
-                    <div class="fr-input-group">
-                      <label class="fr-label" for="prof-firstname">Prénom</label>
-                      <input class="fr-input" type="text" id="prof-firstname" required>
-                    </div>
-                  </div>
-                  <div class="fr-col-12 fr-col-md-6">
-                    <div class="fr-input-group">
-                      <label class="fr-label" for="prof-lastname">Nom</label>
-                      <input class="fr-input" type="text" id="prof-lastname" required>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="fr-input-group fr-mt-2w">
-                  <label class="fr-label" for="prof-service">Service / Affectation</label>
-                  <input class="fr-input" type="text" id="prof-service" disabled>
-                </div>
-
-                <div class="fr-grid-row fr-grid-row--gutters fr-mt-2w">
-                  <div class="fr-col-12 fr-col-md-6">
-                    <div class="fr-input-group">
-                      <label class="fr-label" for="prof-matricule">Matricule / NIGEND</label>
-                      <input class="fr-input" type="text" id="prof-matricule" placeholder="Ex: 123456">
-                    </div>
-                  </div>
-                  <div class="fr-col-12 fr-col-md-6">
-                    <div class="fr-input-group">
-                      <label class="fr-label" for="prof-dob">Date de naissance</label>
-                      <input class="fr-input" type="date" id="prof-dob">
-                    </div>
-                  </div>
-                </div>
-
-                <div class="fr-input-group fr-mt-2w">
-                  <label class="fr-label" for="prof-phone">Téléphone</label>
-                  <input class="fr-input" type="tel" id="prof-phone" placeholder="06 00 00 00 00">
-                </div>
-
-                <div class="fr-modal__footer fr-mt-4w" style="padding: 0;">
-                  <ul class="fr-btns-group fr-btns-group--right fr-btns-group--inline-reverse fr-btns-group--inline-lg">
-                    <li>
-                      <button type="submit" class="fr-btn">Enregistrer les modifications</button>
-                    </li>
-                    <li>
-                      <button type="button" class="fr-btn fr-btn--secondary" onclick="logout()">Se déconnecter</button>
-                    </li>
-                  </ul>
-                </div>
-              </form>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </dialog>
+<div class="fr-container fr-container--fluid fr-container-md"><div class="fr-grid-row fr-grid-row--center"><div class="fr-col-12 fr-col-md-8 fr-col-lg-6"><div class="fr-modal__body">
+<div class="fr-modal__header"><button class="fr-btn--close fr-btn" title="Fermer la fenêtre modale" aria-controls="modal-profile">Fermer</button></div><div class="fr-modal__content">
+<h1 id="modal-profile-title" class="fr-modal__title">Gestion de mon compte</h1><div id="profile-alert" class="fr-alert fr-mb-3w" style="display:none"><p id="profile-alert-text"></p></div>
+<form id="profile-form" onsubmit="saveProfile(event)"><div class="fr-grid-row fr-grid-row--gutters"><div class="fr-col-12 fr-col-md-6"><div class="fr-input-group"><label class="fr-label" for="prof-firstname">Prénom</label><input class="fr-input" id="prof-firstname" required></div></div><div class="fr-col-12 fr-col-md-6"><div class="fr-input-group"><label class="fr-label" for="prof-lastname">Nom</label><input class="fr-input" id="prof-lastname" required></div></div></div>
+<div class="fr-input-group fr-mt-2w"><label class="fr-label" for="prof-service">Service / Affectation</label><input class="fr-input" id="prof-service" disabled></div><div class="fr-input-group"><label class="fr-label" for="prof-grade">Grade / Qualité</label><input class="fr-input" id="prof-grade"></div>
+<div class="fr-grid-row fr-grid-row--gutters"><div class="fr-col-12 fr-col-md-6"><div class="fr-input-group"><label class="fr-label" for="prof-matricule">Matricule</label><input class="fr-input" id="prof-matricule"></div></div><div class="fr-col-12 fr-col-md-6"><div class="fr-input-group"><label class="fr-label" for="prof-dob">Date de naissance</label><input class="fr-input" type="date" id="prof-dob"></div></div></div>
+<div class="fr-input-group"><label class="fr-label" for="prof-phone">Téléphone</label><input class="fr-input" type="tel" id="prof-phone"></div><ul class="fr-btns-group fr-btns-group--inline-reverse fr-mt-3w"><li><button class="fr-btn" type="submit">Enregistrer</button></li><li><button class="fr-btn fr-btn--secondary" type="button" onclick="logout()">Se déconnecter</button></li></ul></form>
+</div></div></div></div></div></dialog>
 
   <footer class="fr-footer" role="contentinfo" id="footer">
     <div class="fr-container">
@@ -336,113 +198,14 @@
   </footer>
 
   <script>
-    function getCurrentUser() {
-      try {
-        return JSON.parse(localStorage.getItem('currentUser') || 'null');
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function refreshUI() {
-      const user = getCurrentUser();
-      if (!user) return;
-
-      const label = [user.first_name || user.firstName, user.last_name || user.lastName].filter(Boolean).join(' ') || user.name || 'Mon espace';
-      const headerBtn = document.getElementById('header-auth-btn');
-      headerBtn.textContent = `${label} (Dossiers)`;
-      headerBtn.href = 'dossiers.html';
-
-      document.getElementById('header-profile-item').style.display = 'block';
-
-      const isProcureur = user.grade === 'Procureur' || user.grade === 'Procureur de la République';
-      if (isProcureur || user.is_rh === true) {
-        document.getElementById('header-admin-item').style.display = 'block';
-      }
-
-      const navLink = document.getElementById('nav-auth-link');
-      navLink.textContent = 'Mes dossiers';
-      navLink.href = 'dossiers.html';
-
-      const heroBtn = document.getElementById('hero-cta-btn');
-      heroBtn.textContent = 'Accéder à mes dossiers';
-      heroBtn.href = 'dossiers.html';
-    }
-
-    async function loadHomeStats() {
-      if (!supabaseClient) return;
-      const { data, error } = await supabaseClient.from('dossiers').select('status');
-      if (error || !data) return;
-      const total = data.length;
-      const closed = data.filter(d => d.status === 'Validé' || d.status === 'Clôturé').length;
-      const active = total - closed;
-      document.getElementById('stat-total').textContent = total;
-      document.getElementById('stat-active').textContent = active;
-      document.getElementById('stat-closed').textContent = closed;
-    }
-
-    function loadProfileModal() {
-      const user = getCurrentUser();
-      if (!user) return;
-
-      document.getElementById('profile-alert').style.display = 'none';
-      document.getElementById('prof-firstname').value = user.first_name || user.firstName || (user.name ? user.name.split(' ')[0] : '');
-      document.getElementById('prof-lastname').value = user.last_name || user.lastName || (user.name ? user.name.split(' ').slice(1).join(' ') : '');
-
-      const service = user.service || 'Civil';
-      document.getElementById('prof-service').value = service;
-      document.getElementById('prof-matricule').value = user.matricule || user.nigend || '';
-      document.getElementById('prof-dob').value = user.date_naissance || '';
-      document.getElementById('prof-phone').value = user.telephone || '';
-    }
-
-    async function saveProfile(e) {
-      e.preventDefault();
-      const user = getCurrentUser();
-      if (!user) return;
-
-      const firstName = document.getElementById('prof-firstname').value.trim();
-      const lastName = document.getElementById('prof-lastname').value.trim();
-
-      const updates = {
-        first_name: firstName,
-        last_name: lastName,
-        name: `${firstName} ${lastName}`.trim(),
-        matricule: document.getElementById('prof-matricule').value.trim(),
-        date_naissance: document.getElementById('prof-dob').value || null,
-        telephone: document.getElementById('prof-phone').value.trim()
-      };
-
-      const alertBox = document.getElementById('profile-alert');
-      const alertText = document.getElementById('profile-alert-text');
-
-      if (supabaseClient && user.id) {
-        const { error } = await supabaseClient.from('accounts').update(updates).eq('id', user.id);
-        if (error) {
-          alertBox.className = 'fr-alert fr-alert--error fr-mb-3w';
-          alertText.textContent = "Erreur lors de la mise à jour : " + error.message;
-          alertBox.style.display = 'block';
-          return;
-        }
-      }
-
-      Object.assign(user, updates);
-      localStorage.setItem('currentUser', JSON.stringify(user));
-      refreshUI();
-
-      alertBox.className = 'fr-alert fr-alert--success fr-mb-3w';
-      alertText.textContent = "Votre profil a été mis à jour avec succès.";
-      alertBox.style.display = 'block';
-    }
-
-    function logout() {
-      localStorage.removeItem('currentUser');
-      window.location.href = 'index.html';
-    }
-
-    refreshUI();
-    loadHomeStats();
-  </script>
+function getCurrentUser(){try{return JSON.parse(localStorage.getItem('currentUser')||'null')}catch(e){return null}}
+function refreshUI(){const u=getCurrentUser();const auth=document.getElementById('header-auth-btn');const navLink=document.getElementById('nav-auth-link');const profile=document.getElementById('header-profile-item');if(!u){if(auth){auth.textContent='Connexion';auth.href='connexion.html'}if(profile)profile.style.display='none';return}const name=[u.first_name||u.firstName,u.last_name||u.lastName].filter(Boolean).join(' ')||u.name||'Mon espace';if(auth){auth.textContent=name+' (Mon espace)';auth.href='dossiers.html'}if(navLink){navLink.textContent='Mes dossiers';navLink.href='dossiers.html'}const hero=document.getElementById('hero-cta-btn');if(hero){hero.textContent='Accéder à mes dossiers';hero.href='dossiers.html'}if(profile)profile.style.display='block'}
+function loadProfileModal(){const u=getCurrentUser();if(!u)return;document.getElementById('profile-alert').style.display='none';document.getElementById('prof-firstname').value=u.first_name||u.firstName||'';document.getElementById('prof-lastname').value=u.last_name||u.lastName||'';document.getElementById('prof-service').value=u.service||'Civil';document.getElementById('prof-grade').value=u.grade||'';document.getElementById('prof-matricule').value=u.matricule||u.nigend||'';document.getElementById('prof-dob').value=u.date_naissance||'';document.getElementById('prof-phone').value=u.telephone||''}
+function saveProfile(e){e.preventDefault();const u=getCurrentUser();if(!u)return;Object.assign(u,{first_name:document.getElementById('prof-firstname').value.trim(),last_name:document.getElementById('prof-lastname').value.trim(),telephone:document.getElementById('prof-phone').value.trim(),date_naissance:document.getElementById('prof-dob').value,matricule:document.getElementById('prof-matricule').value.trim(),grade:document.getElementById('prof-grade').value.trim()});u.name=u.first_name+' '+u.last_name;localStorage.setItem('currentUser',JSON.stringify(u));refreshUI();const a=document.getElementById('profile-alert');a.className='fr-alert fr-alert--success fr-mb-3w';document.getElementById('profile-alert-text').textContent='Votre profil a été mis à jour.';a.style.display='block'}
+function logout(){localStorage.removeItem('currentUser');location.href='index.html'}
+refreshUI();
+</script>
   <script type="module" src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.module.min.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
