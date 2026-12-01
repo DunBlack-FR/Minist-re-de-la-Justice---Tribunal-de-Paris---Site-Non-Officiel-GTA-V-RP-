@@ -8,18 +8,18 @@
   <meta http-equiv="Expires" content="0">
   <title>Dossiers - Tribunal de Paris | Ministère de la Justice</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/utility/utility.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/utility/icons/icons.min.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=2"></script>
   <style>
-    [hidden] {
-      display: none !important;
-    }
     .message-item {
       border-left: 3px solid var(--border-action-high-blue-france);
       padding-left: 1rem;
       margin-bottom: 1rem;
     }
   </style>
+<style id="submenu-accessibility-styles">.fr-menu__list{padding:.5rem}.fr-menu__link{display:block;border-radius:.25rem;padding:.75rem 1rem;color:var(--text-title-blue-france);font-weight:500;transition:color .16s ease,background-color .16s ease,box-shadow .16s ease}.fr-menu__link:hover,.fr-menu__link:focus-visible{color:#fff!important;background-color:#000091!important;box-shadow:inset 0 0 0 2px #000091;text-decoration:underline;text-underline-offset:.2em}.fr-menu__link:focus-visible{outline:3px solid #f5c400;outline-offset:2px}@media(prefers-reduced-motion:reduce){.fr-menu__link{transition:none}}</style>
 </head>
 <body>
    <header role="banner" class="fr-header">
@@ -79,40 +79,12 @@
   <main role="main" class="fr-py-6w">
     <div class="fr-container">
       <div class="fr-grid-row fr-grid-row--gutters fr-mb-4w">
-        <div class="col-12 fr-col-12 fr-col-md-7">
+        <div class="col-12 fr-col-12 fr-col-md-8">
           <h1 class="fr-h2 fr-mb-1v">Gestion des dossiers</h1>
           <p class="fr-text--sm fr-text--mention-grey" id="header-name">Chargement du profil...</p>
         </div>
-        <div class="fr-col-12 fr-col-md-5 fr-grid-row fr-grid-row--right fr-grid-row--middle">
-          <button class="fr-btn fr-icon-add-line fr-btn--icon-left" id="toggle-form-btn" type="button">Nouveau dossier</button>
-        </div>
-      </div>
-
-      <!-- KPIs Dossiers -->
-      <div class="fr-grid-row fr-grid-row--gutters fr-mb-4w">
-        <div class="fr-col-6 fr-col-md-3">
-          <div class="fr-callout fr-py-2w fr-px-3w">
-            <p class="fr-callout__title fr-h4 fr-mb-0" id="kpi-total">0</p>
-            <p class="fr-text--xs fr-mb-0">Total dossiers</p>
-          </div>
-        </div>
-        <div class="fr-col-6 fr-col-md-3">
-          <div class="fr-callout fr-py-2w fr-px-3w">
-            <p class="fr-callout__title fr-h4 fr-mb-0" id="kpi-encours">0</p>
-            <p class="fr-text--xs fr-mb-0">En cours</p>
-          </div>
-        </div>
-        <div class="fr-col-6 fr-col-md-3">
-          <div class="fr-callout fr-py-2w fr-px-3w">
-            <p class="fr-callout__title fr-h4 fr-mb-0" id="kpi-instruction">0</p>
-            <p class="fr-text--xs fr-mb-0">En instruction</p>
-          </div>
-        </div>
-        <div class="fr-col-6 fr-col-md-3">
-          <div class="fr-callout fr-py-2w fr-px-3w">
-            <p class="fr-callout__title fr-h4 fr-mb-0" id="kpi-clotures">0</p>
-            <p class="fr-text--xs fr-mb-0">Validés / Clôturés</p>
-          </div>
+        <div class="fr-col-12 fr-col-md-4 fr-grid-row fr-grid-row--right fr-grid-row--middle">
+          <button class="fr-btn fr-icon-add-line" id="toggle-form-btn" type="button">Nouveau dossier</button>
         </div>
       </div>
 
@@ -163,52 +135,6 @@
             <button class="fr-btn fr-btn--secondary" type="button" id="cancel-form-btn">Annuler</button>
           </div>
         </form>
-      </section>
-
-      <!-- Filtres de recherche -->
-      <section class="fr-mb-3w">
-        <div class="fr-grid-row fr-grid-row--gutters fr-grid-row--bottom">
-          <div class="fr-col-12 fr-col-md-3">
-            <div class="fr-input-group">
-              <label class="fr-label" for="filter-ref">Numéro de dossier</label>
-              <input class="fr-input" type="search" id="filter-ref" placeholder="Ex : DOS-774742">
-            </div>
-          </div>
-          <div class="fr-col-12 fr-col-md-3">
-            <div class="fr-select-group">
-              <label class="fr-label" for="filter-service">Service</label>
-              <select class="fr-select" id="filter-service">
-                <option value="">Tous les services</option>
-                <option value="Tribunal judiciaire">Tribunal judiciaire</option>
-                <option value="Gendarmerie">Gendarmerie</option>
-                <option value="Police nationale">Police nationale</option>
-                <option value="Police municipale">Police municipale</option>
-                <option value="Sapeurs-Pompiers">Sapeurs-Pompiers</option>
-                <option value="SAMU">SAMU</option>
-                <option value="Préfecture">Préfecture</option>
-                <option value="Civil">Civil / Particulier</option>
-              </select>
-            </div>
-          </div>
-          <div class="fr-col-12 fr-col-md-2">
-            <div class="fr-select-group">
-              <label class="fr-label" for="filter-status">Statut</label>
-              <select class="fr-select" id="filter-status">
-                <option value="">Tous</option>
-                <option value="En cours">En cours</option>
-                <option value="En cours d'instruction">En instruction</option>
-                <option value="Validé">Validé</option>
-                <option value="Clôturé">Clôturé</option>
-              </select>
-            </div>
-          </div>
-          <div class="fr-col-6 fr-col-md-2">
-            <button class="fr-btn fr-btn--secondary fr-btn--icon-left fr-icon-refresh-line" type="button" id="reset-filters-btn" style="width: 100%;">Réinitialiser</button>
-          </div>
-          <div class="fr-col-6 fr-col-md-2">
-            <button class="fr-btn fr-btn--tertiary fr-icon-download-line fr-btn--icon-left" type="button" id="export-csv-btn" style="width: 100%;">Export CSV</button>
-          </div>
-        </div>
       </section>
 
       <!-- Liste des dossiers -->
@@ -336,9 +262,8 @@
       ? `Agent · ${userService}${userGrade ? ' (' + userGrade + ')' : ''}`
       : 'Civil / Particulier';
 
-    // Afficher le bouton Administration / RH si Procureur ou RH (grade ou is_rh)
+    // Afficher le bouton Administration / RH si Procureur ou RH
     if (
-      currentUser?.is_rh === true ||
       userGrade.toLowerCase().includes('procureur') ||
       userGrade.toLowerCase().includes('rh') ||
       userService.toLowerCase().includes('rh')
@@ -352,6 +277,7 @@
     let lastSeenMap = getLastSeenMap();
     let latestIncomingMessageAt = {};
 
+    // La dernière consultation est conservée localement et isolée par utilisateur.
     function getLastSeenMap() {
       try {
         const stored = JSON.parse(localStorage.getItem(lastSeenStorageKey) || '{}');
@@ -370,11 +296,7 @@
     function updateMessageBadge(ref) {
       const badge = [...document.querySelectorAll('[data-new-message-for]')]
         .find(element => element.dataset.newMessageFor === String(ref));
-      if (badge) {
-        const show = hasNewMessage(ref);
-        badge.hidden = !show;
-        badge.style.display = show ? 'inline-flex' : 'none';
-      }
+      if (badge) badge.hidden = !hasNewMessage(ref);
     }
 
     function markDossierAsSeen(ref) {
@@ -383,7 +305,9 @@
       lastSeenMap[ref] = new Date(Math.max(now, Number.isFinite(latest) ? latest : 0)).toISOString();
       try {
         localStorage.setItem(lastSeenStorageKey, JSON.stringify(lastSeenMap));
-      } catch (e) {}
+      } catch (e) {
+        // Le suivi reste fonctionnel en mémoire si le stockage local est indisponible.
+      }
       updateMessageBadge(ref);
     }
 
@@ -400,6 +324,7 @@
       if (error || !data) return;
 
       for (const message of data) {
+        // Les messages envoyés par l'utilisateur connecté ne sont pas des notifications entrantes.
         if ((message.author_name || '').trim().toLocaleLowerCase() === fullName.trim().toLocaleLowerCase()) continue;
         const previous = Date.parse(latestIncomingMessageAt[message.dossier_reference] || '');
         const created = Date.parse(message.created_at || '');
@@ -434,6 +359,7 @@
       location.href = 'connexion.html';
     });
 
+    // Upload d'un fichier vers Supabase Storage (bucket "dossiers")
     async function uploadFile(file) {
       if (!file || !supabaseClient) return null;
       const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
@@ -450,25 +376,19 @@
       return { url: data.publicUrl, name: file.name };
     }
 
-    function updateKPIs(list) {
-      $('kpi-total').textContent = list.length;
-      $('kpi-encours').textContent = list.filter(d => (d.status || 'En cours') === 'En cours').length;
-      $('kpi-instruction').textContent = list.filter(d => d.status === "En cours d'instruction").length;
-      $('kpi-clotures').textContent = list.filter(d => d.status === 'Validé' || d.status === 'Clôturé').length;
-    }
-
     function renderDossiers(list) {
+      allDossiers = list || [];
       const tbody = $('dossiers-tbody');
-      if (!list || !list.length) {
-        tbody.innerHTML = '<tr><td colspan="7">Aucun dossier trouvé.</td></tr>';
+      if (!allDossiers.length) {
+        tbody.innerHTML = '<tr><td colspan="7">Aucun dossier enregistré pour le moment.</td></tr>';
         return;
       }
-      tbody.innerHTML = list.map(d => `
+      tbody.innerHTML = allDossiers.map(d => `
         <tr>
           <td><strong>${d.reference || d.id || '—'}</strong></td>
           <td>${d.title || d.objet || 'Sans titre'}</td>
           <td>${d.category || d.categorie || '—'}</td>
-          <td>${d.author_name || d.deposant || fullName}${d.author_service ? `<br><span class="fr-text--xs fr-text--mention-grey">${d.author_service}</span>` : ''}</td>
+          <td>${d.author_name || d.deposant || fullName}</td>
           <td><span class="fr-badge fr-badge--sm fr-badge--info">${d.status || d.statut || 'En cours'}</span></td>
           <td>${d.created_at ? new Date(d.created_at).toLocaleDateString('fr-FR') : 'Aujourd’hui'}</td>
           <td>
@@ -479,59 +399,8 @@
           </td>
         </tr>
       `).join('');
-      refreshNewMessageIndicators(list);
+      refreshNewMessageIndicators(allDossiers);
     }
-
-    function applyFilters() {
-      const refQuery = ($('filter-ref').value || '').trim().toLowerCase();
-      const serviceQuery = ($('filter-service').value || '').trim().toLowerCase();
-      const statusQuery = ($('filter-status').value || '').trim();
-
-      const filtered = allDossiers.filter(d => {
-        const refMatch = !refQuery || (d.reference || '').toLowerCase().includes(refQuery);
-        const dossierService = (d.author_service || d.service || '').toLowerCase();
-        const serviceMatch = !serviceQuery || dossierService.includes(serviceQuery);
-        const statusMatch = !statusQuery || (d.status || 'En cours') === statusQuery;
-        return refMatch && serviceMatch && statusMatch;
-      });
-
-      window._lastFilteredDossiers = filtered;
-      renderDossiers(filtered);
-    }
-
-    $('filter-ref').addEventListener('input', applyFilters);
-    $('filter-service').addEventListener('change', applyFilters);
-    $('filter-status').addEventListener('change', applyFilters);
-    $('reset-filters-btn').addEventListener('click', () => {
-      $('filter-ref').value = '';
-      $('filter-service').value = '';
-      $('filter-status').value = '';
-      window._lastFilteredDossiers = allDossiers;
-      renderDossiers(allDossiers);
-    });
-
-    $('export-csv-btn').addEventListener('click', () => {
-      const rows = window._lastFilteredDossiers || allDossiers;
-      if (!rows.length) return alert("Aucun dossier à exporter.");
-      const headers = ["Reference", "Objet", "Categorie", "Deposant", "Service", "Statut", "Date"];
-      const csv = [
-        headers.join(";"),
-        ...rows.map(d => [
-          d.reference || '',
-          `"${(d.title || '').replace(/"/g, '""')}"`,
-          `"${(d.category || '').replace(/"/g, '""')}"`,
-          `"${(d.author_name || '').replace(/"/g, '""')}"`,
-          `"${(d.author_service || '').replace(/"/g, '""')}"`,
-          d.status || 'En cours',
-          d.created_at ? new Date(d.created_at).toLocaleDateString('fr-FR') : ''
-        ].join(";"))
-      ].join("\n");
-      const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `dossiers_${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
-    });
 
     async function loadDossiers() {
       if (!supabaseClient) {
@@ -546,12 +415,11 @@
       if (error) {
         showAlert("Erreur lors du chargement des dossiers : " + error.message, "error");
       } else {
-        allDossiers = data || [];
-        updateKPIs(allDossiers);
-        applyFilters();
+        renderDossiers(data || []);
       }
     }
 
+    // Création d'un dossier avec pièce jointe
     $('dossier-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       $('alert-box').hidden = true;
@@ -577,7 +445,6 @@
           description: $('dossier-desc').value.trim(),
           author_name: fullName,
           author_email: currentUser?.email || '',
-          author_service: userService,
           status: 'En cours',
           file_url: fileUrl,
           file_name: fileName,
@@ -604,6 +471,7 @@
       }
     });
 
+    // Ouvrir la modale d'un dossier
     window.openDossier = async function(ref) {
       const d = allDossiers.find(item => item.reference === ref);
       if (!d) return;
@@ -611,7 +479,7 @@
       markDossierAsSeen(ref);
 
       $('modal-dossier-title').textContent = `${d.reference} — ${d.title || 'Sans titre'}`;
-      $('modal-dossier-meta').textContent = `Déposé par ${d.author_name || 'Inconnu'}${d.author_service ? ' (' + d.author_service + ')' : ''} • Catégorie : ${d.category || '—'} • Statut : ${d.status || 'En cours'}`;
+      $('modal-dossier-meta').textContent = `Déposé par ${d.author_name || 'Inconnu'} • Catégorie : ${d.category || '—'} • Statut : ${d.status || 'En cours'}`;
       $('modal-dossier-desc').textContent = d.description || 'Aucune description.';
 
       if (d.file_url) {
@@ -661,6 +529,7 @@
       `).join('');
     }
 
+    // Envoyer une réponse avec pièce jointe
     $('reply-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!currentDossierRef) return;
@@ -704,6 +573,7 @@
       }
     });
 
+    // Mettre à jour le statut (Tribunal)
     $('save-status-btn').addEventListener('click', async () => {
       if (!currentDossierRef || !supabaseClient) return;
       const newStatus = $('modal-status-select').value;
@@ -720,125 +590,9 @@
       }
     });
 
-    const tribunalProcedures = {
-      "1. Enquêtes et investigations": [
-        "Enquêtes pénales", "Enquêtes préliminaires", "Enquêtes de flagrance",
-        "Investigations judiciaires", "Instruction judiciaire",
-        "Auditions et confrontations", "Reconstitutions judiciaires"
-      ],
-      "2. Expertises judiciaires": [
-        "Expertises médicales", "Expertises psychiatriques", "Expertises psychologiques",
-        "Expertises ADN", "Expertises informatiques",
-        "Expertises comptables et financières", "Expertises techniques"
-      ],
-      "3. Poursuites pénales": [
-        "Poursuites pénales", "Citation directe", "Comparution immédiate",
-        "Comparution sur reconnaissance préalable de culpabilité (CRPC)",
-        "Ordonnance pénale", "Composition pénale", "Médiation pénale",
-        "Réquisitoire introductif", "Réquisitoire supplétif", "Classement sans suite"
-      ],
-      "4. Mesures judiciaires et coercitives": [
-        "Mise en examen", "Témoin assisté", "Contrôle judiciaire",
-        "Détention provisoire", "Mandat de comparution", "Mandat d'amener",
-        "Mandat d'arrêt", "Mandat de recherche", "Interdiction de contact",
-        "Interdiction de paraître"
-      ],
-      "5. Saisies et confiscations": [
-        "Saisies judiciaires", "Saisies conservatoires", "Saisies pénales",
-        "Saisies immobilières", "Saisies de comptes bancaires",
-        "Gel des avoirs", "Confiscations judiciaires"
-      ],
-      "6. Mesures de protection": [
-        "Protection des victimes", "Ordonnance de protection", "Mesures d'éloignement",
-        "Protection des mineurs", "Assistance éducative", "Placement judiciaire",
-        "Tutelle", "Curatelle", "Sauvegarde de justice"
-      ],
-      "7. Procédures civiles": [
-        "Procédure civile", "Assignation", "Requête", "Référé",
-        "Expertise judiciaire", "Injonction de payer", "Injonction de faire",
-        "Responsabilité civile", "Demande de dommages et intérêts"
-      ],
-      "8. Procédures familiales": [
-        "Divorce", "Autorité parentale", "Résidence des enfants",
-        "Pension alimentaire", "Droit de visite et d'hébergement",
-        "Reconnaissance de filiation", "Contestation de filiation",
-        "Ordonnance de protection familiale"
-      ],
-      "9. Procédures administratives": [
-        "Recours pour excès de pouvoir", "Référé-liberté", "Référé-suspension",
-        "Référé mesures utiles", "Recours indemnitaire", "Contentieux administratif"
-      ],
-      "10. Procédures financières et économiques": [
-        "Enquêtes financières", "Contentieux fiscal", "Fraude fiscale",
-        "Blanchiment d'argent", "Corruption", "Abus de biens sociaux",
-        "Détournement de fonds", "Contentieux commercial"
-      ],
-      "11. Exécution des peines": [
-        "Aménagement de peine", "Bracelet électronique", "Semi-liberté",
-        "Placement extérieur", "Libération conditionnelle",
-        "Révocation d'aménagement de peine", "Réduction de peine"
-      ],
-      "12. Recours et contestations": [
-        "Appel", "Opposition", "Pourvoi en cassation",
-        "Révision d'une décision pénale", "Réexamen d'une décision pénale",
-        "Requête en nullité", "Contestation d'une expertise",
-        "Contestation d'une saisie", "Demande de mise en liberté"
-      ],
-      "13. Procédures internationales": [
-        "Entraide judiciaire internationale", "Coopération judiciaire européenne",
-        "Mandat d'arrêt européen", "Extradition",
-        "Commission rogatoire internationale", "Reconnaissance des décisions étrangères"
-      ],
-      "14. Procédures disciplinaires": [
-        "Procédures disciplinaires professionnelles",
-        "Procédures disciplinaires administratives",
-        "Procédures disciplinaires pénitentiaires",
-        "Sanctions disciplinaires", "Contestation de sanctions disciplinaires"
-      ],
-      "15. Procédures d'urgence": [
-        "Référé d'urgence", "Référé-liberté", "Mesures conservatoires",
-        "Mesures provisoires", "Ordonnance de protection",
-        "Demande urgente de mise en liberté", "Mesures de sauvegarde judiciaire"
-      ]
-    };
-
-    const standardCategories = [
-      "Plainte / Signalement",
-      "Procédure judiciaire",
-      "Demande administrative",
-      "Autre"
-    ];
-
-    function populateCategories() {
-      const select = $('dossier-type');
-      if (!select) return;
-      select.innerHTML = '<option value="" selected disabled hidden>Sélectionnez une catégorie...</option>';
-
-      if (isTribunal) {
-        Object.entries(tribunalProcedures).forEach(([groupName, items]) => {
-          const optgroup = document.createElement('optgroup');
-          optgroup.label = groupName;
-          items.forEach(item => {
-            const option = document.createElement('option');
-            option.value = item;
-            option.textContent = item;
-            optgroup.appendChild(option);
-          });
-          select.appendChild(optgroup);
-        });
-      } else {
-        standardCategories.forEach(cat => {
-          const option = document.createElement('option');
-          option.value = cat;
-          option.textContent = cat;
-          select.appendChild(option);
-        });
-      }
-    }
-
-    populateCategories();
     loadDossiers();
   </script>
   <script type="module" src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.module.min.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
