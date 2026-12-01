@@ -5,8 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Administration & RH - Tribunal de Paris</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/utility/utility.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/utility/icons/icons.min.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=2"></script>
+<style id="submenu-accessibility-styles">.fr-menu__list{padding:.5rem}.fr-menu__link{display:block;border-radius:.25rem;padding:.75rem 1rem;color:var(--text-title-blue-france);font-weight:500;transition:color .16s ease,background-color .16s ease,box-shadow .16s ease}.fr-menu__link:hover,.fr-menu__link:focus-visible{color:#fff!important;background-color:#000091!important;box-shadow:inset 0 0 0 2px #000091;text-decoration:underline;text-underline-offset:.2em}.fr-menu__link:focus-visible{outline:3px solid #f5c400;outline-offset:2px}@media(prefers-reduced-motion:reduce){.fr-menu__link{transition:none}}</style>
 </head>
 <body>
   <header role="banner" class="fr-header">
@@ -28,8 +31,8 @@
           </div>
           <div class="fr-header__tools">
             <ul class="fr-btns-group">
-              <li><a class="fr-btn fr-btn--secondary" href="dossiers.html">Mes dossiers</a></li>
-              <li><a class="fr-btn" href="index.html">Accueil</a></li>
+                <li><a class="fr-btn fr-btn--secondary" href="dossiers.html">Mes dossiers</a></li>
+                <li><a class="fr-btn" href="index.html">Accueil</a></li>
             </ul>
           </div>
         </div>
@@ -43,16 +46,6 @@
         <h1 class="fr-h2 fr-mb-1v" id="admin-title">Gestion des comptes</h1>
         <p class="fr-text--sm fr-text--mention-grey" id="admin-subtitle">Chargement...</p>
       </div>
-      <div class="fr-col-auto">
-        <button type="button" class="fr-btn fr-btn--secondary fr-icon-download-line fr-btn--icon-left" onclick="exportUsersCSV()">
-          Exporter CSV
-        </button>
-      </div>
-    </div>
-
-    <!-- Notification de confirmation -->
-    <div id="admin-toast" class="fr-alert fr-alert--success fr-mb-3w" style="display: none;">
-      <p id="admin-toast-msg"></p>
     </div>
 
     <!-- Barre de recherche et filtres -->
@@ -61,15 +54,14 @@
         <div class="fr-search-bar" role="search">
           <label class="fr-label" for="search-input">Rechercher un agent</label>
           <input class="fr-input" placeholder="Nom, prénom, matricule..." type="search" id="search-input" oninput="renderTable()">
-          <button class="fr-btn" title="Rechercher" type="button" onclick="renderTable()">Rechercher</button>
+          <button class="fr-btn" title="Rechercher" type="button">Rechercher</button>
         </div>
       </div>
       <div class="fr-col-12 fr-col-md-4" id="service-filter-container" style="display: none;">
         <select class="fr-select" id="service-filter" onchange="renderTable()">
-          <option value="ALL">Tous les services</option>
+          <option value="ALL">ALL</option>
           <option value="Tribunal judiciaire">Tribunal judiciaire</option>
           <option value="Gendarmerie Nationale">Gendarmerie Nationale</option>
-          <option value="Gendarmerie">Gendarmerie</option>
           <option value="Police Nationale">Police Nationale</option>
           <option value="Police Municipale">Police Municipale</option>
           <option value="Préfecture">Préfecture</option>
@@ -101,73 +93,23 @@
   </main>
 
   <script>
+
     const GRADES_PAR_SERVICE = {
-      "Gendarmerie Nationale": [
-        "Gendarme adjoint volontaire", "Élève-gendarme", "Gendarme",
-        "Maréchal des logis-chef", "Adjudant", "Adjudant-chef", "Major",
-        "Sous-lieutenant", "Lieutenant", "Capitaine", "Commandant",
-        "Lieutenant-colonel", "Colonel", "Général"
-      ],
-      "Gendarmerie": [
-        "Gendarme adjoint volontaire", "Élève-gendarme", "Gendarme",
-        "Maréchal des logis-chef", "Adjudant", "Adjudant-chef", "Major",
-        "Sous-lieutenant", "Lieutenant", "Capitaine", "Commandant",
-        "Lieutenant-colonel", "Colonel", "Général"
-      ],
-      "Police Nationale": [
-        "Gardien de la paix stagiaire", "Gardien de la paix", "Brigadier",
-        "Brigadier-chef", "Major", "Lieutenant de police", "Capitaine de police",
-        "Commandant de police", "Commissaire de police"
-      ],
-      "Police nationale": [
-        "Gardien de la paix stagiaire", "Gardien de la paix", "Brigadier",
-        "Brigadier-chef", "Major", "Lieutenant de police", "Capitaine de police",
-        "Commandant de police", "Commissaire de police"
-      ],
-      "Police Municipale": [
-        "Gardien-brigadier", "Brigadier-chef principal",
-        "Chef de service de PM", "Directeur de PM"
-      ],
-      "Police municipale": [
-        "Gardien-brigadier", "Brigadier-chef principal",
-        "Chef de service de PM", "Directeur de PM"
-      ],
-      "Sapeurs-Pompiers": [
-        "Sapeur", "Caporal", "Caporal-chef", "Sergent", "Sergent-chef",
-        "Adjudant", "Adjudant-chef", "Lieutenant", "Capitaine", "Commandant"
-      ],
-      "SAMU": [
-        "Ambulancier", "Infirmier(ère)", "Médecin urgentiste",
-        "Médecin régulateur", "Chef de service"
-      ],
-      "Préfecture": [
-        "Agent administratif", "Secrétaire administratif", "Attaché",
-        "Sous-préfet", "Préfet", "RH"
-      ],
-      "Tribunal judiciaire": [
-        "Greffier", "Greffier en chef", "Substitut du procureur",
-        "Procureur de la République", "Juge d'instruction",
-        "Juge / Magistrat", "Président du Tribunal"
-      ],
-      "Tribunal": [
-        "Greffier", "Greffier en chef", "Substitut du procureur",
-        "Procureur de la République", "Juge d'instruction",
-        "Juge / Magistrat", "Président du Tribunal"
-      ],
+      "Gendarmerie Nationale": ["Gendarme adjoint volontaire", "Élève-gendarme", "Gendarme", "Maréchal des logis-chef", "Adjudant", "Adjudant-chef", "Major", "Sous-lieutenant", "Lieutenant", "Capitaine", "Commandant", "Lieutenant-colonel", "Colonel", "Général"],
+      "Gendarmerie": ["Gendarme adjoint volontaire", "Élève-gendarme", "Gendarme", "Maréchal des logis-chef", "Adjudant", "Adjudant-chef", "Major", "Sous-lieutenant", "Lieutenant", "Capitaine", "Commandant", "Lieutenant-colonel", "Colonel", "Général"],
+      "Police Nationale": ["Gardien de la paix stagiaire", "Gardien de la paix", "Brigadier", "Brigadier-chef", "Major", "Lieutenant de police", "Capitaine de police", "Commandant de police", "Commissaire de police"],
+      "Police Municipale": ["Gardien-brigadier", "Brigadier-chef principal", "Chef de service de PM", "Directeur de PM"],
+      "Sapeurs-Pompiers": ["Sapeur", "Caporal", "Caporal-chef", "Sergent", "Sergent-chef", "Adjudant", "Adjudant-chef", "Lieutenant", "Capitaine", "Commandant"],
+      "SAMU": ["Ambulancier", "Infirmier(ère)", "Médecin urgentiste", "Médecin régulateur", "Chef de service"],
+      "Préfecture": ["Agent administratif", "Secrétaire administratif", "Attaché", "Sous-préfet", "Préfet", "RH"],
+      "Tribunal judiciaire": ["Greffier", "Greffier en chef", "Substitut du procureur", "Procureur de la République", "Juge d'instruction", "Juge / Magistrat", "Président du Tribunal"],
+      "Tribunal": ["Greffier", "Greffier en chef", "Substitut du procureur", "Procureur de la République", "Juge d'instruction", "Juge / Magistrat", "Président du Tribunal"],
       "Civil": ["Citoyen", "Avocat", "Entreprise"]
     };
 
     let currentUser = null;
     let isProcureur = false;
-    let isRh = false;
     let allUsers = [];
-
-    function showToast(msg) {
-      const toast = document.getElementById('admin-toast');
-      document.getElementById('admin-toast-msg').textContent = msg;
-      toast.style.display = 'block';
-      setTimeout(() => { toast.style.display = 'none'; }, 3000);
-    }
 
     async function init() {
       currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
@@ -176,11 +118,9 @@
         return;
       }
 
-      const gradeLower = (currentUser.grade || '').toLowerCase();
-      isProcureur = (gradeLower === 'procureur' || gradeLower === 'procureur de la république');
-      isRh = (currentUser.is_rh === true || gradeLower.includes('rh'));
+      isProcureur = (currentUser.grade === 'Procureur' || currentUser.grade === 'Procureur de la République');
 
-      if (!isProcureur && !isRh) {
+      if (!isProcureur && !currentUser.is_rh) {
         alert("Accès refusé : réservé au Procureur de la République et aux RH désignés.");
         window.location.href = 'index.html';
         return;
@@ -193,8 +133,8 @@
         document.getElementById('col-rh').style.display = 'table-cell';
         document.getElementById('col-actions').style.display = 'table-cell';
       } else {
-        document.getElementById('admin-title').textContent = `Gestion RH — ${currentUser.service || 'Institution'}`;
-        document.getElementById('admin-subtitle').textContent = "Vous pouvez modifier les grades et fonctions des agents de votre institution.";
+        document.getElementById('admin-title').textContent = `Gestion RH — ${currentUser.service}`;
+        document.getElementById('admin-subtitle').textContent = "Vous pouvez modifier les grades et fonctions des agents de votre service.";
       }
 
       await loadUsers();
@@ -202,7 +142,8 @@
 
     async function loadUsers() {
       let query = supabaseClient.from('accounts').select('*').order('last_name', { ascending: true });
-
+      
+      // Si simple RH, on ne charge que son service
       if (!isProcureur) {
         query = query.eq('service', currentUser.service);
       }
@@ -216,20 +157,17 @@
       renderTable();
     }
 
-    function getFilteredUsers() {
+    function renderTable() {
       const search = document.getElementById('search-input').value.toLowerCase();
       const serviceFilter = document.getElementById('service-filter').value;
 
-      return allUsers.filter(u => {
+      const filtered = allUsers.filter(u => {
         const fullName = `${u.first_name || ''} ${u.last_name || ''} ${u.name || ''} ${u.matricule || ''}`.toLowerCase();
         const matchSearch = fullName.includes(search);
         const matchService = !isProcureur || serviceFilter === 'ALL' || u.service === serviceFilter;
         return matchSearch && matchService;
       });
-    }
 
-    function renderTable() {
-      const filtered = getFilteredUsers();
       const tbody = document.getElementById('users-table-body');
       if (filtered.length === 0) {
         tbody.innerHTML = '<tr><td colspan="6">Aucun compte trouvé.</td></tr>';
@@ -271,30 +209,18 @@
     }
 
     async function updateGrade(userId, newGrade) {
-      let query = supabaseClient
-        .from('accounts')
-        .update({ grade: newGrade })
-        .eq('id', userId);
-
-      if (!isProcureur) {
-        query = query.eq('service', currentUser.service);
-      }
-
-      const { error } = await query;
+      const { error } = await supabaseClient.from('accounts').update({ grade: newGrade }).eq('id', userId);
       if (error) return alert("Erreur : " + error.message);
-
       const target = allUsers.find(u => u.id === userId);
       if (target) target.grade = newGrade;
-      showToast("Grade mis à jour avec succès.");
     }
 
-    async function toggleRH(userId, isRhStatus) {
+    async function toggleRH(userId, isRh) {
       if (!isProcureur) return;
-      const { error } = await supabaseClient.from('accounts').update({ is_rh: isRhStatus }).eq('id', userId);
+      const { error } = await supabaseClient.from('accounts').update({ is_rh: isRh }).eq('id', userId);
       if (error) return alert("Erreur : " + error.message);
       const target = allUsers.find(u => u.id === userId);
-      if (target) target.is_rh = isRhStatus;
-      showToast("Statut RH mis à jour avec succès.");
+      if (target) target.is_rh = isRh;
     }
 
     async function deleteUser(userId, name) {
@@ -304,36 +230,14 @@
 
       const { error } = await supabaseClient.from('accounts').delete().eq('id', userId);
       if (error) return alert("Erreur lors de la suppression : " + error.message);
-
+      
       allUsers = allUsers.filter(u => u.id !== userId);
       renderTable();
-      showToast(`Compte de ${name} supprimé.`);
-    }
-
-    function exportUsersCSV() {
-      const rows = getFilteredUsers();
-      if (!rows.length) return alert("Aucun compte à exporter.");
-      const headers = ["Nom", "Prenom", "Service", "Matricule", "Grade", "RH"];
-      const csv = [
-        headers.join(";"),
-        ...rows.map(u => [
-          `"${(u.last_name || '').replace(/"/g, '""')}"`,
-          `"${(u.first_name || '').replace(/"/g, '""')}"`,
-          `"${(u.service || 'Civil').replace(/"/g, '""')}"`,
-          `"${(u.matricule || '').replace(/"/g, '""')}"`,
-          `"${(u.grade || '').replace(/"/g, '""')}"`,
-          u.is_rh ? "Oui" : "Non"
-        ].join(";"))
-      ].join("\n");
-      const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `effectifs_${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
     }
 
     init();
   </script>
   <script type="module" src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.module.min.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
