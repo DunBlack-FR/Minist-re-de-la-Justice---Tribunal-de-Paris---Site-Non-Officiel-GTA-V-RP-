@@ -15,6 +15,8 @@ create table if not exists public.recrutement_offres (
   created_at timestamptz not null default now()
 );
 
+alter table public.recrutement_offres add column if not exists statut text not null default 'Publiée' check (statut in ('Publiée', 'Brouillon', 'Pourvue'));
+
 create table if not exists public.recrutement_candidatures (
   id uuid primary key default gen_random_uuid(),
   offre_id uuid references public.recrutement_offres(id) on delete set null,
@@ -39,10 +41,13 @@ alter table public.recrutement_candidatures enable row level security;
 drop policy if exists "recrutement_offres_portail_select" on public.recrutement_offres;
 drop policy if exists "recrutement_offres_portail_insert" on public.recrutement_offres;
 drop policy if exists "recrutement_offres_portail_delete" on public.recrutement_offres;
+drop policy if exists "recrutement_offres_portail_update" on public.recrutement_offres;
 create policy "recrutement_offres_portail_select"
   on public.recrutement_offres for select to anon, authenticated using (true);
 create policy "recrutement_offres_portail_insert"
   on public.recrutement_offres for insert to anon, authenticated with check (true);
+create policy "recrutement_offres_portail_update"
+  on public.recrutement_offres for update to anon, authenticated using (true) with check (true);
 create policy "recrutement_offres_portail_delete"
   on public.recrutement_offres for delete to anon, authenticated using (true);
 
@@ -56,5 +61,5 @@ create policy "recrutement_candidatures_portail_insert"
 create policy "recrutement_candidatures_portail_update"
   on public.recrutement_candidatures for update to anon, authenticated using (true) with check (true);
 
-grant select, insert, delete on public.recrutement_offres to anon, authenticated;
+grant select, insert, update, delete on public.recrutement_offres to anon, authenticated;
 grant select, insert, update on public.recrutement_candidatures to anon, authenticated;
