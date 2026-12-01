@@ -568,3 +568,67 @@ html[data-theme="dark"] .fr-menu__link:focus-visible {
   background-color: #414c9e !important;
   box-shadow: inset 0 0 0 2px #8992ed;
 }
+
+/* Thème nuit : palettes des composants de l’espace candidatures. Ces variables
+   suivent le thème racine sans modifier la palette lisible du mode jour. */
+html[data-theme="dark"] {
+  --teal: #75d6c3;
+  --gold: #ffd08b;
+  --workspace-start: #17242d;
+  --workspace-end: #1d2935;
+  --card-background: #1a2530;
+  --candidate-muted: #bdc7d2;
+  --pill-background: #193729;
+  --pill-color: #a9e7bd;
+  --pill-warn-background: #3b301e;
+  --pill-warn-color: #ffe1a8;
+  --message-background: #1c302f;
+  --message-tribunal-background: #202d3a;
+  --message-civil-background: #1b332b;
+  --message-role-background: #26384a;
+  --message-role-color: #d7e4f2;
+  --message-civil-role-background: #193729;
+  --message-civil-role-color: #a9e7bd;
+  --internal-background: #332a1c;
+  --internal-zone-background: #292519;
+  --internal-title-color: #ffe1a8;
+  --internal-label-background: #3b301e;
+  --internal-label-color: #ffe1a8;
+  --accepted-background: #193729;
+  --accepted-color: #a9e7bd;
+  --refused-background: #3d2025;
+  --refused-color: #ff9ba1;
+  --steps-muted: #bdc7d2;
+}
+html[data-theme="dark"] .workspace-tabs a[aria-current="page"],
+html[data-theme="dark"] .ref,
+html[data-theme="dark"] .steps li.done,
+html[data-theme="dark"] .steps li.accepted,
+html[data-theme="dark"] .steps li.refused {
+  color: var(--teal);
+}
+html[data-theme="dark"] .metric strong,
+html[data-theme="dark"] .detail-shell,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .candidate-row,
+html[data-theme="dark"] .metric {
+  color: var(--ink);
+}
+html[data-theme="dark"] .internal-label,
+html[data-theme="dark"] .internal-zone > h3 {
+  color: var(--internal-title-color);
+}
+html[data-theme="dark"] .fr-modal__content,
+html[data-theme="dark"] .fr-modal__body,
+html[data-theme="dark"] .fr-modal__header,
+html[data-theme="dark"] .fr-card__body,
+html[data-theme="dark"] .fr-card__content {
+  color: var(--ink);
+  background-color: var(--paper);
+}
+html[data-theme="dark"] .fr-menu__link:hover,
+html[data-theme="dark"] .fr-menu__link:focus-visible {
+  color: #fff !important;
+  background-color: #414c9e !important;
+  box-shadow: inset 0 0 0 2px #8992ed;
+}
