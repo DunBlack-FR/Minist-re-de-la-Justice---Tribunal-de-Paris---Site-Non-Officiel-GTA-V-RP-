@@ -921,3 +921,324 @@ html[data-theme="dark"] .theme-toggle { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Mode jour — finition DSFR claire, sobre et lisible.
+   Les règles sont strictement exclues du thème nuit afin de préserver sa palette. */
+html:not([data-theme="dark"]) {
+  color-scheme: light;
+  --ink: #161616 !important;
+  --navy: #161616 !important;
+  --blue: #000091 !important;
+  --red: #e1000f !important;
+  --muted: #3a3a3a !important;
+  --line: #dddddd !important;
+  --paper: #ffffff !important;
+  --wash: #ffffff !important;
+  --surface-soft: #f6f6f6 !important;
+  --focus-ring: #000091 !important;
+  --green: #18753c !important;
+  --amber: #8a4b08 !important;
+  --background-default-grey: #ffffff !important;
+  --background-alt-grey: #f6f6f6 !important;
+  --background-contrast-grey: #eeeeee !important;
+  --background-alt-blue-france: #f5f5fe !important;
+  --background-alt-blue-france-hover: #e8e8ff !important;
+  --background-alt-blue-france-active: #ddddff !important;
+  --background-contrast-blue-france: #e3e3fd !important;
+  --background-action-high-blue-france: #000091 !important;
+  --background-action-high-blue-france-hover: #1212ff !important;
+  --background-action-high-blue-france-active: #2323ff !important;
+  --background-action-low-blue-france: #f5f5fe !important;
+  --background-action-low-blue-france-hover: #e8e8ff !important;
+  --background-action-low-blue-france-active: #ddddff !important;
+  --background-default-grey-hover: #f6f6f6 !important;
+  --background-default-grey-active: #eeeeee !important;
+  --text-default-grey: #161616 !important;
+  --text-title-grey: #161616 !important;
+  --text-title-blue-france: #161616 !important;
+  --text-mention-grey: #666666 !important;
+  --text-label-grey: #3a3a3a !important;
+  --text-disabled-grey: #929292 !important;
+  --text-action-high-blue-france: #000091 !important;
+  --border-default-grey: #dddddd !important;
+  --border-plain-grey: #e5e5e5 !important;
+  --border-contrast-grey: #929292 !important;
+  --border-action-high-blue-france: #000091 !important;
+  --background-default-success: #e8f5eb !important;
+  --background-default-warning: #fff4e5 !important;
+  --background-default-error: #fff0f0 !important;
+  --text-default-success: #18753c !important;
+  --text-default-warning: #8a4b08 !important;
+  --text-default-error: #ce0500 !important;
+  --border-default-success: #18753c !important;
+  --border-default-warning: #b34000 !important;
+  --border-default-error: #ce0500 !important;
+  --teal: #000091 !important;
+  --gold: #666666 !important;
+  --workspace-start: #f6f6f6 !important;
+  --workspace-end: #ffffff !important;
+  --card-background: #ffffff !important;
+  --candidate-muted: #666666 !important;
+  --pill-background: #f5f5fe !important;
+  --pill-color: #000091 !important;
+  --pill-warn-background: #fff0f0 !important;
+  --pill-warn-color: #a00000 !important;
+  --message-background: #f6f6f6 !important;
+  --message-tribunal-background: #f5f5fe !important;
+  --message-civil-background: #f6f6f6 !important;
+  --message-role-background: #e5e5e5 !important;
+  --message-role-color: #3a3a3a !important;
+  --message-civil-role-background: #f5f5fe !important;
+  --message-civil-role-color: #000091 !important;
+  --internal-background: #f6f6f6 !important;
+  --internal-zone-background: #ffffff !important;
+  --internal-title-color: #3a3a3a !important;
+  --internal-label-background: #eeeeee !important;
+  --internal-label-color: #3a3a3a !important;
+  --accepted-background: #e8f5eb !important;
+  --accepted-color: #18753c !important;
+  --refused-background: #fff0f0 !important;
+  --refused-color: #a00000 !important;
+  --steps-muted: #666666 !important;
+  color: #161616;
+  background: #ffffff;
+}
+html:not([data-theme="dark"]) body {
+  color: #161616;
+  background: #ffffff;
+}
+html:not([data-theme="dark"]) a { color: #000091; }
+html:not([data-theme="dark"]) a:hover { color: #1212ff; }
+html:not([data-theme="dark"]) :focus-visible { outline-color: #000091; }
+
+/* Surfaces institutionnelles : fond blanc, séparateurs nets, ombres discrètes. */
+html:not([data-theme="dark"]) .site-header,
+html:not([data-theme="dark"]) .utility,
+html:not([data-theme="dark"]) .navigation,
+html:not([data-theme="dark"]) .steps-section,
+html:not([data-theme="dark"]) .quick-card,
+html:not([data-theme="dark"]) .news-feature,
+html:not([data-theme="dark"]) .practical-card,
+html:not([data-theme="dark"]) .site-footer,
+html:not([data-theme="dark"]) .fr-header,
+html:not([data-theme="dark"]) .fr-header__body,
+html:not([data-theme="dark"]) .fr-header__menu,
+html:not([data-theme="dark"]) .fr-nav,
+html:not([data-theme="dark"]) .fr-footer,
+html:not([data-theme="dark"]) .fr-footer__top,
+html:not([data-theme="dark"]) .fr-footer__content,
+html:not([data-theme="dark"]) .fr-breadcrumb,
+html:not([data-theme="dark"]) .fr-sidemenu,
+html:not([data-theme="dark"]) .fr-tabs,
+html:not([data-theme="dark"]) .fr-tabs__panel,
+html:not([data-theme="dark"]) .fr-modal,
+html:not([data-theme="dark"]) .fr-modal__content,
+html:not([data-theme="dark"]) .fr-modal__body,
+html:not([data-theme="dark"]) .fr-modal__header,
+html:not([data-theme="dark"]) .fr-card,
+html:not([data-theme="dark"]) .fr-card__body,
+html:not([data-theme="dark"]) .fr-card__content,
+html:not([data-theme="dark"]) .fr-tile,
+html:not([data-theme="dark"]) .fr-accordion,
+html:not([data-theme="dark"]) .fr-accordion__title,
+html:not([data-theme="dark"]) .fr-accordion__btn,
+html:not([data-theme="dark"]) .fr-table,
+html:not([data-theme="dark"]) .fr-table table,
+html:not([data-theme="dark"]) .fr-table tbody,
+html:not([data-theme="dark"]) .fr-summary,
+html:not([data-theme="dark"]) .fr-highlight,
+html:not([data-theme="dark"]) .card,
+html:not([data-theme="dark"]) .panel,
+html:not([data-theme="dark"]) .surface,
+html:not([data-theme="dark"]) .workspace,
+html:not([data-theme="dark"]) .metric,
+html:not([data-theme="dark"]) .candidate-row,
+html:not([data-theme="dark"]) .detail-shell,
+html:not([data-theme="dark"]) .internal-zone {
+  color: #161616;
+  background-color: #ffffff;
+  border-color: #dddddd;
+}
+html:not([data-theme="dark"]) .site-header,
+html:not([data-theme="dark"]) .fr-header { box-shadow: 0 1px 0 #e5e5e5; }
+html:not([data-theme="dark"]) .site-header::after { background: linear-gradient(90deg,#000091 0 58%,#fff 58% 67%,#e1000f 67%); }
+html:not([data-theme="dark"]) .utility { color: #666666; border-color: #e5e5e5; }
+html:not([data-theme="dark"]) .fr-nav { border-block: 1px solid #e5e5e5; padding-block: 0; }
+html:not([data-theme="dark"]) .fr-nav__link,
+html:not([data-theme="dark"]) .fr-nav__btn,
+html:not([data-theme="dark"]) .fr-menu__link,
+html:not([data-theme="dark"]) .fr-breadcrumb__link,
+html:not([data-theme="dark"]) .fr-footer a,
+html:not([data-theme="dark"]) .fr-tabs__tab,
+html:not([data-theme="dark"]) .fr-accordion__btn {
+  color: #000091;
+}
+html:not([data-theme="dark"]) .fr-nav__link:hover,
+html:not([data-theme="dark"]) .fr-menu__link:hover,
+html:not([data-theme="dark"]) .fr-menu__link:focus-visible { color: #000091; background-color: #f5f5fe; }
+html:not([data-theme="dark"]) .fr-footer,
+html:not([data-theme="dark"]) .fr-footer * { color: #161616; }
+html:not([data-theme="dark"]) .fr-footer { border-top: 1px solid #dddddd; }
+html:not([data-theme="dark"]) .fr-footer .fr-logo { color: #000091 !important; }
+html:not([data-theme="dark"]) .footer-bottom { color: #666666; border-color: #e5e5e5; }
+
+/* Bannières et appels à l’action en bleu France, sans aplat sombre en mode jour. */
+html:not([data-theme="dark"]) .hero,
+html:not([data-theme="dark"]) .institution-hero,
+html:not([data-theme="dark"]) .recruit-hero,
+html:not([data-theme="dark"]) .portal-hero,
+html:not([data-theme="dark"]) .fr-py-6w[style] {
+  color: #161616;
+  background: #f5f5fe !important;
+  border-color: #dddddd;
+}
+html:not([data-theme="dark"]) .hero::before { border-color: rgb(0 0 145 / 10%); box-shadow: 0 0 0 3.5rem rgb(0 0 145 / 3%), 0 0 0 7rem rgb(0 0 145 / 2%); }
+html:not([data-theme="dark"]) .hero h1,
+html:not([data-theme="dark"]) .hero h1 em,
+html:not([data-theme="dark"]) .hero h2,
+html:not([data-theme="dark"]) .hero .eyebrow,
+html:not([data-theme="dark"]) .hero .hero-intro,
+html:not([data-theme="dark"]) .hero .hero-caption,
+html:not([data-theme="dark"]) .hero .hero-seal,
+html:not([data-theme="dark"]) .hero .hero-foot { color: #161616; }
+html:not([data-theme="dark"]) .hero .eyebrow-line { background: #e1000f; }
+html:not([data-theme="dark"]) .hero .hero-foot { border-color: #dddddd; }
+html:not([data-theme="dark"]) .hero .hero-foot b,
+html:not([data-theme="dark"]) .hero .slash { color: #e1000f; }
+html:not([data-theme="dark"]) .sun-disc { background: #e1000f; opacity: .12; }
+html:not([data-theme="dark"]) .hero-seal { border-color: #666666; }
+html:not([data-theme="dark"]) .connect-band { color: #161616; background: #f5f5fe; border-block: 1px solid #dddddd; }
+html:not([data-theme="dark"]) .connect-band .kicker,
+html:not([data-theme="dark"]) .connect-band p:not(.kicker) { color: #3a3a3a; }
+html:not([data-theme="dark"]) .connect-band h2 { color: #161616; }
+html:not([data-theme="dark"]) .connect-band::after { border-color: rgb(0 0 145 / 15%); box-shadow: 0 0 0 2rem rgb(0 0 145 / 4%), 0 0 0 4rem rgb(0 0 145 / 2%); }
+html:not([data-theme="dark"]) .practical { background: #f6f6f6; }
+html:not([data-theme="dark"]) .news-art { background: #f5f5fe; color: #000091; }
+html:not([data-theme="dark"]) .news-art > span { color: #000091; }
+html:not([data-theme="dark"]) .news-art > b { color: rgb(0 0 145 / 10%); }
+html:not([data-theme="dark"]) .news-art::before { border-color: rgb(0 0 145 / 25%); }
+html:not([data-theme="dark"]) .news-art::after { border-color: rgb(225 0 15 / 35%); }
+
+/* Cartes, formulaires, bordures et boutons DSFR. */
+html:not([data-theme="dark"]) .fr-card,
+html:not([data-theme="dark"]) .fr-tile,
+html:not([data-theme="dark"]) .fr-callout,
+html:not([data-theme="dark"]) .card,
+html:not([data-theme="dark"]) .panel,
+html:not([data-theme="dark"]) .surface,
+html:not([data-theme="dark"]) .quick-card,
+html:not([data-theme="dark"]) .news-feature,
+html:not([data-theme="dark"]) .practical-card,
+html:not([data-theme="dark"]) .audience-card,
+html:not([data-theme="dark"]) .offer-card,
+html:not([data-theme="dark"]) .route-card,
+html:not([data-theme="dark"]) .paper-card,
+html:not([data-theme="dark"]) .in-this-page,
+html:not([data-theme="dark"]) .metric,
+html:not([data-theme="dark"]) .candidate-row,
+html:not([data-theme="dark"]) .detail-shell {
+  background-color: #ffffff;
+  border-color: #dddddd;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 4%);
+}
+html:not([data-theme="dark"]) .audience-card,
+html:not([data-theme="dark"]) .offer-card,
+html:not([data-theme="dark"]) .route-card,
+html:not([data-theme="dark"]) .paper-card { border-top-color: #000091; }
+html:not([data-theme="dark"]) .audience-card:nth-child(2) { border-top-color: #e1000f; }
+html:not([data-theme="dark"]) .fr-btn,
+html:not([data-theme="dark"]) .button-dark,
+html:not([data-theme="dark"]) .back-to-top {
+  color: #ffffff;
+  background-color: #000091;
+  border-color: #000091;
+}
+html:not([data-theme="dark"]) .fr-btn:hover,
+html:not([data-theme="dark"]) .button-dark:hover,
+html:not([data-theme="dark"]) .back-to-top:hover { color: #ffffff; background-color: #1212ff; border-color: #1212ff; }
+html:not([data-theme="dark"]) .fr-btn--secondary,
+html:not([data-theme="dark"]) .fr-btn--tertiary,
+html:not([data-theme="dark"]) .fr-btn--tertiary-no-outline,
+html:not([data-theme="dark"]) .login-link,
+html:not([data-theme="dark"]) .menu-toggle,
+html:not([data-theme="dark"]) .theme-toggle {
+  color: #000091;
+  background-color: #ffffff;
+  border-color: #000091;
+}
+html:not([data-theme="dark"]) .fr-btn--secondary:hover,
+html:not([data-theme="dark"]) .fr-btn--tertiary:hover,
+html:not([data-theme="dark"]) .fr-btn--tertiary-no-outline:hover,
+html:not([data-theme="dark"]) .login-link:hover,
+html:not([data-theme="dark"]) .menu-toggle:hover,
+html:not([data-theme="dark"]) .theme-toggle:hover { color: #000091; background-color: #f5f5fe; }
+html:not([data-theme="dark"]) .button-light { color: #000091; background: #ffffff; border-color: #000091; }
+html:not([data-theme="dark"]) .button-light:hover { color: #000091; background: #f5f5fe; }
+html:not([data-theme="dark"]) input,
+html:not([data-theme="dark"]) select,
+html:not([data-theme="dark"]) textarea,
+html:not([data-theme="dark"]) .fr-input,
+html:not([data-theme="dark"]) .fr-select,
+html:not([data-theme="dark"]) .fr-fieldset,
+html:not([data-theme="dark"]) .fr-fieldset__content,
+html:not([data-theme="dark"]) .fr-search-bar {
+  color: #161616;
+  background-color: #ffffff;
+  border-color: #666666;
+}
+html:not([data-theme="dark"]) input::placeholder,
+html:not([data-theme="dark"]) textarea::placeholder { color: #666666; opacity: 1; }
+html:not([data-theme="dark"]) th,
+html:not([data-theme="dark"]) td,
+html:not([data-theme="dark"]) .fr-table th,
+html:not([data-theme="dark"]) .fr-table td { color: #161616; border-color: #dddddd; }
+html:not([data-theme="dark"]) .alert,
+html:not([data-theme="dark"]) .notice,
+html:not([data-theme="dark"]) .fr-alert,
+html:not([data-theme="dark"]) .fr-callout,
+html:not([data-theme="dark"]) .fr-notice { color: #161616; background-color: #f5f5fe; border-color: #000091; }
+html:not([data-theme="dark"]) .alert--success { background-color: #e8f5eb; border-color: #18753c; }
+html:not([data-theme="dark"]) .alert--warning { background-color: #fff4e5; border-color: #b34000; }
+html:not([data-theme="dark"]) .independent-notice,
+html:not([data-theme="dark"]) .warning { color: #3a3a3a; background: #f5f5fe; border-color: #dddddd; }
+html:not([data-theme="dark"]) .independent-notice strong,
+html:not([data-theme="dark"]) .warning strong { color: #161616; }
+html:not([data-theme="dark"]) .eyebrow,
+html:not([data-theme="dark"]) .mini-kicker { color: #000091; }
+html:not([data-theme="dark"]) .workspace-tabs a[aria-current="page"] { color: #000091; border-color: #000091; }
+html:not([data-theme="dark"]) .ref { color: #000091; }
+html:not([data-theme="dark"]) .pill { color: #000091; background: #f5f5fe; }
+html:not([data-theme="dark"]) .pill.warn,
+html:not([data-theme="dark"]) .status-pill.refused { color: #a00000; background: #fff0f0; }
+html:not([data-theme="dark"]) .status-pill.accepted { color: #18753c; background: #e8f5eb; }
+html:not([data-theme="dark"]) .message { background: #f6f6f6; border-left-color: #000091; }
+html:not([data-theme="dark"]) .message.tribunal { background: #f5f5fe; border-left-color: #000091; }
+html:not([data-theme="dark"]) .message.civil { background: #f6f6f6; border-left-color: #666666; }
+html:not([data-theme="dark"]) .message.internal,
+html:not([data-theme="dark"]) .internal-zone { background: #f6f6f6; border-color: #dddddd; }
+html:not([data-theme="dark"]) .internal-label,
+html:not([data-theme="dark"]) .message-role { color: #3a3a3a; background: #e5e5e5; }
+html:not([data-theme="dark"]) .steps li.done,
+html:not([data-theme="dark"]) .steps li.accepted { color: #18753c; }
+html:not([data-theme="dark"]) .steps li.refused { color: #a00000; }
+
+/* Harmonisation des anciennes pages à variables locales et des déclarations DSFR fortes. */
+html:not([data-theme="dark"]) .fr-nav { background: #ffffff !important; }
+html:not([data-theme="dark"]) .fr-nav__link,
+html:not([data-theme="dark"]) .fr-nav__btn { color: #000091 !important; }
+html:not([data-theme="dark"]) .fr-nav__link:hover,
+html:not([data-theme="dark"]) .fr-nav__link[aria-current="page"] { color: #000091 !important; background: #f5f5fe !important; border-color: #000091; }
+html:not([data-theme="dark"]) .fr-footer { color: #161616 !important; background: #f6f6f6 !important; }
+html:not([data-theme="dark"]) .fr-footer * { color: #161616 !important; }
+html:not([data-theme="dark"]) .fr-footer a { color: #000091 !important; }
+html:not([data-theme="dark"]) .fr-footer .fr-logo { color: #000091 !important; }
+html:not([data-theme="dark"]) .fr-header__logo .fr-logo { color: #000091 !important; }
+html:not([data-theme="dark"]) .portal-hero,
+html:not([data-theme="dark"]) .fr-py-6w[style] { background: #f5f5fe !important; }
+html:not([data-theme="dark"]) .fr-header__service-title,
+html:not([data-theme="dark"]) h1,
+html:not([data-theme="dark"]) h2,
+html:not([data-theme="dark"]) h3,
+html:not([data-theme="dark"]) h4 { color: #161616; }
+html:not([data-theme="dark"]) .independent-notice { border-block-color: #dddddd; }
+html:not([data-theme="dark"]) .theme-toggle { border-radius: .25rem; }
