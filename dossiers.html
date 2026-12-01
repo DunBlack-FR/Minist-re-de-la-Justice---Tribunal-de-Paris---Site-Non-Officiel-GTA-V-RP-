@@ -254,7 +254,31 @@
     const fullName = [currentUser?.first_name || currentUser?.firstName, currentUser?.last_name || currentUser?.lastName].filter(Boolean).join(' ') || currentUser?.name || currentUser?.email || 'Utilisateur';
     const userService = currentUser?.service || 'Civil';
     const userGrade = currentUser?.grade || currentUser?.qualite || '';
+    const normalizeIdentity = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLocaleLowerCase('fr-FR').replace(/\s+/g, ' ');
+    const civilMarkers = [currentUser?.service, currentUser?.type, currentUser?.grade, currentUser?.qualite, currentUser?.role].map(normalizeIdentity);
+    const isCivilAccount = !['state', 'etat'].includes(normalizeIdentity(currentUser?.type)) && civilMarkers.some(value => /^(?:civil|civils)(?:\b|$)/.test(value) || ['citoyen', 'citoyenne'].includes(value));
+    const civilFirstName = currentUser?.first_name || currentUser?.firstName || currentUser?.prenom || '';
+    const civilLastName = currentUser?.last_name || currentUser?.lastName || currentUser?.nom || '';
+    const civilDateOfBirth = currentUser?.date_naissance || currentUser?.dateNaissance || currentUser?.birth_date || '';
     const isTribunal = userService.toLowerCase().includes('tribunal');
+
+    // Les comptes civils voient seulement les dossiers dont l'identité complète correspond.
+    // Le déposant textuel historique reste utilisable pour le nom, mais l'absence de date de naissance exclut le dossier.
+    function dossierBelongsToCivil(dossier) {
+      if (!isCivilAccount) return true;
+      if (!civilFirstName || !civilLastName || !civilDateOfBirth) return false;
+      const first = dossier.author_first_name ?? dossier.first_name ?? dossier.deposant_prenom ?? dossier.prenom;
+      const last = dossier.author_last_name ?? dossier.last_name ?? dossier.deposant_nom ?? dossier.nom;
+      const dossierName = dossier.author_name ?? dossier.deposant ?? '';
+      const nameMatches = first != null && last != null
+        ? normalizeIdentity(first) === normalizeIdentity(civilFirstName) && normalizeIdentity(last) === normalizeIdentity(civilLastName)
+        : normalizeIdentity(dossierName) === normalizeIdentity(`${civilFirstName} ${civilLastName}`);
+      const dossierDob = dossier.author_date_naissance ?? dossier.date_naissance ?? dossier.deposant_date_naissance ?? dossier.birth_date;
+      return nameMatches && !!dossierDob && String(dossierDob).trim() === String(civilDateOfBirth).trim();
+    }
+    function filterDossiersForCurrentUser(dossiers) {
+      return (Array.isArray(dossiers) ? dossiers : []).filter(dossierBelongsToCivil);
+    }
     const lastSeenStorageKey = `dossierLastSeen:${currentUser?.id || currentUser?.email || fullName}`;
 
     $('header-name').textContent = `Connecté en tant que : ${fullName}`;
@@ -377,7 +401,7 @@
     }
 
     function renderDossiers(list) {
-      allDossiers = list || [];
+      allDossiers = filterDossiersForCurrentUser(list);
       const tbody = $('dossiers-tbody');
       if (!allDossiers.length) {
         tbody.innerHTML = '<tr><td colspan="7">Aucun dossier enregistré pour le moment.</td></tr>';
@@ -415,7 +439,7 @@
       if (error) {
         showAlert("Erreur lors du chargement des dossiers : " + error.message, "error");
       } else {
-        renderDossiers(data || []);
+        renderDossiers(filterDossiersForCurrentUser(data || []));
       }
     }
 
@@ -444,7 +468,11 @@
           category: $('dossier-type').value,
           description: $('dossier-desc').value.trim(),
           author_name: fullName,
+          author_first_name: civilFirstName || null,
+          author_last_name: civilLastName || null,
+          author_date_naissance: civilDateOfBirth || null,
           author_email: currentUser?.email || '',
+          author_service: userService,
           status: 'En cours',
           file_url: fileUrl,
           file_name: fileName,
