@@ -3,10 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Administration & RH - Tribunal de Paris</title>
+  <title>Administration — Portail indépendant</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.min.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=2"></script>
+<style>
+:root{--ink:#142b40;--navy:#10283c;--blue:#244a64;--paper:#f6f3ec;--white:#fffefa;--gold:#c88a3d;--line:#d9d4c8;--muted:#596775;--alert:#fff1d7;--serif:Georgia,"Times New Roman",serif;--sans:"Avenir Next",Avenir,"Segoe UI",sans-serif}
+html{scroll-behavior:smooth}body{color:var(--ink);background:var(--paper);font-family:var(--sans);line-height:1.65}a{color:#174b6b;text-underline-offset:.18em}a:hover{color:#8c4e16}h1,h2,h3,.fr-header__service-title{font-family:var(--serif);letter-spacing:-.025em;color:var(--navy)}h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.06}h2{font-size:clamp(1.65rem,3vw,2.5rem)}.fr-container{max-width:1200px}.fr-header{border-top:5px solid var(--gold);background:var(--white);box-shadow:0 3px 18px #162b3a0d}.fr-header__body{background:var(--white)}.fr-logo{font:700 .66rem/1.25 var(--sans)!important;letter-spacing:.15em;color:var(--gold)!important}.fr-header__service-title{font-size:1.25rem!important}.fr-header__service-tagline{color:var(--muted)}.fr-nav{background:var(--navy);padding:.15rem 1rem}.fr-nav__list{max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;gap:.25rem}.fr-nav__link{color:#f9f6ef!important;font-size:.88rem;padding:.8rem .7rem;border-bottom:2px solid transparent}.fr-nav__link:hover,.fr-nav__link[aria-current=page]{border-color:var(--gold);background:#ffffff12}.independent-notice{background:#f8e9cc;border-block:1px solid #e3c58f;padding:.72rem 1rem;color:#453316;font-size:.88rem}.independent-notice strong{color:#35250e}.fr-footer{background:var(--navy);color:#f6f3ec}.fr-footer *{color:#f6f3ec!important}.fr-footer__brand .fr-logo{color:#e6b66f!important}.fr-badge{letter-spacing:.03em}.fr-btn{background:#174b6b}.fr-btn--secondary{background:transparent;color:#174b6b}.fr-card,.fr-callout,.fr-tile{border-radius:2px;box-shadow:0 8px 26px #142b400b}.fr-card{border-top:3px solid var(--gold)}.fr-py-6w[style]{background:linear-gradient(120deg,#e8e3d7,#f6f3ec)!important;border-bottom:1px solid var(--line)}.fr-text--lead{max-width:60ch;color:#344959}.portal-hero{padding:clamp(3rem,8vw,7rem) 0;background:linear-gradient(112deg,#e8e3d7 0%,#f6f3ec 68%,#e8dac2 100%);border-bottom:1px solid var(--line)}.portal-hero .fr-container{position:relative}.portal-hero h1{max-width:760px}.eyebrow{font-size:.74rem;letter-spacing:.17em;text-transform:uppercase;font-weight:700;color:#8c5b23}.route-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}.route-card{min-height:150px;padding:1.35rem;background:var(--white);border:1px solid var(--line);border-top:3px solid var(--gold);text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s,box-shadow .2s}.route-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #142b4018}.route-card strong{font:1.3rem var(--serif);color:var(--navy)}.route-card span{color:var(--muted);font-size:.92rem}.page-wrap{max-width:1120px;margin:0 auto;padding:3.5rem 1.25rem 5rem}.page-lead{max-width:760px;font-size:1.18rem;color:#425463}.section-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);gap:2rem;margin-top:2rem}.paper-card{background:var(--white);padding:1.35rem 1.5rem;border:1px solid var(--line);border-left:3px solid var(--gold);margin:1rem 0}.paper-card h2,.paper-card h3{margin-top:.2rem}.in-this-page{background:#eee9dd;padding:1.25rem}.in-this-page a{display:block;margin:.4rem 0}.warning{background:var(--alert);border-left:4px solid var(--gold);padding:1rem 1.25rem;margin:1.5rem 0}.route-footer{margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid var(--line);display:flex;gap:1rem;flex-wrap:wrap}.mini-kicker{color:var(--gold);font-size:.75rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase}.fr-header__menu{z-index:9}.fr-footer__content-desc{max-width:65ch}
+@media(max-width:700px){.fr-nav__list{gap:0}.fr-nav__link{padding:.55rem .4rem;font-size:.8rem}.section-grid{grid-template-columns:1fr}.page-wrap{padding-top:2.2rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
   <header role="banner" class="fr-header">
@@ -16,7 +22,7 @@
           <div class="fr-header__brand fr-enlarge-link">
             <div class="fr-header__brand-top">
               <div class="fr-header__logo">
-                <p class="fr-logo">République<br>Française</p>
+                <p class="fr-logo">PORTAIL<br>INDÉPENDANT</p>
               </div>
             </div>
             <div class="fr-header__service">
@@ -35,7 +41,7 @@
         </div>
       </div>
     </div>
-  </header>
+  <nav class="fr-nav" aria-label="Navigation principale"><ul class="fr-nav__list"><li class="fr-nav__item"><a class="fr-nav__link" href="index.html">Accueil</a></li><li class="fr-nav__item"><a class="fr-nav__link" href="presentation.html">Le tribunal</a></li><li class="fr-nav__item"><a class="fr-nav__link" href="organisation.html">Organisation</a></li><li class="fr-nav__item"><a class="fr-nav__link" href="competences.html">Compétences</a></li><li class="fr-nav__item"><a class="fr-nav__link" href="parquets.html">Parquets</a></li><li class="fr-nav__item"><a class="fr-nav__link" href="pole-civil.html">Pôle civil</a></li><li class="fr-nav__item"><a class="fr-nav__link" href="demarches-droits.html">Démarches & droits</a></li><li class="fr-nav__item"><a class="fr-nav__link" href="infos-pratiques.html">Infos pratiques</a></li><li class="fr-nav__item"><a class="fr-nav__link" href="actualites.html">Actualités</a></li><li class="fr-nav__item"><a class="fr-nav__link" href="presse.html">Presse</a></li><li class="fr-nav__item"><a class="fr-nav__link" href="liens-utiles.html">Liens utiles</a></li></ul></nav><aside class="independent-notice" role="note"><strong>Portail indépendant, non officiel.</strong> Ce mini-site est un prototype éditorial sans affiliation au Tribunal judiciaire de Paris ni à une administration. Il ne délivre aucune information juridique opposable et ne reçoit pas de démarches officielles. Vérifiez toute information par vos propres moyens.</aside></header>
 
   <main role="main" class="fr-container fr-my-5w">
     <div class="fr-grid-row fr-grid-row--middle fr-mb-3w">
