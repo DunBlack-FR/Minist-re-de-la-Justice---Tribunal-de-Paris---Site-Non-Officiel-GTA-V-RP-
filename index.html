@@ -169,33 +169,7 @@
 <div class="fr-input-group"><label class="fr-label" for="prof-phone">Téléphone</label><input class="fr-input" type="tel" id="prof-phone"></div><ul class="fr-btns-group fr-btns-group--inline-reverse fr-mt-3w"><li><button class="fr-btn" type="submit">Enregistrer</button></li><li><button class="fr-btn fr-btn--secondary" type="button" onclick="logout()">Se déconnecter</button></li></ul></form>
 </div></div></div></div></div></dialog>
 
-  <footer class="fr-footer" role="contentinfo" id="footer">
-    <div class="fr-container">
-      <div class="fr-footer__body">
-        <div class="fr-footer__brand fr-enlarge-link">
-          <p class="fr-logo">République<br>Française</p>
-        </div>
-        <div class="fr-footer__content">
-          <p class="fr-footer__content-desc">
-            Tribunal judiciaire de Paris — Ministère de la Justice.
-          </p>
-        </div>
-      </div>
-      <div class="fr-footer__bottom">
-        <ul class="fr-footer__bottom-list">
-          <li class="fr-footer__bottom-item">
-            <a class="fr-footer__bottom-link" href="index.html">Accueil</a>
-          </li>
-          <li class="fr-footer__bottom-item">
-            <a class="fr-footer__bottom-link" href="connexion.html">Connexion</a>
-          </li>
-          <li class="fr-footer__bottom-item">
-            <a class="fr-footer__bottom-link" href="dossiers.html">Dossiers</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </footer>
+  <footer class="fr-footer" role="contentinfo" id="footer"><div class="fr-footer__top"><div class="fr-container"><div class="fr-grid-row fr-grid-row--start fr-grid-row--gutters"><div class="fr-col-12 fr-col-md-4"><h2 class="fr-footer__top-cat">Tribunal judiciaire de Paris</h2><ul class="fr-footer__top-list"><li><a class="fr-footer__top-link" href="index.html">Accueil</a></li><li><a class="fr-footer__top-link" href="tribunal-accueil.html">Le Tribunal de Paris</a></li><li><a class="fr-footer__top-link" href="tribunal-competences.html">Compétences</a></li></ul></div><div class="fr-col-12 fr-col-md-4"><h2 class="fr-footer__top-cat">Justice et démarches</h2><ul class="fr-footer__top-list"><li><a class="fr-footer__top-link" href="parquet-role.html">Parquet de Paris</a></li><li><a class="fr-footer__top-link" href="parquet-victimes.html">Aide aux victimes</a></li><li><a class="fr-footer__top-link" href="parquet-demarches.html">Démarches et procédures</a></li></ul></div><div class="fr-col-12 fr-col-md-4"><h2 class="fr-footer__top-cat">Services en ligne</h2><ul class="fr-footer__top-list"><li><a class="fr-footer__top-link" href="rejoindre.html">Recrutement</a></li><li><a class="fr-footer__top-link" href="connexion.html">Connexion / Espace personnel</a></li><li><a class="fr-footer__top-link" href="#content">Retour au contenu</a></li></ul></div></div></div></div><div class="fr-container"><div class="fr-footer__body"><div class="fr-footer__brand"><p class="fr-logo">République<br>Française</p></div><div class="fr-footer__content"><p class="fr-footer__content-desc">Tribunal judiciaire de Paris — Ministère de la Justice.</p></div></div><div class="fr-footer__bottom"><ul class="fr-footer__bottom-list"><li class="fr-footer__bottom-item"><a class="fr-footer__bottom-link" href="index.html">Accueil</a></li><li class="fr-footer__bottom-item"><a class="fr-footer__bottom-link" href="connexion.html">Connexion</a></li><li class="fr-footer__bottom-item"><a class="fr-footer__bottom-link" href="rejoindre.html">Recrutement</a></li><li class="fr-footer__bottom-item"><a class="fr-footer__bottom-link" href="#content">Haut de page</a></li></ul></div></div></footer>
 
   <script>
 function getCurrentUser(){try{return JSON.parse(localStorage.getItem('currentUser')||'null')}catch(e){return null}}
