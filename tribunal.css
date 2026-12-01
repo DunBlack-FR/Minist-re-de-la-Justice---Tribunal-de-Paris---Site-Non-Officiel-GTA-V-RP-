@@ -1242,3 +1242,34 @@ html:not([data-theme="dark"]) h3,
 html:not([data-theme="dark"]) h4 { color: #161616; }
 html:not([data-theme="dark"]) .independent-notice { border-block-color: #dddddd; }
 html:not([data-theme="dark"]) .theme-toggle { border-radius: .25rem; }
+
+/* Menus déroulants du Tribunal et du Parquet — finition claire, neutre et lisible. */
+html:not([data-theme="dark"]) .fr-nav .fr-menu {
+  color: #161616 !important;
+  background: #ffffff !important;
+  border: 1px solid #e5e5e5 !important;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 8%) !important;
+}
+html:not([data-theme="dark"]) .fr-nav .fr-menu__list {
+  background: #ffffff !important;
+}
+html:not([data-theme="dark"]) .fr-nav .fr-menu__link {
+  color: #161616 !important;
+  background-color: #ffffff !important;
+  text-decoration-color: transparent;
+}
+html:not([data-theme="dark"]) .fr-nav .fr-menu__link:hover,
+html:not([data-theme="dark"]) .fr-nav .fr-menu__link:focus-visible {
+  color: #161616 !important;
+  background-color: #f6f6f6 !important;
+  text-decoration-color: currentColor;
+}
+html:not([data-theme="dark"]) .fr-nav .fr-menu__link:active,
+html:not([data-theme="dark"]) .fr-nav .fr-menu__link[aria-current="page"] {
+  color: #161616 !important;
+  background-color: #eeeeee !important;
+}
+html:not([data-theme="dark"]) .fr-nav .fr-menu__link:focus-visible {
+  outline: 2px solid #000091 !important;
+  outline-offset: -2px;
+}
