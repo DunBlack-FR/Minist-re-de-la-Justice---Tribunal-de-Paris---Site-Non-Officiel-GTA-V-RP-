@@ -1243,7 +1243,23 @@ html:not([data-theme="dark"]) h4 { color: #161616; }
 html:not([data-theme="dark"]) .independent-notice { border-block-color: #dddddd; }
 html:not([data-theme="dark"]) .theme-toggle { border-radius: .25rem; }
 
-/* Menus déroulants du Tribunal et du Parquet — finition claire, neutre et lisible. */
+/* Menus principaux et déroulants — palette DSFR sobre en mode clair. */
+html:not([data-theme="dark"]) .fr-nav .fr-nav__link,
+html:not([data-theme="dark"]) .fr-nav .fr-nav__btn {
+  color: #161616 !important;
+}
+html:not([data-theme="dark"]) .fr-nav .fr-nav__link:hover,
+html:not([data-theme="dark"]) .fr-nav .fr-nav__link:focus-visible,
+html:not([data-theme="dark"]) .fr-nav .fr-nav__btn:hover,
+html:not([data-theme="dark"]) .fr-nav .fr-nav__btn:focus-visible,
+html:not([data-theme="dark"]) .fr-nav .fr-nav__btn[aria-expanded="true"] {
+  color: #000091 !important;
+  background-color: #f5f5fe !important;
+}
+html:not([data-theme="dark"]) .fr-nav .fr-nav__link[aria-current="page"] {
+  color: #000091 !important;
+  background-color: #eef1ff !important;
+}
 html:not([data-theme="dark"]) .fr-nav .fr-menu {
   color: #161616 !important;
   background: #ffffff !important;
@@ -1260,16 +1276,77 @@ html:not([data-theme="dark"]) .fr-nav .fr-menu__link {
 }
 html:not([data-theme="dark"]) .fr-nav .fr-menu__link:hover,
 html:not([data-theme="dark"]) .fr-nav .fr-menu__link:focus-visible {
-  color: #161616 !important;
+  color: #000091 !important;
   background-color: #f6f6f6 !important;
   text-decoration-color: currentColor;
 }
 html:not([data-theme="dark"]) .fr-nav .fr-menu__link:active,
 html:not([data-theme="dark"]) .fr-nav .fr-menu__link[aria-current="page"] {
-  color: #161616 !important;
-  background-color: #eeeeee !important;
+  color: #000091 !important;
+  background-color: #eef1ff !important;
 }
 html:not([data-theme="dark"]) .fr-nav .fr-menu__link:focus-visible {
   outline: 2px solid #000091 !important;
   outline-offset: -2px;
+}
+
+/* Dropdowns remain distinct, legible dark surfaces when dark mode is enabled. */
+html[data-theme="dark"] .fr-nav .fr-menu {
+  color: #e8edf3 !important;
+  background-color: #1d2935 !important;
+  border: 1px solid #465462 !important;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 28%) !important;
+}
+html[data-theme="dark"] .fr-nav .fr-menu__list {
+  background-color: #1d2935 !important;
+}
+html[data-theme="dark"] .fr-nav .fr-menu__link {
+  color: #e8edf3 !important;
+  background-color: #1d2935 !important;
+}
+html[data-theme="dark"] .fr-nav .fr-menu__link:hover,
+html[data-theme="dark"] .fr-nav .fr-menu__link:focus-visible {
+  color: #ffffff !important;
+  background-color: #344456 !important;
+  box-shadow: inset 0 0 0 1px #8090a0 !important;
+}
+html[data-theme="dark"] .fr-nav .fr-menu__link:active,
+html[data-theme="dark"] .fr-nav .fr-menu__link[aria-current="page"] {
+  color: #ffffff !important;
+  background-color: #253b50 !important;
+}
+
+/* Interactions DSFR en mode clair : pas de fond gris terne. */
+html:not([data-theme="dark"]) .fr-nav__btn:hover,
+html:not([data-theme="dark"]) .fr-nav__btn:focus-visible,
+html:not([data-theme="dark"]) .fr-nav__btn:active,
+html:not([data-theme="dark"]) .fr-nav__btn[aria-expanded="true"],
+html:not([data-theme="dark"]) .fr-btn--menu:hover,
+html:not([data-theme="dark"]) .fr-btn--menu:focus-visible,
+html:not([data-theme="dark"]) .fr-btn--menu:active,
+html:not([data-theme="dark"]) .fr-btn--menu[aria-expanded="true"],
+html:not([data-theme="dark"]) .fr-header__brand:hover,
+html:not([data-theme="dark"]) .fr-header__brand:focus-visible,
+html:not([data-theme="dark"]) .fr-header__brand:active,
+html:not([data-theme="dark"]) .fr-header__brand[aria-expanded="true"],
+html:not([data-theme="dark"]) .fr-header__service a:hover,
+html:not([data-theme="dark"]) .fr-header__service a:focus-visible,
+html:not([data-theme="dark"]) .fr-header__service a:active,
+html:not([data-theme="dark"]) .fr-header__service a[aria-expanded="true"] {
+  color: #000091 !important;
+  background-color: #f5f5fe !important;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: .08em;
+  text-underline-offset: .2em;
+  box-shadow: inset 0 -2px #000091;
+}
+html:not([data-theme="dark"]) .fr-enlarge-link:hover,
+html:not([data-theme="dark"]) .fr-enlarge-link:focus-visible,
+html:not([data-theme="dark"]) .fr-enlarge-link:active,
+html:not([data-theme="dark"]) .fr-enlarge-link[aria-expanded="true"] {
+  color: #000091 !important;
+  background-color: transparent !important;
+  text-decoration: underline !important;
+  text-decoration-color: currentColor !important;
+  text-underline-offset: .2em;
 }
