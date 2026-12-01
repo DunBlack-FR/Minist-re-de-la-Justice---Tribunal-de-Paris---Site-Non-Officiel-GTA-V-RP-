@@ -107,10 +107,7 @@
               <div class="fr-input-group">
                 <label class="fr-label" for="dossier-type">Catégorie</label>
                 <select class="fr-select" id="dossier-type" required>
-                  <option value="Plainte / Signalement">Plainte / Signalement</option>
-                  <option value="Procédure judiciaire">Procédure judiciaire</option>
-                  <option value="Demande administrative">Demande administrative</option>
-                  <option value="Autre">Autre</option>
+                  <option value="" selected disabled hidden>Sélectionnez une catégorie...</option>
                 </select>
               </div>
             </div>
@@ -135,6 +132,60 @@
             <button class="fr-btn fr-btn--secondary" type="button" id="cancel-form-btn">Annuler</button>
           </div>
         </form>
+      </section>
+
+      <!-- Filtres de recherche -->
+      <section class="fr-mb-3w" aria-label="Filtres des dossiers">
+        <div class="fr-grid-row fr-grid-row--gutters fr-grid-row--bottom">
+          <div class="fr-col-12 fr-col-md-3">
+            <div class="fr-input-group">
+              <label class="fr-label" for="filter-ref">Numéro de dossier</label>
+              <input class="fr-input" type="search" id="filter-ref" placeholder="Ex : DOS-774742">
+            </div>
+          </div>
+          <div class="fr-col-12 fr-col-md-3">
+            <div class="fr-select-group">
+              <label class="fr-label" for="filter-service">Service</label>
+              <select class="fr-select" id="filter-service">
+                <option value="">Tous les services</option>
+                <option value="Tribunal judiciaire">Tribunal judiciaire</option>
+                <option value="Gendarmerie">Gendarmerie</option>
+                <option value="Police nationale">Police nationale</option>
+                <option value="Police municipale">Police municipale</option>
+                <option value="Sapeurs-Pompiers">Sapeurs-Pompiers</option>
+                <option value="SAMU">SAMU</option>
+                <option value="Préfecture">Préfecture</option>
+                <option value="Civil">Civil / Particulier</option>
+              </select>
+            </div>
+          </div>
+          <div class="fr-col-12 fr-col-md-3">
+            <div class="fr-select-group">
+              <label class="fr-label" for="filter-category">Catégorie</label>
+              <select class="fr-select" id="filter-category">
+                <option value="">Toutes les catégories</option>
+              </select>
+            </div>
+          </div>
+          <div class="fr-col-12 fr-col-md-3">
+            <div class="fr-select-group">
+              <label class="fr-label" for="filter-status">Statut</label>
+              <select class="fr-select" id="filter-status">
+                <option value="">Tous les statuts</option>
+                <option value="En cours">En cours</option>
+                <option value="En cours d'instruction">En instruction</option>
+                <option value="Validé">Validé</option>
+                <option value="Clôturé">Clôturé</option>
+              </select>
+            </div>
+          </div>
+          <div class="fr-col-6 fr-col-md-6">
+            <button class="fr-btn fr-btn--secondary fr-btn--icon-left fr-icon-refresh-line" type="button" id="reset-filters-btn" style="width: 100%;">Réinitialiser</button>
+          </div>
+          <div class="fr-col-6 fr-col-md-6">
+            <button class="fr-btn fr-btn--tertiary fr-icon-download-line fr-btn--icon-left" type="button" id="export-csv-btn" style="width: 100%;">Export CSV</button>
+          </div>
+        </div>
       </section>
 
       <!-- Liste des dossiers -->
@@ -320,7 +371,11 @@
     function updateMessageBadge(ref) {
       const badge = [...document.querySelectorAll('[data-new-message-for]')]
         .find(element => element.dataset.newMessageFor === String(ref));
-      if (badge) badge.hidden = !hasNewMessage(ref);
+      if (badge) {
+        const show = hasNewMessage(ref);
+        badge.hidden = !show;
+        badge.style.display = show ? 'inline-flex' : 'none';
+      }
     }
 
     function markDossierAsSeen(ref) {
@@ -357,6 +412,11 @@
         }
       }
       refs.forEach(updateMessageBadge);
+      // Si la lecture de la liste des messages est toujours en cours, ne pas réafficher
+      // l'indicateur du dossier actuellement consulté à la fin de cette requête.
+      if (currentDossierRef && $('dossier-modal')?.open && refs.includes(currentDossierRef)) {
+        markDossierAsSeen(currentDossierRef);
+      }
     }
 
     function showAlert(msg, type = 'error') {
@@ -401,13 +461,13 @@
     }
 
     function renderDossiers(list) {
-      allDossiers = filterDossiersForCurrentUser(list);
+      const visibleDossiers = Array.isArray(list) ? list : [];
       const tbody = $('dossiers-tbody');
-      if (!allDossiers.length) {
-        tbody.innerHTML = '<tr><td colspan="7">Aucun dossier enregistré pour le moment.</td></tr>';
+      if (!visibleDossiers.length) {
+        tbody.innerHTML = '<tr><td colspan="7">Aucun dossier trouvé.</td></tr>';
         return;
       }
-      tbody.innerHTML = allDossiers.map(d => `
+      tbody.innerHTML = visibleDossiers.map(d => `
         <tr>
           <td><strong>${d.reference || d.id || '—'}</strong></td>
           <td>${d.title || d.objet || 'Sans titre'}</td>
@@ -423,8 +483,77 @@
           </td>
         </tr>
       `).join('');
-      refreshNewMessageIndicators(allDossiers);
+      refreshNewMessageIndicators(visibleDossiers);
     }
+
+    function populateCategoryOptions(dossiers = allDossiers) {
+      const select = $('filter-category');
+      if (!select) return;
+      const selected = select.value;
+      const categories = new Set(standardCategories);
+      Object.values(tribunalProcedures).flat().forEach(category => categories.add(category));
+      dossiers.forEach(d => {
+        const category = d.category || d.categorie;
+        if (category) categories.add(String(category));
+      });
+      select.innerHTML = '<option value="">Toutes les catégories</option>';
+      [...categories].sort((a, b) => a.localeCompare(b, 'fr')).forEach(category => {
+        const option = document.createElement('option');
+        option.value = category;
+        option.textContent = category;
+        select.appendChild(option);
+      });
+      select.value = selected;
+    }
+
+    function applyFilters() {
+      const refQuery = ($('filter-ref').value || '').trim().toLocaleLowerCase('fr-FR');
+      const serviceQuery = ($('filter-service').value || '').trim().toLocaleLowerCase('fr-FR');
+      const categoryQuery = $('filter-category').value || '';
+      const statusQuery = $('filter-status').value || '';
+      const filtered = allDossiers.filter(d => {
+        const ref = String(d.reference || d.id || '').toLocaleLowerCase('fr-FR');
+        const service = String(d.author_service || d.service || '').toLocaleLowerCase('fr-FR');
+        const category = String(d.category || d.categorie || '');
+        const status = d.status || d.statut || 'En cours';
+        return (!refQuery || ref.includes(refQuery)) &&
+          (!serviceQuery || service.includes(serviceQuery)) &&
+          (!categoryQuery || category === categoryQuery) &&
+          (!statusQuery || status === statusQuery);
+      });
+      window._lastFilteredDossiers = filtered;
+      renderDossiers(filtered);
+    }
+
+    $('filter-ref').addEventListener('input', applyFilters);
+    ['filter-service', 'filter-category', 'filter-status'].forEach(id => $(id).addEventListener('change', applyFilters));
+    $('reset-filters-btn').addEventListener('click', () => {
+      $('filter-ref').value = '';
+      $('filter-service').value = '';
+      $('filter-category').value = '';
+      $('filter-status').value = '';
+      applyFilters();
+    });
+    $('export-csv-btn').addEventListener('click', () => {
+      const rows = window._lastFilteredDossiers || allDossiers;
+      if (!rows.length) return alert('Aucun dossier à exporter.');
+      const headers = ['Reference', 'Objet', 'Categorie', 'Deposant', 'Service', 'Statut', 'Date'];
+      const csv = [headers.join(';'), ...rows.map(d => [
+        d.reference || '',
+        `"${String(d.title || d.objet || '').replace(/"/g, '""')}"`,
+        `"${String(d.category || d.categorie || '').replace(/"/g, '""')}"`,
+        `"${String(d.author_name || d.deposant || '').replace(/"/g, '""')}"`,
+        `"${String(d.author_service || d.service || '').replace(/"/g, '""')}"`,
+        d.status || d.statut || 'En cours',
+        d.created_at ? new Date(d.created_at).toLocaleDateString('fr-FR') : ''
+      ].join(';'))].join('\n');
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `dossiers_${new Date().toISOString().slice(0, 10)}.csv`;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
 
     async function loadDossiers() {
       if (!supabaseClient) {
@@ -439,7 +568,9 @@
       if (error) {
         showAlert("Erreur lors du chargement des dossiers : " + error.message, "error");
       } else {
-        renderDossiers(filterDossiersForCurrentUser(data || []));
+        allDossiers = filterDossiersForCurrentUser(data || []);
+        populateCategoryOptions(allDossiers);
+        applyFilters();
       }
     }
 
@@ -524,6 +655,10 @@
       }
 
       await loadMessages(ref);
+      // La date de lecture est actualisée après la récupération des messages : cela
+      // couvre le cas où le calcul de l'indicateur arrivait après l'ouverture.
+      markDossierAsSeen(ref);
+      applyFilters();
     };
 
     async function loadMessages(ref) {
@@ -618,6 +753,123 @@
       }
     });
 
+    const tribunalProcedures = {
+      "1. Enquêtes et investigations": [
+        "Enquêtes pénales", "Enquêtes préliminaires", "Enquêtes de flagrance",
+        "Investigations judiciaires", "Instruction judiciaire",
+        "Auditions et confrontations", "Reconstitutions judiciaires"
+      ],
+      "2. Expertises judiciaires": [
+        "Expertises médicales", "Expertises psychiatriques", "Expertises psychologiques",
+        "Expertises ADN", "Expertises informatiques",
+        "Expertises comptables et financières", "Expertises techniques"
+      ],
+      "3. Poursuites pénales": [
+        "Poursuites pénales", "Citation directe", "Comparution immédiate",
+        "Comparution sur reconnaissance préalable de culpabilité (CRPC)",
+        "Ordonnance pénale", "Composition pénale", "Médiation pénale",
+        "Réquisitoire introductif", "Réquisitoire supplétif", "Classement sans suite"
+      ],
+      "4. Mesures judiciaires et coercitives": [
+        "Mise en examen", "Témoin assisté", "Contrôle judiciaire",
+        "Détention provisoire", "Mandat de comparution", "Mandat d'amener",
+        "Mandat d'arrêt", "Mandat de recherche", "Interdiction de contact",
+        "Interdiction de paraître"
+      ],
+      "5. Saisies et confiscations": [
+        "Saisies judiciaires", "Saisies conservatoires", "Saisies pénales",
+        "Saisies immobilières", "Saisies de comptes bancaires",
+        "Gel des avoirs", "Confiscations judiciaires"
+      ],
+      "6. Mesures de protection": [
+        "Protection des victimes", "Ordonnance de protection", "Mesures d'éloignement",
+        "Protection des mineurs", "Assistance éducative", "Placement judiciaire",
+        "Tutelle", "Curatelle", "Sauvegarde de justice"
+      ],
+      "7. Procédures civiles": [
+        "Procédure civile", "Assignation", "Requête", "Référé",
+        "Expertise judiciaire", "Injonction de payer", "Injonction de faire",
+        "Responsabilité civile", "Demande de dommages et intérêts"
+      ],
+      "8. Procédures familiales": [
+        "Divorce", "Autorité parentale", "Résidence des enfants",
+        "Pension alimentaire", "Droit de visite et d'hébergement",
+        "Reconnaissance de filiation", "Contestation de filiation",
+        "Ordonnance de protection familiale"
+      ],
+      "9. Procédures administratives": [
+        "Recours pour excès de pouvoir", "Référé-liberté", "Référé-suspension",
+        "Référé mesures utiles", "Recours indemnitaire", "Contentieux administratif"
+      ],
+      "10. Procédures financières et économiques": [
+        "Enquêtes financières", "Contentieux fiscal", "Fraude fiscale",
+        "Blanchiment d'argent", "Corruption", "Abus de biens sociaux",
+        "Détournement de fonds", "Contentieux commercial"
+      ],
+      "11. Exécution des peines": [
+        "Aménagement de peine", "Bracelet électronique", "Semi-liberté",
+        "Placement extérieur", "Libération conditionnelle",
+        "Révocation d'aménagement de peine", "Réduction de peine"
+      ],
+      "12. Recours et contestations": [
+        "Appel", "Opposition", "Pourvoi en cassation",
+        "Révision d'une décision pénale", "Réexamen d'une décision pénale",
+        "Requête en nullité", "Contestation d'une expertise",
+        "Contestation d'une saisie", "Demande de mise en liberté"
+      ],
+      "13. Procédures internationales": [
+        "Entraide judiciaire internationale", "Coopération judiciaire européenne",
+        "Mandat d'arrêt européen", "Extradition",
+        "Commission rogatoire internationale", "Reconnaissance des décisions étrangères"
+      ],
+      "14. Procédures disciplinaires": [
+        "Procédures disciplinaires professionnelles",
+        "Procédures disciplinaires administratives",
+        "Procédures disciplinaires pénitentiaires",
+        "Sanctions disciplinaires", "Contestation de sanctions disciplinaires"
+      ],
+      "15. Procédures d'urgence": [
+        "Référé d'urgence", "Référé-liberté", "Mesures conservatoires",
+        "Mesures provisoires", "Ordonnance de protection",
+        "Demande urgente de mise en liberté", "Mesures de sauvegarde judiciaire"
+      ]
+    };
+
+    const standardCategories = [
+      "Plainte / Signalement",
+      "Procédure judiciaire",
+      "Demande administrative",
+      "Autre"
+    ];
+
+    function populateCategories() {
+      const select = $('dossier-type');
+      if (!select) return;
+      select.innerHTML = '<option value="" selected disabled hidden>Sélectionnez une catégorie...</option>';
+
+      if (isTribunal) {
+        Object.entries(tribunalProcedures).forEach(([groupName, items]) => {
+          const optgroup = document.createElement('optgroup');
+          optgroup.label = groupName;
+          items.forEach(item => {
+            const option = document.createElement('option');
+            option.value = item;
+            option.textContent = item;
+            optgroup.appendChild(option);
+          });
+          select.appendChild(optgroup);
+        });
+      } else {
+        standardCategories.forEach(cat => {
+          const option = document.createElement('option');
+          option.value = cat;
+          option.textContent = cat;
+          select.appendChild(option);
+        });
+      }
+    }
+
+    populateCategories();
     loadDossiers();
   </script>
   <script type="module" src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.module.min.js"></script>
