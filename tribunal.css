@@ -1350,3 +1350,48 @@ html:not([data-theme="dark"]) .fr-enlarge-link[aria-expanded="true"] {
   text-decoration-color: currentColor !important;
   text-underline-offset: .2em;
 }
+
+/* Messagerie — fil de conversation accessible, cohérent avec les deux thèmes du portail. */
+.messagerie-layout { display: grid; grid-template-columns: minmax(16rem, .72fr) minmax(0, 1.55fr); gap: 1rem; align-items: start; }
+.messagerie-sidebar, .messagerie-conversation { min-width: 0; color: var(--ink); background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.thread-list-heading { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.thread-list-heading h2 { margin: 0; }
+.thread-list { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.thread-item { position: relative; display: grid; width: 100%; gap: .22rem; padding: .85rem .8rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line); text-align: left; cursor: pointer; }
+.thread-item:hover, .thread-item.is-active { border-color: var(--blue); background: var(--surface-soft); }
+.thread-item.is-active { box-shadow: inset 3px 0 var(--red); }
+.thread-item strong { overflow: hidden; color: var(--ink); font-size: .9rem; text-overflow: ellipsis; white-space: nowrap; }
+.thread-service, .thread-item time { color: var(--muted); font-size: .72rem; font-weight: 700; }
+.thread-preview { overflow: hidden; color: var(--muted); font-size: .8rem; text-overflow: ellipsis; white-space: nowrap; }
+.thread-item time { position: absolute; top: .8rem; right: .7rem; }
+.conversation-top { padding: 1.25rem 1.4rem; border-bottom: 1px solid var(--line); border-top: 4px solid var(--blue); }
+.conversation-top h2 { margin: 0 0 .3rem; overflow-wrap: anywhere; }
+.thread-kicker { margin: 0 0 .4rem; color: var(--blue); font-size: .68rem; font-weight: 800; letter-spacing: .13em; }
+.new-thread-panel, #thread-panel { padding: 1.35rem 1.4rem; }
+.message-history { display: grid; gap: 1rem; max-height: 34rem; overflow-y: auto; padding: .3rem .15rem 1.2rem; }
+.message-bubble { max-width: 92%; padding: .9rem 1rem; color: var(--ink); background: var(--surface-soft); border: 1px solid var(--line); border-left: 3px solid var(--blue); }
+.message-bubble--tribunal { margin-left: auto; border-left-color: var(--red); }
+.message-byline { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .7rem; margin-bottom: .5rem; font-size: .78rem; }
+.message-byline strong { color: var(--ink); }
+.message-byline span, .message-byline time { color: var(--muted); font-size: .72rem; }
+.message-bubble p { margin: 0; overflow-wrap: anywhere; white-space: normal; }
+.reply-form { padding-top: 1rem; border-top: 1px solid var(--line); }
+.conversation-empty { display: grid; min-height: 18rem; place-content: center; justify-items: center; padding: 2rem; color: var(--muted); text-align: center; }
+.conversation-empty p { max-width: 24rem; }
+.empty-glyph { display: grid; width: 3rem; height: 3rem; margin-bottom: .7rem; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--blue); font-size: 1.5rem; }
+html[data-theme="dark"] .messagerie-sidebar,
+html[data-theme="dark"] .messagerie-conversation,
+html[data-theme="dark"] .thread-item { color: var(--ink); background: var(--paper); border-color: var(--line); }
+html[data-theme="dark"] .thread-item:hover,
+html[data-theme="dark"] .thread-item.is-active { background: var(--surface-soft); }
+html[data-theme="dark"] .thread-item strong,
+html[data-theme="dark"] .message-byline strong { color: var(--ink); }
+html[data-theme="dark"] .message-bubble { color: var(--ink); background: var(--surface-soft); border-color: var(--line); border-left-color: #aeb8ff; }
+html[data-theme="dark"] .message-bubble--tribunal { border-left-color: #ff8991; }
+@media (max-width: 760px) {
+  .messagerie-layout { grid-template-columns: 1fr; }
+  .messagerie-sidebar { order: 1; }
+  .messagerie-conversation { order: 0; }
+  .message-bubble { max-width: 100%; }
+  .thread-list-heading { align-items: flex-start; }
+}

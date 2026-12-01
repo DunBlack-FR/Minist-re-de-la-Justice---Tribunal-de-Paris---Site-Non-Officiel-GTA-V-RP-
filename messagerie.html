@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr" data-fr-scheme="system">
+<head>
+<script>/* Restaure le thème tôt, comme sur les autres pages du portail. */
+(function(){try{if(localStorage.getItem('tribunal-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Échanges avec les services du Tribunal judiciaire de Paris.">
+  <title>Messagerie — Échanges avec le Tribunal | Tribunal judiciaire de Paris</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/utility/utility.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/utility/icons/icons.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js?v=2"></script>
+  <link rel="stylesheet" href="tribunal.css?v=20261201">
+</head>
+<body>
+   <header role="banner" class="fr-header">
+    <div class="fr-header__body">
+      <div class="fr-container">
+        <div class="fr-header__body-row">
+          <div class="fr-header__brand fr-enlarge-link">
+            <div class="fr-header__brand-top">
+              <div class="fr-header__logo">
+                <p class="fr-logo">République<br>Française</p>
+              </div>
+              <div class="fr-header__navbar">
+                <button class="fr-btn--menu fr-btn" data-fr-opened="false" aria-controls="modal-menu" aria-haspopup="menu" title="Menu">Menu</button>
+              </div>
+            </div>
+            <div class="fr-header__service">
+              <a href="index.html" title="Accueil - Tribunal de Paris">
+                <p class="fr-header__service-title">Tribunal judiciaire de Paris</p>
+              </a>
+              <p class="fr-header__service-tagline">Ministère de la Justice — Portail Interservices</p>
+            </div>
+          </div>
+          <div class="fr-header__tools">
+<button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Changer le thème d’affichage"><span class="theme-toggle-icon" aria-hidden="true">☾</span><span data-theme-label>Mode nuit</span></button>
+            <ul class="fr-btns-group">
+              <li>
+                <span class="fr-badge fr-badge--info fr-badge--no-icon" id="header-role">Espace personnel</span>
+              </li>
+              <li id="nav-admin-li" style="display: none;">
+                <a class="fr-btn fr-btn--tertiary fr-icon-settings-5-line" href="admin.html">Administration / RH</a>
+              </li>
+              <li>
+                <button class="fr-btn fr-btn--secondary fr-icon-logout-box-r-line" id="logout-btn" type="button">Déconnexion</button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fr-header__menu fr-modal" id="modal-menu" aria-labelledby="button-menu">
+      <div class="fr-container">
+        <button class="fr-btn--close fr-btn" aria-controls="modal-menu" title="Fermer">Fermer</button>
+        <nav class="fr-nav" role="navigation" aria-label="Menu principal">
+          <ul class="fr-nav__list">
+            <li class="fr-nav__item">
+              <a class="fr-nav__link" href="index.html">Accueil</a>
+            </li>
+            <li class="fr-nav__item">
+              <a class="fr-nav__link" href="dossiers.html">Dossiers</a>
+            </li>
+            <li class="fr-nav__item">
+              <a class="fr-nav__link" href="candidatures.html">Candidature</a>
+            </li>
+            <li class="fr-nav__item"><a class="fr-nav__link" href="messagerie.html" aria-current="page">Messagerie / Échanges</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main id="content" role="main" class="fr-py-6w">
+    <div class="fr-container">
+      <div class="fr-grid-row fr-grid-row--gutters fr-mb-4w">
+        <div class="fr-col-12 fr-col-md-8">
+          <p class="fr-tag fr-tag--blue-ecume">SERVICE EN LIGNE</p>
+          <h1 class="fr-h2 fr-mb-1v">Messagerie — Échanges avec le Tribunal</h1>
+          <p class="fr-text--lg">Une conversation dédiée pour suivre vos échanges avec le bon service du Tribunal.</p>
+        </div>
+        <div class="fr-col-12 fr-col-md-4 fr-grid-row fr-grid-row--right fr-grid-row--middle">
+          <span class="fr-badge fr-badge--info fr-badge--no-icon" id="storage-status" role="status">Préparation de la messagerie…</span>
+        </div>
+      </div>
+      <div class="fr-alert fr-alert--info fr-mb-4w"><p>Pour les urgences, les actes soumis à délai ou les dépôts officiels, utilisez les voies de saisine prévues par la procédure : cette messagerie ne les remplace pas.</p></div>
+      <section class="fr-card fr-card--no-border fr-p-3w fr-mb-3w" aria-labelledby="profile-heading">
+        <div class="fr-card__body"><div class="fr-card__content">
+          <h2 id="profile-heading" class="fr-h4">Votre profil d’échange</h2>
+          <div class="fr-grid-row fr-grid-row--gutters">
+            <div class="fr-col-12 fr-col-md-4"><div class="fr-select-group"><label class="fr-label" for="profile-type">Type de profil</label><select class="fr-select" id="profile-type"><option value="Civil">Civil</option><option value="Service de l'État">Service de l'État</option><option value="Tribunal">Tribunal (personnel)</option></select></div></div>
+            <div class="fr-col-12 fr-col-md-4" id="state-service-wrap" hidden><div class="fr-select-group"><label class="fr-label" for="state-service">Service de l'État</label><select class="fr-select" id="state-service"><option>Police</option><option>Gendarmerie</option><option>Administration</option><option>Collectivité</option><option>Autre service</option></select></div></div>
+            <div class="fr-col-12 fr-col-md-4"><div class="fr-input-group"><label class="fr-label" for="display-name">Nom affiché <span class="fr-hint-text">(facultatif)</span></label><input class="fr-input" id="display-name" autocomplete="name" maxlength="100"></div></div>
+          </div>
+          <p class="fr-text--xs fr-mb-0" id="profile-note">Sélectionnez Tribunal pour répondre au nom du personnel. L’accès partagé aux échanges côté service dépend de la configuration des droits Supabase.</p>
+        </div></div>
+      </section>
+      <div class="messagerie-layout">
+        <aside class="messagerie-sidebar fr-card fr-card--no-border" aria-labelledby="threads-heading">
+          <div class="fr-card__body"><div class="fr-card__content">
+            <div class="thread-list-heading"><h2 id="threads-heading" class="fr-h5">Discussions</h2><button type="button" class="fr-btn fr-btn--sm" id="new-thread">Nouvelle discussion</button></div>
+            <p class="fr-text--sm fr-text--mention-grey" id="thread-count">Aucune discussion</p>
+            <ul class="thread-list" id="thread-list" aria-label="Vos discussions"></ul>
+            <p class="fr-text--sm fr-text--mention-grey" id="empty-list">Aucune discussion pour le moment. Vous pouvez en créer une.</p>
+          </div></div>
+        </aside>
+        <section class="messagerie-conversation fr-card fr-card--no-border" aria-label="Conversation">
+          <div class="conversation-top" id="conversation-top">
+            <div><p class="thread-kicker">ÉCHANGE SUIVI</p><h2 class="fr-h4" id="conversation-title">Nouvelle discussion</h2><p class="fr-text--sm fr-mb-0" id="conversation-meta">Choisissez un service et décrivez votre demande.</p></div>
+          </div>
+          <div id="new-thread-panel" class="new-thread-panel">
+            <form id="thread-form">
+              <div class="fr-input-group"><label class="fr-label" for="subject">Objet de la discussion</label><input class="fr-input" id="subject" maxlength="160" required placeholder="Ex. Demande d’information sur une démarche"></div>
+              <div class="fr-select-group"><label class="fr-label" for="recipient">Service destinataire</label><select class="fr-select" id="recipient" required><option value="Greffe">Greffe</option><option value="Parquet">Parquet</option><option value="Accueil / Orientation">Accueil / Orientation</option><option value="Juge d'instruction">Juge d’instruction</option></select></div>
+              <div class="fr-input-group"><label class="fr-label" for="first-message">Votre message</label><textarea class="fr-input" id="first-message" rows="5" maxlength="10000" required placeholder="Présentez votre demande sans joindre de données sensibles inutiles."></textarea></div>
+              <button type="submit" class="fr-btn">Créer la discussion et envoyer</button>
+            </form>
+          </div>
+          <div id="thread-panel" hidden>
+            <div class="message-history" id="message-history" aria-live="polite" aria-label="Historique des messages"></div>
+            <form id="reply-form" class="reply-form">
+              <div class="fr-input-group"><label class="fr-label" for="reply-message">Votre message <span class="fr-hint-text">— réponse envoyée au service ou à la personne de la discussion</span></label><textarea class="fr-input" id="reply-message" rows="4" maxlength="10000" required placeholder="Rédigez votre message…"></textarea></div>
+              <button type="submit" class="fr-btn">Envoyer le message</button>
+            </form>
+          </div>
+          <div id="conversation-empty" class="conversation-empty"><span class="empty-glyph" aria-hidden="true">↗</span><p>Sélectionnez une discussion ou créez un nouvel échange pour commencer.</p></div>
+          <div id="feedback" class="fr-alert fr-alert--info fr-mt-2w" role="status" hidden><p id="feedback-text"></p></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="fr-footer" role="contentinfo">
+    <div class="fr-container">
+      <div class="fr-footer__body">
+        <div class="fr-footer__brand fr-enlarge-link">
+          <p class="fr-logo">République<br>Française</p>
+        </div>
+        <div class="fr-footer__content">
+          <p class="fr-footer__content-desc">
+            Portail interservices du Tribunal judiciaire de Paris — Ministère de la Justice.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script>
+  (function(){
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const profileSelect=$('profile-type'), serviceSelect=$('state-service'), list=$('thread-list');
+    const localKey='tribunal-messagerie-v1';
+    const userKey='tribunal-messagerie-device-id';
+    let currentUser=null, threads=[], activeId=null, backend='localStorage';
+    try { currentUser=JSON.parse(localStorage.getItem('currentUser')||'null'); } catch(e) {}
+    const accountName=currentUser ? ([currentUser.first_name||currentUser.firstName,currentUser.last_name||currentUser.lastName].filter(Boolean).join(' ')||currentUser.name||currentUser.email||'') : '';
+    if(accountName) $('display-name').value=accountName;
+    const profileRaw=(currentUser?.type||currentUser?.service||'Civil').toString().toLowerCase();
+    if(/tribunal|admin|greffe|parquet|juge/.test(profileRaw)) profileSelect.value='Tribunal';
+    else if(!/civil|particulier|citoyen/.test(profileRaw)) profileSelect.value="Service de l'État";
+    if(currentUser?.service && ['Police','Gendarmerie','Administration','Collectivité'].includes(currentUser.service)) serviceSelect.value=currentUser.service;
+    $('state-service-wrap').hidden=profileSelect.value!=="Service de l'État";
+    function idForDevice(){try{let id=localStorage.getItem(userKey);if(!id){id='visiteur-'+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem(userKey,id)}return id}catch(e){return 'visiteur-session'}}
+    const deviceId=idForDevice();
+    function ownerId(){return String(currentUser?.id||currentUser?.user_id||currentUser?.email||deviceId)}
+    function profileLabel(){return profileSelect.value==="Service de l'État"?serviceSelect.value:profileSelect.value}
+    function authorName(){return $('display-name').value.trim()||accountName||(profileLabel()==='Tribunal'?'Personnel du Tribunal':profileLabel())}
+    function readLocal(){try{const value=JSON.parse(localStorage.getItem(localKey)||'[]');return Array.isArray(value)?value:[]}catch(e){return []}}
+    function writeLocal(){try{localStorage.setItem(localKey,JSON.stringify(threads))}catch(e){setStatus('Stockage local indisponible',true)}}
+    function setStatus(text,warning=false){const el=$('storage-status');el.textContent=text;el.classList.toggle('fr-badge--warning',warning);el.classList.toggle('fr-badge--success',!warning)}
+    function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+    function normalize(row){return {id:row.thread_id||row.id,subject:row.subject||'Sans objet',recipient:row.recipient_service||row.recipient||'Greffe',owner_id:row.owner_id||'',created_at:row.created_at||new Date().toISOString(),updated_at:row.updated_at||row.created_at||new Date().toISOString(),messages:Array.isArray(row.messages)?row.messages:[]}}
+    async function remoteLoad(){const client=window.supabaseClient;if(!client||!client.from)return false;
+      try {let query=client.from('messagerie').select('*');if(profileSelect.value!=='Tribunal')query=query.eq('owner_id',ownerId());const {data,error}=await query.order('updated_at',{ascending:false});if(error)throw error;const remote=(data||[]).map(normalize);const local=readLocal();const map=new Map();[...local,...remote].forEach(t=>map.set(t.id,t));threads=Array.from(map.values()).sort((a,b)=>b.updated_at.localeCompare(a.updated_at));backend='Supabase';setStatus('Synchronisé avec Supabase');return true}
+      catch(err){console.warn('Messagerie Supabase indisponible, utilisation du stockage local.',err);return false}
+    }
+    async function persistThread(thread){thread.updated_at=new Date().toISOString();const idx=threads.findIndex(t=>t.id===thread.id);if(idx<0)threads.unshift(thread);else threads[idx]=thread;writeLocal();render();
+      const client=window.supabaseClient;if(!client||!client.from){backend='localStorage';setStatus('Enregistré dans ce navigateur');return}
+      try {const row={thread_id:thread.id,subject:thread.subject,recipient_service:thread.recipient,owner_id:thread.owner_id,profile_type:thread.profile_type,messages:thread.messages,created_at:thread.created_at,updated_at:thread.updated_at};const {error}=await client.from('messagerie').upsert(row,{onConflict:'thread_id'});if(error)throw error;backend='Supabase + localStorage';setStatus('Enregistré avec Supabase')}
+      catch(err){backend='localStorage';setStatus('Hors ligne — conservé dans ce navigateur',true);console.warn('Écriture Supabase impossible; conversation gardée localement.',err)}
+    }
+    async function initialize(){threads=readLocal();const remote=await remoteLoad();if(!remote)setStatus('Stockage local — mode hors ligne',true);render();}
+    function lastMessage(t){return t.messages[t.messages.length-1]}
+    function render(){list.replaceChildren();const visible=profileSelect.value==='Tribunal'?threads:threads.filter(t=>t.owner_id===ownerId()||!t.owner_id);$('thread-count').textContent=visible.length+' discussion'+(visible.length>1?'s':'');$('empty-list').hidden=visible.length>0;
+      visible.forEach(t=>{const li=document.createElement('li'),button=document.createElement('button'),last=lastMessage(t);button.type='button';button.className='thread-item'+(t.id===activeId?' is-active':'');button.setAttribute('aria-current',t.id===activeId?'true':'false');button.innerHTML='<span class="thread-service">'+escapeHTML(t.recipient)+'</span><strong>'+escapeHTML(t.subject)+'</strong><span class="thread-preview">'+escapeHTML(last?.text||'Aucun message')+'</span><time>'+escapeHTML(new Date(t.updated_at).toLocaleDateString('fr-FR',{day:'2-digit',month:'short'}))+'</time>';button.addEventListener('click',()=>selectThread(t.id));li.appendChild(button);list.appendChild(li)});
+      if(activeId&&!visible.some(t=>t.id===activeId))activeId=null;if(activeId)showThread();else {$('thread-panel').hidden=true;$('new-thread-panel').hidden=true;$('conversation-empty').hidden=false;$('conversation-title').textContent='Nouvelle discussion';$('conversation-meta').textContent='Choisissez un service et décrivez votre demande.'}}
+    function selectThread(id){activeId=id;$('new-thread-panel').hidden=true;$('conversation-empty').hidden=true;$('thread-panel').hidden=false;render()}
+    function showThread(){const t=threads.find(x=>x.id===activeId);if(!t)return;$('thread-panel').hidden=false;$('new-thread-panel').hidden=true;$('conversation-empty').hidden=true;$('conversation-title').textContent=t.subject;$('conversation-meta').textContent=t.recipient+' · créée le '+new Date(t.created_at).toLocaleDateString('fr-FR');const history=$('message-history');history.replaceChildren();t.messages.forEach(m=>{const article=document.createElement('article');article.className='message-bubble'+(m.profile_type==='Tribunal'?' message-bubble--tribunal':'');article.innerHTML='<div class="message-byline"><strong>'+escapeHTML(m.author||'Utilisateur')+'</strong><span>'+escapeHTML(m.profile_type==="Service de l'État"?(m.service||m.profile_type):m.profile_type)+'</span><time>'+escapeHTML(new Date(m.sent_at).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'}))+'</time></div><p>'+escapeHTML(m.text).replace(/\n/g,'<br>')+'</p>';history.appendChild(article)});history.scrollTop=history.scrollHeight}
+    $('new-thread').addEventListener('click',()=>{activeId=null;render();$('new-thread-panel').hidden=false;$('thread-panel').hidden=true;$('conversation-empty').hidden=true;$('conversation-title').textContent='Nouvelle discussion';$('conversation-meta').textContent='Choisissez un service et décrivez votre demande.';$('subject').focus()});
+    profileSelect.addEventListener('change',async()=>{$('state-service-wrap').hidden=profileSelect.value!=="Service de l'État";activeId=null;threads=readLocal();const remote=await remoteLoad();if(!remote){threads=readLocal();setStatus('Stockage local — mode hors ligne',true)}render()});
+    $('thread-form').addEventListener('submit',async e=>{e.preventDefault();const now=new Date().toISOString(),id=crypto.randomUUID?crypto.randomUUID():'thread-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);const thread={id,subject:$('subject').value.trim(),recipient:$('recipient').value,owner_id:ownerId(),profile_type:profileLabel(),created_at:now,updated_at:now,messages:[{id:'msg-'+Date.now(),author:authorName(),profile_type:profileSelect.value,service:profileSelect.value==="Service de l'État"?serviceSelect.value:null,text:$('first-message').value.trim(),sent_at:now}]};if(!thread.subject||!thread.messages[0].text)return;activeId=id;await persistThread(thread);$('thread-form').reset();$('state-service-wrap').hidden=profileSelect.value!=="Service de l'État";render()});
+    $('reply-form').addEventListener('submit',async e=>{e.preventDefault();const thread=threads.find(t=>t.id===activeId);const text=$('reply-message').value.trim();if(!thread||!text)return;thread.messages.push({id:'msg-'+Date.now(),author:authorName(),profile_type:profileSelect.value,service:profileSelect.value==="Service de l'État"?serviceSelect.value:null,text,sent_at:new Date().toISOString()});$('reply-message').value='';await persistThread(thread);showThread()});
+    initialize();
+  })();
+  </script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.module.min.js"></script>
+  <script>/* Bascule persistante du thème, identique aux autres pages. */
+(function(){var root=document.documentElement;var button=document.querySelector('[data-theme-toggle]');if(!button)return;function update(){var dark=root.getAttribute('data-theme')==='dark';button.setAttribute('aria-pressed',String(dark));var label=button.querySelector('[data-theme-label]');if(label)label.textContent=dark?'Mode jour':'Mode nuit';var icon=button.querySelector('.theme-toggle-icon');if(icon)icon.textContent=dark?'☀':'☾'}button.addEventListener('click',function(){var dark=root.getAttribute('data-theme')!=='dark';if(dark)root.setAttribute('data-theme','dark');else root.removeAttribute('data-theme');try{localStorage.setItem('tribunal-theme',dark?'dark':'light')}catch(e){}update()});update()})();</script>
+</body>
+</html>
