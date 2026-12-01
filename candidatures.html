@@ -1,3 +1,364 @@
-<!doctype html><html lang="fr" data-fr-scheme="system"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Suivi sécurisé des candidatures au recrutement du Tribunal judiciaire de Paris."><title>Mes candidatures — Tribunal judiciaire de Paris</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/utility/utility.min.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js?v=3"></script><style>
-:root{--ink:#182e43;--paper:#f5f6f8;--line:#d8dde3;--teal:#176b67;--gold:#a66b10}.workspace{background:linear-gradient(120deg,#eef4f4 0,#f7f8f8 65%);border-bottom:1px solid var(--line)}.workspace-tabs{display:flex;gap:.5rem;flex-wrap:wrap;border-bottom:1px solid var(--line)}.workspace-tabs a{padding:.85rem 1rem;color:var(--ink);font-weight:650;text-decoration:none;border-bottom:3px solid transparent}.workspace-tabs a[aria-current=page]{border-color:var(--teal);color:var(--teal)}.dash-head{display:flex;align-items:end;justify-content:space-between;gap:1rem;flex-wrap:wrap}.metric-grid{display:grid;grid-template-columns:repeat(6,minmax(8rem,1fr));gap:.75rem}.metric{background:white;border-top:3px solid var(--teal);padding:1rem;box-shadow:0 2px 10px #122d4110}.metric strong{display:block;font:700 1.9rem Georgia,serif;color:var(--ink)}.metric span{font-size:.9rem;color:#525f6b}.candidate-list{display:grid;gap:.75rem}.candidate-row{width:100%;text-align:left;border:1px solid var(--line);border-left:4px solid var(--teal);background:white;padding:1rem 1.2rem;cursor:pointer;display:grid;grid-template-columns:minmax(10rem,1fr) minmax(9rem,.8fr) auto;gap:.5rem 1rem;align-items:center}.candidate-row:hover{box-shadow:0 4px 14px #122d4118;transform:translateY(-1px)}.ref{font:700 1rem ui-monospace,monospace;color:var(--teal)}.muted{color:#626f7a;font-size:.9rem}.pill{display:inline-block;padding:.18rem .6rem;border-radius:2rem;background:#e8f2f0;color:#145e59;font-size:.82rem;font-weight:700}.pill.warn{background:#fff2d8;color:#774900}.detail-shell{background:#fff;border:1px solid var(--line);padding:clamp(1rem,3vw,2rem);margin-top:1rem}.detail-top{display:flex;justify-content:space-between;align-items:start;gap:1rem;flex-wrap:wrap}.steps{display:flex;gap:.35rem;list-style:none;padding:1.4rem 0;margin:0;overflow:auto}.steps li{flex:1;min-width:7rem;text-align:center;border-top:3px solid var(--line);padding-top:.55rem;font-size:.83rem;color:#596875}.steps li.done{border-color:var(--teal);color:var(--teal);font-weight:700}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}.card{border:1px solid var(--line);padding:1rem;background:#fff}.messages{max-height:22rem;overflow:auto;display:grid;gap:.6rem}.message{padding:.7rem .85rem;background:#edf5f4;border-radius:.35rem;white-space:pre-wrap;overflow-wrap:anywhere;border-left:4px solid #176b67}.message.tribunal{background:#f1f4f8;border-left-color:#315b85;margin-right:7%}.message.civil{background:#edf7f4;border-left-color:#16805d;margin-left:7%}.message-role{display:inline-flex;align-items:center;gap:.25rem;margin-left:.4rem;padding:.08rem .45rem;border-radius:1rem;background:#dce8f2;color:#23476b;font-size:.75rem;font-weight:700}.message.civil .message-role{background:#d9eee5;color:#155d42}.message.internal{border:1px solid #c8922b;border-left:5px solid #a66b10;background:#fff5dc;margin:0;box-shadow:0 1px 4px #8f64151c}.internal-zone{border:2px solid #c8922b;border-radius:.35rem;background:#fffbef;padding:1rem}.internal-zone>h3{color:#754900}.internal-label{display:inline-flex;align-items:center;gap:.35rem;margin-bottom:.35rem;padding:.2rem .55rem;border-radius:.2rem;background:#f4dfb4;color:#62400b;font-size:.78rem;font-weight:800;letter-spacing:.02em}.status-pill{display:inline-flex;align-items:center;gap:.35rem}.status-pill.accepted{background:#dff2e5;color:#145c2b}.status-pill.refused{background:#fce4e4;color:#8b1e1e}.steps li.accepted{border-color:#16803c;color:#145c2b}.steps li.refused{border-color:#c62828;color:#8b1e1e}.steps li.current{font-weight:700}.file-link{display:block;padding:.45rem 0}.filter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:850px){.metric-grid{grid-template-columns:repeat(3,1fr)}.filter-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.metric-grid{grid-template-columns:repeat(2,1fr)}.candidate-row{grid-template-columns:1fr}.split{grid-template-columns:1fr}.filter-grid{grid-template-columns:1fr}.workspace-tabs a{padding:.7rem .55rem}}@media(prefers-reduced-motion:reduce){.candidate-row{transform:none!important}}
-</style></head><body><header class="fr-header"><div class="fr-header__body"><div class="fr-container"><div class="fr-header__body-row"><div class="fr-header__brand fr-enlarge-link"><div class="fr-header__brand-top"><div class="fr-header__logo"><p class="fr-logo">République<br>Française</p></div></div>
+<!doctype html>
+<html lang="fr" data-fr-scheme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Suivi sécurisé des candidatures au recrutement du Tribunal judiciaire de Paris.">
+<title>Mes candidatures — Tribunal judiciaire de Paris</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/dsfr.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.15.4/dist/utility/utility.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js?v=3"></script>
+<style>
+:root{--ink:#182e43;--paper:#f5f6f8;--line:#d8dde3;--teal:#176b67;--gold:#a66b10}
+.workspace{background:linear-gradient(120deg,#eef4f4 0,#f7f8f8 65%);border-bottom:1px solid var(--line)}
+.workspace-tabs{display:flex;gap:.5rem;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.workspace-tabs a{padding:.85rem 1rem;color:var(--ink);font-weight:650;text-decoration:none;border-bottom:3px solid transparent}
+.workspace-tabs a[aria-current=page]{border-color:var(--teal);color:var(--teal)}
+.dash-head{display:flex;align-items:end;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.metric-grid{display:grid;grid-template-columns:repeat(6,minmax(8rem,1fr));gap:.75rem}
+.metric{background:#fff;border-top:3px solid var(--teal);padding:1rem;box-shadow:0 2px 10px #122d4110}
+.metric strong{display:block;font:700 1.9rem Georgia,serif;color:var(--ink)}
+.metric span{font-size:.9rem;color:#525f6b}
+.candidate-list{display:grid;gap:.75rem}
+.candidate-row{width:100%;text-align:left;border:1px solid var(--line);border-left:4px solid var(--teal);background:#fff;padding:1rem 1.2rem;cursor:pointer;display:grid;grid-template-columns:minmax(10rem,1fr) minmax(9rem,.8fr) auto;gap:.5rem 1rem;align-items:center}
+.candidate-row:hover{box-shadow:0 4px 14px #122d4118;transform:translateY(-1px)}
+.ref{font:700 1rem ui-monospace,monospace;color:var(--teal)}
+.muted{color:#626f7a;font-size:.9rem}
+.pill{display:inline-block;padding:.18rem .6rem;border-radius:2rem;background:#e8f2f0;color:#145e59;font-size:.82rem;font-weight:700}
+.pill.warn{background:#fff2d8;color:#774900}
+.detail-shell{background:#fff;border:1px solid var(--line);padding:clamp(1rem,3vw,2rem);margin-top:1rem}
+.detail-top{display:flex;justify-content:space-between;align-items:start;gap:1rem;flex-wrap:wrap}
+.steps{display:flex;gap:.35rem;list-style:none;padding:1.4rem 0;margin:0;overflow:auto}
+.steps li{flex:1;min-width:7rem;text-align:center;border-top:3px solid var(--line);padding-top:.55rem;font-size:.83rem;color:#596875}
+.steps li.done{border-color:var(--teal);color:var(--teal);font-weight:700}
+.steps li.accepted{border-color:#16803c;color:#145c2b}
+.steps li.refused{border-color:#c62828;color:#8b1e1e}
+.steps li.current{font-weight:700}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.card{border:1px solid var(--line);padding:1rem;background:#fff}
+.messages{max-height:22rem;overflow:auto;display:grid;gap:.6rem}
+.message{padding:.7rem .85rem;background:#edf5f4;border-radius:.35rem;white-space:pre-wrap;overflow-wrap:anywhere;border-left:4px solid #176b67}
+.message.tribunal{background:#f1f4f8;border-left-color:#315b85;margin-right:7%}
+.message.civil{background:#edf7f4;border-left-color:#16805d;margin-left:7%}
+.message-role{display:inline-flex;align-items:center;gap:.25rem;margin-left:.4rem;padding:.08rem .45rem;border-radius:1rem;background:#dce8f2;color:#23476b;font-size:.75rem;font-weight:700}
+.message.civil .message-role{background:#d9eee5;color:#155d42}
+.message.internal{border:1px solid #c8922b;border-left:5px solid #a66b10;background:#fff5dc;margin:0;box-shadow:0 1px 4px #8f64151c}
+.internal-zone{border:2px solid #c8922b;border-radius:.35rem;background:#fffbef;padding:1rem}
+.internal-zone>h3{color:#754900}
+.internal-label{display:inline-flex;align-items:center;gap:.35rem;margin-bottom:.35rem;padding:.2rem .55rem;border-radius:.2rem;background:#f4dfb4;color:#62400b;font-size:.78rem;font-weight:800;letter-spacing:.02em}
+.status-pill{display:inline-flex;align-items:center;gap:.35rem}
+.status-pill.accepted{background:#dff2e5;color:#145c2b}
+.status-pill.refused{background:#fce4e4;color:#8b1e1e}
+.file-link{display:block;padding:.45rem 0}
+.filter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:850px){.metric-grid{grid-template-columns:repeat(3,1fr)}.filter-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.metric-grid{grid-template-columns:repeat(2,1fr)}.candidate-row{grid-template-columns:1fr}.split{grid-template-columns:1fr}.filter-grid{grid-template-columns:1fr}.workspace-tabs a{padding:.7rem .55rem}}
+@media(prefers-reduced-motion:reduce){.candidate-row{transform:none!important}}
+</style>
+</head>
+<body>
+<header class="fr-header">
+  <div class="fr-header__body">
+    <div class="fr-container">
+      <div class="fr-header__body-row">
+        <div class="fr-header__brand fr-enlarge-link">
+          <div class="fr-header__brand-top"><div class="fr-header__logo"><p class="fr-logo">République<br>Française</p></div></div>
+          <div class="fr-header__service"><a href="index.html"><p class="fr-header__service-title">Tribunal judiciaire de Paris</p></a><p class="fr-header__service-tagline">Ministère de la Justice — Mon Espace</p></div>
+        </div>
+        <div class="fr-header__tools"><a class="fr-btn fr-btn--secondary" href="connexion.html" id="identity">Connexion</a></div>
+      </div>
+    </div>
+  </div>
+</header>
+<nav class="fr-container workspace fr-mt-2w" aria-label="Navigation Mon Espace">
+  <div class="workspace-tabs"><a href="index.html">Accueil</a><a href="dossiers.html">Dossiers</a><a href="candidatures.html" aria-current="page">Candidature</a></div>
+</nav>
+<main id="content" class="fr-container fr-py-4w">
+  <div id="notice" class="fr-alert fr-alert--info fr-mb-3w" role="status" hidden></div>
+  <section class="dash-head">
+    <div><p class="fr-badge fr-badge--blue-ecume">Espace sécurisé</p><h1 class="fr-h1 fr-mt-1w" id="page-title">Mes candidatures</h1><p class="fr-text--lead" id="intro">Suivez l’avancement et échangez avec le service recruteur.</p></div>
+    <button class="fr-btn fr-btn--secondary" id="refresh" type="button">Actualiser</button>
+  </section>
+  <section id="tribunal-panel" hidden>
+    <div class="metric-grid fr-my-3w" id="metrics"></div>
+    <div class="filter-grid fr-mb-2w">
+      <div><label class="fr-label" for="status-filter">Statut</label><select class="fr-select" id="status-filter"><option value="">Tous</option><option value="envoyee">Nouvelles</option><option value="en_attente">En attente</option><option value="en_cours">En cours d’examen</option><option value="complements_demandes">Compléments demandés</option><option value="acceptee">Acceptées</option><option value="refusee">Refusées</option></select></div>
+      <div><label class="fr-label" for="assignee-filter">Attribution</label><select class="fr-select" id="assignee-filter"><option value="">Tous les membres</option></select></div>
+      <div><label class="fr-label" for="search-filter">Recherche</label><input class="fr-input" id="search-filter" type="search" placeholder="Référence, nom, offre…"></div>
+      <div class="fr-mt-4w"><button class="fr-btn fr-btn--secondary" type="button" id="clear-filters">Effacer les filtres</button></div>
+    </div>
+  </section>
+  <section aria-labelledby="list-title">
+    <h2 class="fr-h3" id="list-title">Candidatures</h2>
+    <div id="list" class="candidate-list"></div>
+  </section>
+  <section id="detail" class="detail-shell" hidden></section>
+</main>
+<script>
+const STATUS={envoyee:'Envoyée',en_attente:'En attente',en_cours:'En cours d’examen',complements_demandes:'Compléments demandés',acceptee:'Acceptée',refusee:'Refusée'};
+const LEGACY={'En attente':'en_attente','Retenue':'acceptee','Refusée':'refusee'};
+let currentUser=null,isTribunal=false,rows=[],selectedId=null;
+
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'''}[c]))}
+function getUser(){try{return JSON.parse(localStorage.getItem('currentUser')||'null')}catch{return null}}
+function tribunalAccess(u){const s=String(u?.service||'').toLowerCase(),g=String(u?.grade||'').toLowerCase(),r=String(u?.role||'').toLowerCase();return /tribunal|justice|magistrat|greffe|procureur|parquet/.test(s+' '+g+' '+r)}
+function setNotice(msg,kind='info'){const el=document.getElementById('notice');if(!msg){el.hidden=true;return}el.className='fr-alert fr-alert--'+kind+' fr-mb-3w';el.innerHTML='<p>'+esc(msg)+'</p>';el.hidden=false}
+function mapLegacy(r){const st=r.statut||LEGACY[r.status]||'envoyee';return{...r,statut:st,civil_prenom:r.civil_prenom||r.first_name||'',civil_nom:r.civil_nom||r.last_name||'',civil_email:r.civil_email||r.email||'',civil_telephone:r.civil_telephone||r.telephone||'',civil_date_naissance:r.civil_date_naissance||r.date_naissance||'',experiences:r.experiences||r.experience_competences||'',offre_titre:r.offre_titre||r.announcement_title||'Offre de recrutement',reference:r.reference||('CAND-'+String(r.id||'').slice(0,8).toUpperCase())}}
+function statusBadge(st){const label=STATUS[st]||st;if(st==='acceptee')return'<span class="pill status-pill accepted">✓ '+esc(label)+'</span>';if(st==='refusee')return'<span class="pill status-pill refused">✕ '+esc(label)+'</span>';return'<span class="pill">'+esc(label)+'</span>'}
+function fmtDate(d){return d?new Date(d).toLocaleString('fr-FR'):'—'}
+
+function initAuth(){
+  currentUser=getUser();
+  if(!currentUser){location.href='connexion.html';return false}
+  isTribunal=tribunalAccess(currentUser);
+  const name=[currentUser.first_name||currentUser.firstName,currentUser.last_name||currentUser.lastName].filter(Boolean).join(' ')||currentUser.name||currentUser.email||'Mon compte';
+  const idEl=document.getElementById('identity');
+  idEl.textContent=name;idEl.href='dossiers.html';
+  if(isTribunal){
+    document.getElementById('page-title').textContent='Gestion des candidatures';
+    document.getElementById('intro').textContent='Consultez, attribuez et instruisez les dossiers reçus.';
+    document.getElementById('tribunal-panel').hidden=false;
+  }
+  return true;
+}
+
+async function load(){
+  setNotice('');
+  try{
+    const c=getSupabaseClient();
+    if(!c)throw new Error('Client Supabase indisponible');
+    const {data,error}=await c.from('recrutement_candidatures').select('*').order('created_at',{ascending:false});
+    if(error)throw error;
+    rows=(data||[]).map(mapLegacy);
+  }catch(e){
+    rows=[];
+    setNotice('Impossible de joindre Supabase : '+(e.message||'erreur réseau'),'error');
+  }
+  if(!isTribunal){
+    const mail=(currentUser.email||'').trim().toLowerCase();
+    const full=[currentUser.first_name||currentUser.firstName,currentUser.last_name||currentUser.lastName].filter(Boolean).join(' ').trim().toLowerCase();
+    rows=rows.filter(r=>(mail&&String(r.civil_email||'').toLowerCase()===mail)||(full&&[r.civil_prenom,r.civil_nom].filter(Boolean).join(' ').trim().toLowerCase()===full));
+  }
+  renderMetrics();
+  populateAssignees();
+  renderList();
+  if(selectedId){
+    const found=rows.find(r=>String(r.id)===String(selectedId));
+    if(found)await openDetail(found.id);else{selectedId=null;document.getElementById('detail').hidden=true}
+  }
+}
+
+function renderMetrics(){
+  if(!isTribunal)return;
+  const count=st=>rows.filter(r=>r.statut===st).length;
+  const items=[['Total',rows.length],['Nouvelles',count('envoyee')],['En attente',count('en_attente')],['En cours',count('en_cours')],['Compléments',count('complements_demandes')],['Décidées',count('acceptee')+count('refusee')]];
+  document.getElementById('metrics').innerHTML=items.map(([l,v])=>'<div class="metric"><strong>'+v+'</strong><span>'+esc(l)+'</span></div>').join('');
+}
+
+function populateAssignees(){
+  if(!isTribunal)return;
+  const sel=document.getElementById('assignee-filter');
+  const prev=sel.value;
+  const names=[...new Set(rows.map(r=>r.assigned_to_name).filter(Boolean))].sort();
+  sel.innerHTML='<option value="">Tous les membres</option><option value="__none">Non attribuées</option>'+names.map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join('');
+  sel.value=prev;
+}
+
+function filteredRows(){
+  if(!isTribunal)return rows;
+  const st=document.getElementById('status-filter').value;
+  const as=document.getElementById('assignee-filter').value;
+  const q=document.getElementById('search-filter').value.trim().toLowerCase();
+  return rows.filter(r=>{
+    if(st&&r.statut!==st)return false;
+    if(as==='__none'&&r.assigned_to_name)return false;
+    if(as&&as!=='__none'&&r.assigned_to_name!==as)return false;
+    if(q){const hay=[r.reference,r.civil_prenom,r.civil_nom,r.civil_email,r.offre_titre].join(' ').toLowerCase();if(!hay.includes(q))return false}
+    return true;
+  });
+}
+
+function renderList(){
+  const list=document.getElementById('list');
+  const items=filteredRows();
+  if(!items.length){list.innerHTML='<p class="muted">Aucune candidature à afficher.</p>';return}
+  list.innerHTML=items.map(r=>{
+    const unread=isTribunal?r.unread_for_tribunal:r.unread_for_civil;
+    return'<button type="button" class="candidate-row" data-id="'+esc(r.id)+'">'+
+      '<div><div class="ref">'+esc(r.reference)+(unread?' <span class="pill warn">Nouveau</span>':'')+'</div><div><strong>'+esc(r.civil_prenom+' '+r.civil_nom)+'</strong></div><div class="muted">'+esc(r.offre_titre)+'</div></div>'+
+      '<div><div class="muted">Déposée le '+esc(fmtDate(r.created_at))+'</div>'+(r.assigned_to_name?'<div class="muted">Suivi : '+esc(r.assigned_to_name)+'</div>':'')+'</div>'+
+      '<div>'+statusBadge(r.statut)+'</div>'+
+    '</button>';
+  }).join('');
+  list.querySelectorAll('.candidate-row').forEach(btn=>btn.addEventListener('click',()=>openDetail(btn.dataset.id)));
+}
+
+async function query(table,id){
+  const c=getSupabaseClient();
+  if(!c)throw new Error('Client Supabase indisponible');
+  const {data,error}=await c.from(table).select('*').eq('candidature_id',id).order('created_at',{ascending:true});
+  if(error)throw error;
+  return data||[];
+}
+
+async function openDetail(id){
+  selectedId=id;
+  const d=rows.find(r=>String(r.id)===String(id));
+  if(!d)return;
+  let msgs=[],docs=[],hist=[];
+  try{
+    [msgs,docs,hist]=await Promise.all([query('recrutement_messages',id),query('recrutement_documents',id),query('recrutement_historique',id)]);
+  }catch(e){
+    setNotice('Impossible de charger tous les éléments de la fiche : '+(e.message||'erreur Supabase'),'warning');
+  }
+  const pubMsgs=msgs.filter(m=>!m.is_internal);
+  const intMsgs=msgs.filter(m=>m.is_internal);
+  const steps=[['envoyee','Envoyée'],['en_attente','En attente'],['en_cours','En cours'],['complements_demandes','Compléments'],['decision',d.statut==='refusee'?'Refusée':'Acceptée']];
+  const order=['envoyee','en_attente','en_cours','complements_demandes'];
+  const idx=order.indexOf(d.statut);
+  const stepHtml=steps.map(([k,lbl],i)=>{
+    let cls='';
+    if(k==='decision'){if(d.statut==='acceptee')cls='done accepted current';else if(d.statut==='refusee')cls='done refused current'}
+    else if(d.statut==='acceptee'||d.statut==='refusee'||i<=idx){cls='done'+(i===idx?' current':'')}
+    return'<li class="'+cls+'">'+esc(lbl)+'</li>';
+  }).join('');
+
+  const el=document.getElementById('detail');
+  el.hidden=false;
+  el.innerHTML=`
+    <div class="detail-top">
+      <div><div class="ref">${esc(d.reference)}</div><h2 class="fr-h2 fr-mt-1w">${esc(d.civil_prenom+' '+d.civil_nom)}</h2><p class="muted">${esc(d.offre_titre)}</p></div>
+      <div>${statusBadge(d.statut)}</div>
+    </div>
+    <ul class="steps">${stepHtml}</ul>
+    ${isTribunal?`
+    <div class="card fr-mb-3w">
+      <h3 class="fr-h5">Instruction Tribunal</h3>
+      <div class="fr-grid-row fr-grid-row--gutters">
+        <div class="fr-col-12 fr-col-md-5"><label class="fr-label" for="det-status">Statut</label><select class="fr-select" id="det-status">${Object.entries(STATUS).map(([k,v])=>'<option value="'+k+'"'+(d.statut===k?' selected':'')+'>'+esc(v)+'</option>').join('')}</select></div>
+        <div class="fr-col-12 fr-col-md-5"><label class="fr-label" for="det-assign">Attribuer à</label><input class="fr-input" id="det-assign" value="${esc(d.assigned_to_name||'')}" placeholder="Nom du magistrat / RH"></div>
+        <div class="fr-col-12 fr-col-md-2 fr-mt-4w"><button class="fr-btn" type="button" id="save-admin">Enregistrer</button></div>
+      </div>
+    </div>`:''}
+    <div class="split">
+      <div class="card">
+        <h3 class="fr-h5">Dossier du candidat</h3>
+        <p><strong>E-mail :</strong> ${esc(d.civil_email||'—')}<br><strong>Téléphone :</strong> ${esc(d.civil_telephone||'—')}<br><strong>Date de naissance :</strong> ${esc(d.civil_date_naissance||'—')}<br><strong>Matricule :</strong> ${esc(d.matricule||'—')}<br><strong>Service :</strong> ${esc(d.service||'—')}</p>
+        <p><strong>Parcours & compétences :</strong><br>${esc(d.experiences||'—')}</p>
+        <p><strong>Motivation :</strong><br>${esc(d.motivation||'—')}</p>
+        <p><strong>Disponibilités :</strong><br>${esc(d.disponibilites||'—')}</p>
+        <p><strong>Informations complémentaires :</strong><br>${esc(d.infos_complementaires||'—')}</p>
+      </div>
+      <div class="card">
+        <h3 class="fr-h5">Pièces jointes (${docs.length})</h3>
+        ${docs.length?docs.map(f=>'<a class="file-link fr-link" href="'+esc(f.file_data)+'" download="'+esc(f.file_name)+'">'+esc(f.file_name)+' ('+Math.ceil((f.file_size||0)/1024)+' Ko)</a>').join(''):'<p class="muted">Aucune pièce jointe.</p>'}
+        <form id="doc-form" class="fr-mt-2w"><label class="fr-label" for="new-doc">Ajouter un document</label><input class="fr-input" id="new-doc" type="file" required><button class="fr-btn fr-btn--secondary fr-mt-1w" type="submit">Envoyer le document</button></form>
+      </div>
+    </div>
+    <div class="split fr-mt-3w">
+      <div class="card">
+        <h3 class="fr-h5">Échanges Tribunal / Candidat</h3>
+        <div class="messages">${pubMsgs.length?pubMsgs.map(m=>'<div class="message '+(m.sender_role==='tribunal'?'tribunal':'civil')+'"><div><strong>'+esc(m.sender_name)+'</strong><span class="message-role">'+(m.sender_role==='tribunal'?'Tribunal':'Candidat')+'</span> <span class="muted">'+esc(fmtDate(m.created_at))+'</span></div><div>'+esc(m.body)+'</div></div>').join(''):'<p class="muted">Aucun message.</p>'}</div>
+        <form id="msg-form" class="fr-mt-2w"><label class="fr-label" for="msg-body">Nouveau message</label><textarea class="fr-input" id="msg-body" rows="3" required></textarea><button class="fr-btn fr-mt-1w" type="submit">Envoyer</button></form>
+      </div>
+      ${isTribunal?`
+      <div class="internal-zone">
+        <span class="internal-label">NOTES INTERNES TRIBUNAL (invisible pour le candidat)</span>
+        <h3 class="fr-h5">Notes internes</h3>
+        <div class="messages">${intMsgs.length?intMsgs.map(m=>'<div class="message internal"><div><strong>'+esc(m.sender_name)+'</strong> <span class="muted">'+esc(fmtDate(m.created_at))+'</span></div><div>'+esc(m.body)+'</div></div>').join(''):'<p class="muted">Aucune note interne.</p>'}</div>
+        <form id="int-form" class="fr-mt-2w"><label class="fr-label" for="int-body">Ajouter une note interne</label><textarea class="fr-input" id="int-body" rows="3" required></textarea><button class="fr-btn fr-btn--secondary fr-mt-1w" type="submit">Enregistrer la note</button></form>
+      </div>`:`
+      <div class="card">
+        <h3 class="fr-h5">Historique</h3>
+        ${hist.length?hist.map(h=>'<div class="fr-mb-1w"><strong>'+esc(h.action_label)+'</strong> <span class="muted">('+esc(fmtDate(h.created_at))+')</span><div class="muted">'+esc(h.details||'')+'</div></div>').join(''):'<p class="muted">Aucun événement.</p>'}
+      </div>`}
+    </div>
+    ${isTribunal?`<div class="card fr-mt-3w"><h3 class="fr-h5">Historique du dossier</h3>${hist.length?hist.map(h=>'<div class="fr-mb-1w"><strong>'+esc(h.action_label)+'</strong> — '+esc(h.actor_name)+' <span class="muted">('+esc(fmtDate(h.created_at))+')</span><div class="muted">'+esc(h.details||'')+'</div></div>').join(''):'<p class="muted">Aucun événement.</p>'}</div>`:''}
+  `;
+  wireDetail(d);
+  el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+async function audit(id,action,details){
+  const actor=[currentUser.first_name||currentUser.firstName,currentUser.last_name||currentUser.lastName].filter(Boolean).join(' ')||currentUser.name||currentUser.email||'Utilisateur';
+  try{
+    const c=getSupabaseClient();
+    if(!c)return;
+    await c.from('recrutement_historique').insert({candidature_id:id,actor_name:actor,actor_role:isTribunal?'tribunal':'civil',action_label:action,details,created_at:new Date().toISOString()});
+  }catch(_){}
+}
+
+function wireDetail(d){
+  const actor=[currentUser.first_name||currentUser.firstName,currentUser.last_name||currentUser.lastName].filter(Boolean).join(' ')||currentUser.name||currentUser.email||'Utilisateur';
+  const saveBtn=document.getElementById('save-admin');
+  if(saveBtn)saveBtn.addEventListener('click',async()=>{
+    const statut=document.getElementById('det-status').value;
+    const assigned_to_name=document.getElementById('det-assign').value.trim()||null;
+    try{
+      const c=getSupabaseClient();
+      if(!c)throw new Error('Client Supabase indisponible');
+      const {error}=await c.from('recrutement_candidatures').update({statut,assigned_to_name,updated_at:new Date().toISOString()}).eq('id',d.id);
+      if(error)throw error;
+      await audit(d.id,'Mise à jour instruction','Statut : '+(STATUS[statut]||statut)+(assigned_to_name?' | Attribuée à '+assigned_to_name:''));
+      setNotice('Dossier mis à jour.','success');
+      await load();
+    }catch(e){setNotice('Erreur lors de la mise à jour : '+(e.message||'échec Supabase'),'error')}
+  });
+
+  document.getElementById('msg-form').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const body=document.getElementById('msg-body').value.trim();
+    if(!body)return;
+    try{
+      const c=getSupabaseClient();
+      if(!c)throw new Error('Client Supabase indisponible');
+      const {error}=await c.from('recrutement_messages').insert({candidature_id:d.id,sender_name:actor,sender_role:isTribunal?'tribunal':'civil',is_internal:false,body,created_at:new Date().toISOString()});
+      if(error)throw error;
+      await audit(d.id,'Message envoyé',isTribunal?'Réponse du Tribunal':'Message du candidat');
+      await openDetail(d.id);
+    }catch(err){setNotice('Erreur envoi message : '+(err.message||'échec Supabase'),'error')}
+  });
+
+  const intForm=document.getElementById('int-form');
+  if(intForm)intForm.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const body=document.getElementById('int-body').value.trim();
+    if(!body)return;
+    try{
+      const c=getSupabaseClient();
+      if(!c)throw new Error('Client Supabase indisponible');
+      const {error}=await c.from('recrutement_messages').insert({candidature_id:d.id,sender_name:actor,sender_role:'tribunal',is_internal:true,body,created_at:new Date().toISOString()});
+      if(error)throw error;
+      await openDetail(d.id);
+    }catch(err){setNotice('Erreur note interne : '+(err.message||'échec Supabase'),'error')}
+  });
+
+  document.getElementById('doc-form').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const file=document.getElementById('new-doc').files[0];
+    if(!file)return;
+    if(file.size>3*1024*1024){setNotice('Le fichier ne doit pas dépasser 3 Mo.','error');return}
+    const r=new FileReader();
+    r.onload=async()=>{
+      try{
+        const c=getSupabaseClient();
+        if(!c)throw new Error('Client Supabase indisponible');
+        const {error}=await c.from('recrutement_documents').insert({candidature_id:d.id,file_name:file.name,file_type:file.type||'application/octet-stream',file_size:file.size,file_data:String(r.result),uploaded_by_name:actor,uploaded_by_role:isTribunal?'tribunal':'civil',created_at:new Date().toISOString()});
+        if(error)throw error;
+        await audit(d.id,'Document ajouté',file.name);
+        await openDetail(d.id);
+      }catch(err){setNotice('Erreur ajout document : '+(err.message||'échec Supabase'),'error')}
+    };
+    r.readAsDataURL(file);
+  });
+}
+
+document.getElementById('refresh').addEventListener('click',load);
+['status-filter','assignee-filter','search-filter'].forEach(id=>document.getElementById(id).addEventListener('input',renderList));
+document.getElementById('clear-filters').addEventListener('click',()=>{document.getElementById('status-filter').value='';document.getElementById('assignee-filter').value='';document.getElementById('search-filter').value='';renderList()});
+if(initAuth())load();
+</script>
+</body>
+</html>
